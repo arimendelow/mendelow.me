@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.676",
-  "tagCommit": "141e48667b99aa032636a3214c644352fb24ba17",
+  "tag": "v1.3.677",
+  "tagCommit": "736238763817af1b440e5474427f7a65d9cbb71b",
   "files": {
     "lib/ouro/ax/ax-command.ts": "1b55ce39c440b78f21c86b68e3d4bcc57c99d146b0e51ff09527aab24cb9ca8c",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -112,7 +112,7 @@
     "src/lib/ouro/color-scheme.ts": "a2a7841be3dd3cb8ddc79e0de76c633b6cf06f61161fc74d574962a8b3264981",
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "9c2d2616bee502a7b427436991a96b54a138a8882e57c2db07260ec559ce3e93",
+    "src/lib/ouro/dev.ts": "0e28014d2aaa93c6922fcbc097f237e7bafed30b9565cc0cb48aea05e802b87a",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "1d2d76e724d18ec9aa3c81c3439e14f01949bcaf1f90733b1ebac08a9b374756",
@@ -131,7 +131,7 @@
     "src/lib/ouro/roving-row.ts": "d551a12f9d7fabc28ca75fbe68f5bcefcc1630b9f44be5d19ed306aa6a36aeb9",
     "src/lib/ouro/server-element.ts": "0d183afd9030b7fcead16078c7363ccef84af13fda8a4becfe1a201bd1b14eb9",
     "src/lib/ouro/squircle-capsules.ts": "9e583c9a72e403655c2a9f42440effdb149a19db6610fc65cb8961b3ab41b20a",
-    "src/lib/ouro/squircle-corners.ts": "c2d89e7845e6f302e5fa69dcb0a1e84d8df06b6771a966e7b4e580980a02b66b",
+    "src/lib/ouro/squircle-corners.ts": "6c96c667560c06bf785aa5e873185ad33e32f8d42291aa1e648b54537c0856bb",
     "src/lib/ouro/squircle-curve.ts": "ac35ca0507b67fbc1e143c16bd3364573260c932f4d2c713e5649161763de1e6",
     "src/lib/ouro/stretched-link.ts": "c4346428583921ffb6671d3e1451c2c0f2309329b4b31ff398e9abf653a510a2",
     "src/lib/ouro/theme-preset-script.ts": "d88c16fe6a32824ed2c7824409fac039b1002338cd000152caace57abb0f7d37",
