@@ -68,7 +68,7 @@ export async function renderSocialCard({ html, assets, fonts, out }) {
   const profile = path.join(work, 'profile');
   const proc = spawn(findChrome(), ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
     '--no-default-browser-check', '--allow-file-access-from-files', `--user-data-dir=${profile}`,
-    '--remote-debugging-port=0', 'about:blank'], { stdio: 'ignore' });
+    '--remote-debugging-port=0', 'about:blank'], { stdio: 'ignore', detached: true });
   try {
     const portFile = path.join(profile, 'DevToolsActivePort');
     for (let i = 0; i < 600 && !fs.existsSync(portFile); i++) await new Promise(r => setTimeout(r, 100));
@@ -108,10 +108,13 @@ export async function renderSocialCard({ html, assets, fonts, out }) {
     await send('Browser.close').catch(() => {});
     ws.close();
   } finally {
-    proc.kill();
-    // Chrome writes its profile until it exits, so wait for the exit (up to 5 s), then retry the removal if a late write lands.
-    await new Promise(r => { if (proc.exitCode !== null || proc.signalCode !== null) return r(); proc.once('exit', r); setTimeout(r, 5000); });
-    fs.rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    // Chrome's helper processes keep writing the profile after the main one dies, so end its whole process group.
+    const exited = new Promise(r => { if (proc.exitCode !== null || proc.signalCode !== null) return r(); proc.once('exit', r); setTimeout(r, 5000); });
+    try { process.kill(-proc.pid, 'SIGKILL'); } catch { proc.kill('SIGKILL'); }
+    await exited;
+    // A folder left in the cache is harmless, so a late write never fails the build.
+    try { fs.rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
+    catch (error) { console.warn(`social card: left ${path.relative(process.cwd(), work)} behind (${error.code})`); }
   }
   console.log(`social card: ${path.relative(process.cwd(), out)} (${content.name}: ${content.headline})`);
   return content;
