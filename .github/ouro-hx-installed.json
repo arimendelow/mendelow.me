@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.708",
-  "tagCommit": "dc31e1e9e9fe3cb8ce111e2803e572ef77ccfea0",
+  "tag": "v1.3.709",
+  "tagCommit": "c5cfa17383eab236843495b3533ee5aca43c131a",
   "files": {
     "lib/ouro/ax/ax-command.ts": "1b55ce39c440b78f21c86b68e3d4bcc57c99d146b0e51ff09527aab24cb9ca8c",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -53,7 +53,7 @@
     "scripts/ouro/check/reach-check.ts": "dfc1188dab0b2aab9e9f1123ec7d113418a2c89fd0309d8cc2ce73e428a307a1",
     "scripts/ouro/check/run.kit.mts": "4487637511d50a710ff37d6ce6592be452a63a05b40f514b76ca6968c2b2b533",
     "scripts/ouro/check/run.ts": "4650c5bfe4e51719cef2a53f5334b440bec72674cc967920574fc85f5990f8c7",
-    "scripts/ouro/check/serve.ts": "eaf5b495eb10615a73d5e3f7f2cc3caa52ed3f527a6124c510d704c8855eceb3",
+    "scripts/ouro/check/serve.ts": "0e564b2fadad376181d2ef23beccbb7ab44a30a5a829fc076ce59bfcf4b77953",
     "scripts/ouro/check/size-check.ts": "a2ed6e07d3c8faf34dc4e816e2aa1ef929a1355a7f1469e2f4f4676abbc3e275",
     "scripts/ouro/check/squircle-paint.ts": "52aac58fecefb1f5cde470dbab342aad39a3362eb70db378f974391e25987d0d",
     "scripts/ouro/check/text-check.ts": "6bfeddf9f3669a6d741f10baf62d94c0be80db620a4d55163187312c57df8934",
@@ -114,7 +114,7 @@
     "src/lib/ouro/color-scheme.ts": "a2a7841be3dd3cb8ddc79e0de76c633b6cf06f61161fc74d574962a8b3264981",
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "3a3f6d4eec06ca1e51b743aecedc3e866227c262a8d55ef2e9a2c9e8d5121a84",
+    "src/lib/ouro/dev.ts": "4add0101312e63fb5cfcf747271c5aad75b2a80553b9d074053a4e83c3dfbb6b",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "1d2d76e724d18ec9aa3c81c3439e14f01949bcaf1f90733b1ebac08a9b374756",
