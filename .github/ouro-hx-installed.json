@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.718",
-  "tagCommit": "f721459ea3209aad773ef0012ac29205bc3bac65",
+  "tag": "v1.3.719",
+  "tagCommit": "9f77d8fee8fc09b2f42dd031c028c39e6ba1ec29",
   "files": {
     "lib/ouro/ax/ax-command.ts": "1b55ce39c440b78f21c86b68e3d4bcc57c99d146b0e51ff09527aab24cb9ca8c",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -56,7 +56,7 @@
     "scripts/ouro/check/run.ts": "61633bea14eeb6b3659bace40f9345548d5d2edb7118600d47b8927a1fcbf09b",
     "scripts/ouro/check/serve.ts": "0e564b2fadad376181d2ef23beccbb7ab44a30a5a829fc076ce59bfcf4b77953",
     "scripts/ouro/check/size-check.ts": "ff113f3b95a6bba072d44a1bdaaa01d6790571820686b9417693d513226c687d",
-    "scripts/ouro/check/squircle-paint.ts": "c810698f31bfbc8cf09408e70b7cf280b1f3fdca8f88c709cdbca83ef4b09b6b",
+    "scripts/ouro/check/squircle-paint.ts": "6332c2171ebd7b84a9f54a784bbda0923902caf392a9519c56cd110a04843eb5",
     "scripts/ouro/check/text-check.ts": "6bfeddf9f3669a6d741f10baf62d94c0be80db620a4d55163187312c57df8934",
     "scripts/ouro/check/theme-check.ts": "a69cec97e9ddc05bd13824ab88c3e194957c65e0500ec767363d5b33666bb8f0",
     "scripts/ouro/check/token-check.ts": "20a334da031b04e76a46c6ac774d819edcc5acc3347d164e2cf1a2785e6fc451",
@@ -115,7 +115,7 @@
     "src/lib/ouro/color-scheme.ts": "a2a7841be3dd3cb8ddc79e0de76c633b6cf06f61161fc74d574962a8b3264981",
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "bc40d700008808336cd93edaefc59787de1ead6b6ba17cdc67abc88fde6f5414",
+    "src/lib/ouro/dev.ts": "17696cf41893c871f78f385fef022a547ddbb561efc4371cbf5b50eb7fd54fba",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "1d2d76e724d18ec9aa3c81c3439e14f01949bcaf1f90733b1ebac08a9b374756",
