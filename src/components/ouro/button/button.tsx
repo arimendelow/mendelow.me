@@ -27,6 +27,7 @@ import { TouchTarget } from "@/lib/ouro/touch-target";
 import { useDevWarnings } from "@/lib/ouro/use-dev-messages";
 import { toneWarning } from "@/lib/ouro/tones";
 import { oneText } from "@/lib/ouro/one-text";
+import { visibleAnimation } from "@/lib/ouro/visible-animation";
 
 /** An icon component, such as one from `lucide-react` or `@heroicons/react`. */
 export type ButtonIcon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -413,6 +414,7 @@ function Spinner({ fadeIn }: { fadeIn: boolean }): JSX.Element {
     >
       <svg
         data-slot="button-spinner-icon"
+        ref={visibleAnimation}
         data-ouro-spinner=""
         viewBox="0 0 24 24"
         fill="none"
