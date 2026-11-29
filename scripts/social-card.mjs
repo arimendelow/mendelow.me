@@ -109,8 +109,9 @@ export async function renderSocialCard({ html, assets, fonts, out }) {
     ws.close();
   } finally {
     proc.kill();
-    await new Promise(r => setTimeout(r, 200));
-    fs.rmSync(work, { recursive: true, force: true });
+    // Chrome writes its profile until it exits, so wait for the exit (up to 5 s), then retry the removal if a late write lands.
+    await new Promise(r => { if (proc.exitCode !== null || proc.signalCode !== null) return r(); proc.once('exit', r); setTimeout(r, 5000); });
+    fs.rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
   console.log(`social card: ${path.relative(process.cwd(), out)} (${content.name}: ${content.headline})`);
   return content;
