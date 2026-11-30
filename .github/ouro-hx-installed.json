@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.749",
-  "tagCommit": "0db5cc04f3549a73a06c545d1ff7d062cfade4c8",
+  "tag": "v1.3.750",
+  "tagCommit": "4dfa749fecdfe13d2a91e86759a3c4592311d17d",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -25,7 +25,7 @@
     "scripts/ouro/check/check.ts": "e9b1a5a2126ff2ffc37346a3bab16d32fab5947ef2c85033921a615d91dd0cf7",
     "scripts/ouro/check/corner-check.ts": "28ef1459c02289fecfc944ea75b977f4a9c768d04038c64807ddf11e6c183463",
     "scripts/ouro/check/decision-check.ts": "b076156e74229b97d6e3d89926fabef086159c54f6685652ff585935147e939a",
-    "scripts/ouro/check/design-check.ts": "4e9c43478934052478487c70fe9e025ea99e799ae7e345870a404ee2b69f39b8",
+    "scripts/ouro/check/design-check.ts": "9258d7272c4dcb6c91ff5dd57cde528539f573d0bb1c0d28f811746e6e8bce77",
     "scripts/ouro/check/fade-check.ts": "e6509aa6f1aa378efdb847a516e91ed59e6524416d12a322538bd15b15ecb680",
     "scripts/ouro/check/fades.ts": "a3f0f241c46f7a3e507e55ba5c229e130846ce246261568ff5e204e685091500",
     "scripts/ouro/check/first-run-ax-tree.swift": "39a97d6549a9fdae2595f4d06f0706a391f913e2dbefdaed24483b24f08569ed",
@@ -115,7 +115,7 @@
     "src/lib/ouro/color-scheme.ts": "a2a7841be3dd3cb8ddc79e0de76c633b6cf06f61161fc74d574962a8b3264981",
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "6760c064d170d61203893fad59f6bb0316aae0536446dfe2f18b2eea9453204c",
+    "src/lib/ouro/dev.ts": "821768ba03a8ff01ddadfb0f782ff09ddd00ef351c286830397f05ced4b01fae",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "1d2d76e724d18ec9aa3c81c3439e14f01949bcaf1f90733b1ebac08a9b374756",
