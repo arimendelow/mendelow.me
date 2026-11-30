@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.742",
-  "tagCommit": "4e223052cdb8786dd72558df7c1b10a8a755b3bc",
+  "tag": "v1.3.743",
+  "tagCommit": "7b3ee71623188cebc0cd3184661c90047a14e391",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -115,7 +115,7 @@
     "src/lib/ouro/color-scheme.ts": "a2a7841be3dd3cb8ddc79e0de76c633b6cf06f61161fc74d574962a8b3264981",
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "045bbee8d8b9fc337f56754a27333e329c82466c113c1e5192d7f16dd3891549",
+    "src/lib/ouro/dev.ts": "acbebcd995608d27391b1eb7615040d7b00964a113a23c2c231539351bd755f3",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "1d2d76e724d18ec9aa3c81c3439e14f01949bcaf1f90733b1ebac08a9b374756",
