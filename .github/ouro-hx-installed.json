@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.743",
-  "tagCommit": "7b3ee71623188cebc0cd3184661c90047a14e391",
+  "tag": "v1.3.744",
+  "tagCommit": "00196c5aac349b1e62c86843b340bde232cf66ea",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -93,7 +93,7 @@
     "src/components/ouro/menu/menu.tsx": "cbb980f06df53e8ab55a0afeb208c3cf2f58b4934629ea5a176f2ba0b0f7e519",
     "src/components/ouro/navbar/navbar-styles.ts": "86323839d748cc3914f7f80b8ca9bf8f3a995cc37aa9da5409cdcaeafc82f9e8",
     "src/components/ouro/navbar/navbar.tsx": "da8c8cd2d4b5f71567517faadcf59bc368f4a2bd9ecbae0275664aee845fccd6",
-    "src/components/ouro/navigation-menu/navigation-menu.tsx": "43046b17b767ff86989c4ef151fe893a01f91c7b33228d8dccc379e75c83d3c3",
+    "src/components/ouro/navigation-menu/navigation-menu.tsx": "81584384fc3f4936d54e347b534e550b36008d0b19cd06c5ff685267ed57fadc",
     "src/components/ouro/page-shell/page-shell.tsx": "0945453ab0245274abe3565832712db97d0e1bea54fccab1f0bee833ef85b7fc",
     "src/components/ouro/popover/popover-parts.tsx": "876f82e9cea54173720f787262e02c0a311a2e45a42af41261a703e54c8eb6cf",
     "src/components/ouro/popover/popover-styles.ts": "aa90a09a3c138da63db61ede7554e5ac91df92b49a3406a996c5d7df06d3a423",
@@ -115,7 +115,7 @@
     "src/lib/ouro/color-scheme.ts": "a2a7841be3dd3cb8ddc79e0de76c633b6cf06f61161fc74d574962a8b3264981",
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "acbebcd995608d27391b1eb7615040d7b00964a113a23c2c231539351bd755f3",
+    "src/lib/ouro/dev.ts": "da75c8844ab63d95f379359329c7084034cc3ce8674787e5406ffd055a6c438a",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "1d2d76e724d18ec9aa3c81c3439e14f01949bcaf1f90733b1ebac08a9b374756",
