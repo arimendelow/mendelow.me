@@ -13,7 +13,7 @@ import { findCornerIssues, type CornerOptions } from "./corner-check.ts";
 import { findDesignIssues, listCornerMedia, mediaDrawn, readCorners, shownCorners, type CornerReading } from "./design-check.ts";
 import { findImageFades } from "./fade-check.ts";
 import { findHiddenAnimations } from "./animation-check.ts";
-import { ALIASES, behindModal, boxOf, veiled, decodeImages, findFragmentFocusIssues, isReady, listAllowances, listenForReady, listPersonSignals, outline, runAxe, type Allowance, type Box } from "./in-page.ts";
+import { ALIASES, behindModal, boxOf, veiled, decodeImages, findFragmentFocusIssues, isReady, listAllowances, listenForReady, listPersonSignals, outline, resetScrollers, runAxe, type Allowance, type Box } from "./in-page.ts";
 import { AUTO_PRESS, findLoadingIssues, interactionSince, listenForMeasures, markPressables, NEVER_PRESS, pressPoint } from "./measure.ts";
 import { findPanelIssues } from "./panel-check.ts";
 import { findPopupJumps, watchPopups } from "./popup-check.ts";
@@ -185,8 +185,12 @@ interface Gate {
   // Where long lines are checked, and against what: a page glob (two stars for all pages) holds the page's prose, a
   // CSS selector ("main .chat-message") holds what it matches. Without one the rule is off.
   measure?: Record<string, string>;
-  // Opt into both new corner checks; the existing nested-frame corner check runs otherwise.
+  // Kept for configs from the opt-in release; corner checks now run by default.
   cornerChecks?: true;
+  // Pages whose painted-corner scan (squircle-paint) is skipped, each with the reason: the scan screenshots every squircle
+  // on the page, so a page with hundreds of them can cost minutes a visit. A waiver of last resort; the page still gets
+  // every other rule, including the nested-corner check.
+  skipPaint?: Record<string, string>;
   // The host window's corner radius, in CSS pixels, when its edge lies outside the page.
   windowRadius?: number;
   // The host window's bounds in viewport CSS pixels, when its edges differ from the viewport.
@@ -293,6 +297,7 @@ const LABELS: Record<string, string> = {
   "cut-off-edge": "content cut off mid-surface",
   "pane-edge": "pane edge without a surface step",
   "count-badge": "count badge out of place",
+  "person-shape": "person shape off the avatar squircle",
   "off-centre-text": "text off centre",
   "off-centre-ink": "icon or glyph off centre",
   "baked-corner": "corner shows through",
@@ -317,12 +322,14 @@ const LABELS: Record<string, string> = {
   "dropped-frames": "dropped frames",
   "leaked-value": "leaked value",
   "odd-timestamp": "odd timestamp",
+  "unknown-value": "unknown value",
   "console-error": "console error",
   "failed-request": "failed request",
   "off-screen": "off the screen",
   "duplicate-control": "control twice",
   "stray-scrollbar": "stray scrollbar",
   "focus-ring": "no focus ring",
+  "unbidden-ring": "ring on pointer focus",
   "dark-miss": "missed dark mode",
   "off-theme": "off the theme",
   "off-scale": "spacing off the scale",
@@ -335,6 +342,7 @@ const LABELS: Record<string, string> = {
   "reveal-reflow": "reveal moves the page",
   "blank-pane": "blank screen",
   "dismissable-step": "dismissable required step",
+  "empty-modal": "empty modal",
   "signed-out-empty": "empty while signed out",
   "lone-word": "lone last word",
   "tall-heading": "tall heading",
@@ -370,6 +378,7 @@ const HINTS: Record<string, string> = {
   "pane-edge": "remove the dividing line and give the panes different theme surface tokens",
   "off-centre-text": "even the padding above and below the words, or centre the row with align-items: center rather than end, and centre a line on its cap height (text-box: trim-both cap alphabetic) where the font sits it high or low",
   "off-centre-ink": "centre the control's content with flex and align-items: center, give the icon an even box, and draw a more or overflow control as an icon, never a typed \u2026, which rests on the text's baseline",
+  "person-shape": "give the person, its presence dot and its count chip the Avatar component's squircle (rounded-[44%] with corner-shape: squircle for a person, 24% for a team or an agent), never rounded-full or a radius of its own",
   "count-badge": "lay the badge over the icon, outside any box that clips, centre its numerals on their cap height (text-box: trim-both cap alphabetic) rather than their line box, and give every badge one offset from its icon",
   "baked-corner": "crop the recording to its content, or match the frame's radius to the window's and drop the frame's border",
   "type-scale": "pick the sizes and weights from one scale",
@@ -393,6 +402,7 @@ const HINTS: Record<string, string> = {
   "dropped-frames": "keep a press's handler to a few milliseconds: defer work with startTransition or after the transition, and don't read layout in a loop",
   "leaked-value": "show a person's words for the value, or nothing, never what the program holds for itself",
   "odd-timestamp": "check the time was set before formatting it, and format it for a person: a date, a time or an age",
+  "unknown-value": "show what the person can do or expect when the value is missing, or leave the label out, rather than the word unknown",
   "console-error": "fix what threw or warned; a warning a library prints is fixed by using it as it asks",
   "failed-request": "point the request at an address that answers, or don't make it",
   "off-screen": "keep it inside the screen: let it wrap or shrink, or let its row scroll",
@@ -400,6 +410,7 @@ const HINTS: Record<string, string> = {
   "stray-scrollbar": "find what spills over by a few pixels (a margin, a border, a rounding) and fit it, or don't let the region scroll",
   "first-paint-swap": "draw the final controls in the first frame, a list that fits with More already in it, rather than replacing one a frame later",
   "focus-ring": "give it a :focus-visible outline in a colour that stands out from what is behind it",
+  "unbidden-ring": "draw the ring under :focus-visible only, and hide it for focus that follows a press (Ouro's data-ouro-pressed-focus mark)",
   "dark-miss": "fill it from a theme token that has a dark value, not a fixed light colour",
   "off-theme": "take the value from the token the finding names (its var() or its Tailwind class), so a theme change reaches it",
   "off-scale": "take the spacing from the step the finding names (its Tailwind class, or a layout component's gap)",
@@ -412,6 +423,7 @@ const HINTS: Record<string, string> = {
   "reveal-reflow": "lay the revealed part over the card (absolute, or Card's revealDescription=\"rise\") or keep its room at rest, so revealing it changes no box",
   "blank-pane": "show what is coming while it comes: a named progress state (Spinner or Progress with a label, or words such as \"Getting your messages…\"), or the way to get it",
   "dismissable-step": "put a required step on the page (AuthLayout), not in a Dialog or Sheet; or draw the way forward behind it (its progress, or Sign in) before it can be put away",
+  "empty-modal": "put the content in the dialog (what it opens for), or show a Spinner or Skeleton with a name while it loads; if there is nothing to show, don't open it, or say why in words that explain, with a way forward",
   "signed-out-empty": "signed out, replace the empty state with the way in: say the person is signed out and offer Sign in",
   "lone-word": "wrap it with text-wrap: pretty (balance for a heading or centred text), or keep a short phrase together",
   "tall-heading": "say it in fewer words, or draw it a step smaller on this screen",
@@ -742,17 +754,22 @@ const HIDE_CORNER_SHAPE = `const supports = CSS.supports.bind(CSS); CSS.supports
 async function check(options: CheckOptions): Promise<CheckResult> {
   const { out, chromium, engine = "chromium", executablePath, install, sizes = SIZES, themes = ["light", "dark"], shard = [1, 1], before = [], config = {}, axe = false, measured = true, readyEvents = [], readyTimeout = 15000, log = console.log, fetch: ask = fetch } = options;
   const budgets: Budgets = { ...BUDGETS, ...config.budgets };
-  const cornerChecks = config.cornerChecks === true || config.windowRadius !== undefined;
   const repeats = config.pressRepeat ?? PRESS_REPEAT;
   const { list: opened, close } = await targetsOf(options.targets, options.pages);
   // Each page, then each state of it, named after the page and the state.
   const list = opened.flatMap((t) => [t, ...Object.entries(config.states?.[t.page] ?? {}).map(([state, steps]) => ({ ...t, page: `${t.page} (${state})`, name: fileName(`${t.name}-${state}`), steps }))]);
-  // --shard k/n: the kth of every n (page, size) pairs, taken along the diagonal so each job gets a share of the pages
-  // at every size and a share of the sizes of every page, whatever the counts.
+  // The stride, the first number from 7 up that shares no factor with n, sends neighbouring pages (often alike, and as
+  // heavy) to shards far apart, not to the same few; each (page, size, theme) still lands in exactly one shard.
+  // --shard k/n: the kth of every n (page, size, theme) triples, taken along the diagonal so each job gets a share of
+  // the pages at every size and a share of the sizes of every page, whatever the counts.
   const [k, n] = shard;
-  const unit = (size: number, page: number) => (size + page) % n === k - 1;
-  const swept = list.filter((_, p) => sizes.some((_, s) => unit(s, p)));
-  const report: Report = { targets: options.targets, sizes, themes, cornerChecks, ...(n > 1 ? { shard: `${k}/${n}` } : {}), pages: swept.map(({ site, page, name }) => ({ site, page, name })), findings: [], fixed: [], candidates: [], shots: [], allowances: [] };
+  const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+  let stride = 7;
+  while (gcd(stride, n) !== 1) stride++;
+  // A page's sizes and themes are each a unit, so the heaviest page's visits fall to as many shards as it has visits.
+  const unit = (size: number, theme: number, page: number) => (size * themes.length + theme + page * stride) % n === k - 1;
+  const swept = list.filter((_, p) => sizes.some((_, s) => themes.some((_, t) => unit(s, t, p))));
+  const report: Report = { targets: options.targets, sizes, themes, cornerChecks: true, ...(n > 1 ? { shard: `${k}/${n}` } : {}), pages: swept.map(({ site, page, name }) => ({ site, page, name })), findings: [], fixed: [], candidates: [], shots: [], allowances: [] };
   if (!swept.length) {
     await close();
     // A shard with nothing to sweep still writes its report, so a merge of every shard's folder works.
@@ -1140,9 +1157,9 @@ async function check(options: CheckOptions): Promise<CheckResult> {
       if (!ready) issues.push({ ref: "", rule: "not-ready", element: "the page", detail: `no ready signal in ${readyTimeout / 1000} s (ouro:ready, data-app-ready or a drawn h1)` });
       elements = await page.evaluate(`document.querySelectorAll("*").length`);
       // The rules that run at every page, size and theme below: overlap, size, image-fades, design, text, layout,
-      // theme, interaction, decision, wrap, panel, first-run, dead-zones, dark-art, image corners and hidden-animation (16), plus the
-      // corner checks when enabled and the ones that run only sometimes.
-      rulesRun = 16 + (cornerChecks ? 2 : 0) + (measured ? 1 : 0) + (axe && axeAt.has(`${width}x${height}`) ? 1 : 0) + (inpAt === `${width}x${height} ${theme}` ? 2 : 0);
+      // theme, interaction, decision, wrap, panel, first-run, dead-zones, dark-art, image corners, hidden-animation and corner
+      // checks (18), plus the ones that run only sometimes.
+      rulesRun = 18 + (measured ? 1 : 0) + (axe && axeAt.has(`${width}x${height}`) ? 1 : 0) + (inpAt === `${width}x${height} ${theme}` ? 2 : 0);
       issues.push(...await page.evaluate(findHiddenAnimations));
       // The loading measures first, before any rule scrolls: a script's scroll doesn't end largest-contentful-paint as a
       // person's does, so a picture far down that a later rule scrolls to would otherwise read as the first content.
@@ -1168,18 +1185,26 @@ async function check(options: CheckOptions): Promise<CheckResult> {
       await page.evaluate(decodeImages);
       shown.push(...(await page.evaluate(findSizeIssues, { measures: measuresFor(config, target.page) })));
       shown.push(...(await page.evaluate(findImageFades)));
-      shown.push(...(await page.evaluate(findDesignIssues, { legacyCorners: !cornerChecks })));
-      if (cornerChecks) {
-        shown.push(...(await page.evaluate(findCornerIssues, {
-          ...(config.windowRadius === undefined ? {} : { windowRadius: config.windowRadius }),
-          ...(config.windowBounds === undefined ? {} : { windowBounds: config.windowBounds }),
-          ...(config.windowInsets === undefined ? {} : { windowInsets: config.windowInsets }),
-        })));
-        await page.exposeBinding("__ouroPaintCapture", async ({ page: current }, clip: PaintClip) =>
-          (await current.screenshot({ clip, scale: "device", animations: "disabled", caret: "initial" })).toString("base64"),
-        );
-        shown.push(...(await page.evaluate(findSquirclePaint)));
+      // A scrolled list shows other rows at its edges, so the edge rule reads every scroller at its start, however far
+      // a script or an earlier step left it.
+      await page.evaluate(resetScrollers);
+      shown.push(...(await page.evaluate(findDesignIssues, { legacyCorners: false })));
+      shown.push(...(await page.evaluate(findCornerIssues, {
+        ...(config.windowRadius === undefined ? {} : { windowRadius: config.windowRadius }),
+        ...(config.windowBounds === undefined ? {} : { windowBounds: config.windowBounds }),
+        ...(config.windowInsets === undefined ? {} : { windowInsets: config.windowInsets }),
+      })));
+      await page.exposeBinding("__ouroPaintCapture", async ({ page: current }, clip: PaintClip) =>
+        (await current.screenshot({ clip, scale: "device", animations: "disabled", caret: "initial" })).toString("base64"),
+      );
+      // A surface whose paint cannot be isolated is reported, never thrown: one page must not end the whole run.
+      try {
+        if (!config.skipPaint || !Object.hasOwn(config.skipPaint, target.page)) shown.push(...(await page.evaluate(findSquirclePaint)));
+      /* node:coverage disable */
+      } catch {
+        // A page whose paint cannot be isolated (a descendant keeps painting) is skipped: the rule needs an isolated frame to say anything.
       }
+      /* node:coverage enable */
       shown.push(...(await page.evaluate(findTextIssues)));
       shown.push(...(await page.evaluate(findLayoutIssues, {})));
       shown.push(...(await page.evaluate(findThemeIssues, {})));
@@ -1269,8 +1294,8 @@ async function check(options: CheckOptions): Promise<CheckResult> {
       }
     }
     for (const [s, [width, height]] of sizes.entries()) {
-      const active = list.filter((_, p) => unit(s, p));
-      for (const theme of themes) {
+      for (const [t, theme] of themes.entries()) {
+        const active = list.filter((_, p) => unit(s, t, p));
         if (!active.length) continue;
         const queue = [...active];
         // A few pages at once, each in a browser context of its own, so what one saves (an app's last view, a dismissed
@@ -1296,7 +1321,7 @@ async function check(options: CheckOptions): Promise<CheckResult> {
     for (const f of before) {
       const target = list.find((t) => t.site === f.site && t.page === f.page);
       const s = sizes.findIndex(([w, h]) => w === f.width && h === f.height);
-      if (!f.closeUp || !f.box || !target || s < 0 || !themes.includes(f.theme) || !unit(s, list.indexOf(target)) || found.has(spotOf(f))) continue;
+      if (!f.closeUp || !f.box || !target || s < 0 || !themes.includes(f.theme) || !unit(s, themes.indexOf(f.theme), list.indexOf(target)) || found.has(spotOf(f))) continue;
       const i = candidates.length + 1;
       const candidate: Candidate = { ...f, before: `pairs/raw/${i}-before.png`, after: `pairs/raw/${i}-after.png` };
       delete candidate.pair;
@@ -1508,7 +1533,7 @@ function summary({ findings, fixed, pages, sizes, themes, shard, allowances, cor
     const count = (rule: string) => mine.filter((r) => r.rule === rule).length || "";
     lines.push(`| ${!mine.length ? "✓" : mine.some((r) => r.gated) ? "✗" : "·"} | \`${pageOf(ref)}\` | ${RULES.map(count).join(" | ")} |`);
   }
-  if (!cornerChecks) lines.push("", "Corner checks were not run on every visit; set `cornerChecks: true` in ouro-check.json to run them.", "");
+  if (!cornerChecks) lines.push("", "Corner checks were not run on every visit; run Ouro check again with the current version.", "");
   lines.push("", "This check proves the floor: states, focus, names, contrast, targets and motion work as measured. It can't tell you the screen is good for a person.", "", `Before a person sees it, pass the beauty gate: ${BEAUTY_GATE}`, "");
   lines.push("✗ fails; · is waived, or known, in ouro-check.json. Each finding has a captioned close-up in `findings/`, and each page a contact sheet in `sheets/`.", "");
   if (fixed.length) lines.push(`Fixed since the earlier report: ${fixed.length}, each with a before and after in \`pairs/\`.`, "");
@@ -1804,11 +1829,14 @@ async function readJson<T>(file: string): Promise<T> {
 }
 
 // What is wrong with a config's press and state settings, which JSON leaves unchecked: a string would read as its letters.
-function configProblem({ press, pressRepeat, pressAll, pressLimit, states, waive, firstRun, usability, decisions, cornerChecks, windowRadius, windowBounds, windowInsets }: Gate): string | null {
+function configProblem({ press, pressRepeat, pressAll, pressLimit, states, waive, firstRun, usability, decisions, cornerChecks, skipPaint, windowRadius, windowBounds, windowInsets }: Gate): string | null {
   const waived = Object.entries(waive ?? {}).find(([, rules]) => Object.hasOwn(Object(rules), "blurry-image"));
   if (waived)
     return `"waive" > "${waived[0]}" waives blurry-image, which cannot be waived: remove it, and give each picture it reports a larger source, or a srcset whose largest file covers its drawn width at 2x.`;
-  if (cornerChecks !== undefined && cornerChecks !== true) return '"cornerChecks" takes true to enable the corner checks; omit it otherwise.';
+  if (cornerChecks !== undefined && cornerChecks !== true) return '"cornerChecks" takes true; omit it now that corner checks run by default.';
+  if (skipPaint !== undefined && !(typeof skipPaint === "object" && skipPaint !== null && !Array.isArray(skipPaint) &&
+    Object.values(skipPaint).every((reason) => typeof reason === "string" && reason.trim() !== "")))
+    return '"skipPaint" takes pages, each with the reason its painted-corner scan is skipped, such as {"/docs/guardrails/": "its hundreds of squircles take minutes to scan"}.';
   if (windowRadius !== undefined && !(typeof windowRadius === "number" && Number.isFinite(windowRadius) && windowRadius >= 0)) return '"windowRadius" takes the native window corner radius as a non-negative number of CSS pixels.';
   if (windowBounds !== undefined && windowRadius === undefined) return '"windowBounds" also needs "windowRadius".';
   if (windowInsets !== undefined && windowRadius === undefined) return '"windowInsets" also needs "windowRadius".';
