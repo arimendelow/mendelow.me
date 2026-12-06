@@ -162,7 +162,7 @@ function findLayoutIssues({ cutPx = 2, minScroll = 1, maxScroll = 8, gapMin: gap
 
   // Scrolls for almost nothing.
   const lists = "ul, ol, table, [role=list], [role=listbox], [role=log], [role=feed], [role=grid], [role=tree]";
-  const listRegion = (el: Element) => el.matches(lists) || el.firstElementChild?.matches(lists) || Boolean(el.querySelector('[data-ouro="message"]'));
+  const listRegion = (el: Element) => el.matches(lists) || el.firstElementChild?.matches(lists) || Boolean(el.querySelector('[data-ouro="message"], [data-ouro-message-list-item]'));
   for (const el of [document.documentElement, ...document.body.querySelectorAll("*")]) {
     const s = getComputedStyle(el);
     const page = el === document.documentElement;
@@ -184,7 +184,8 @@ function findLayoutIssues({ cutPx = 2, minScroll = 1, maxScroll = 8, gapMin: gap
   const gapMin = probe.getBoundingClientRect().width;
   probe.remove();
   const touchPx = 0.5;
-  const clear = (c: string) => c === "rgba(0, 0, 0, 0)" || /\/ 0\)$/.test(c);
+  const clear = (c: string) => c === "transparent" || /\/\s*0(?:\.0+)?\s*\)$/.test(c) ||
+    /^rgba\([^,]*,[^,]*,[^,]*,\s*0(?:\.0+)?\s*\)$/.test(c);
   const behind = (el: Element) => {
     for (let n = el.parentElement; n; n = n.parentElement) if (!clear(getComputedStyle(n).backgroundColor)) return getComputedStyle(n).backgroundColor;
     return "";
