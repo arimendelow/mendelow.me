@@ -1,5 +1,5 @@
 // The family bar and footer: the same links, in the same order, on every Ouro family site (src/family.json is a
-// byte-for-byte copy of ourostack/.github brand/family.json). Pure links, rendered to HTML with no script.
+// byte-for-byte copy of ourostack/.github brand/family.json). Plain links, whole in the server HTML.
 import { FamilyBar } from "@/components/ouro/family-bar/family-bar";
 import { FamilyFooter } from "@/components/ouro/family-bar/family-footer";
 import { Link } from "@/components/ouro/link/link";
@@ -9,7 +9,9 @@ import { gutters } from "@/site";
 const current = "ari";
 
 export function SiteFamilyBar() {
-  // Shown at every width, with no script: on a phone one row that scrolls sideways, then the sticky navbar.
+  // Shown at every width: on a phone one row that scrolls sideways, then the sticky navbar. With no script it is the
+  // whole strip; the page hydrates it (client:load) so FamilyBar can fade whichever edge has links cut off, the cue that
+  // the row scrolls.
   return (
     <div className="family-bar-wrap">
       <FamilyBar links={family.links} current={current} label="Sites" className={gutters} />

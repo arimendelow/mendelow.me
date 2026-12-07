@@ -36,7 +36,9 @@ assert.equal(lead.querySelectorAll('figure img').length, 0, 'No photo in the Our
 for (const part of ['carousel', 'checklist', 'celebrate', 'button']) assert.ok(island.querySelector(`[data-ouro="${part}"]`), `The showcase plays with the real ${part}`);
 const caption = lead.querySelector('figure figcaption');
 assert.ok(caption && hrefs(caption).includes('https://ui.ouroboros.bot/docs/'), 'The showcase links to the live components');
-assert.equal(doc.querySelectorAll('astro-island').map(i => i.getAttribute('client')).filter(c => c !== 'visible').length, 1, 'Only the navigation hydrates on load');
+// The family bar hydrates on load too (2026-12-06): FamilyBar fades whichever end of its row has links cut off only once
+// its script runs, and that fade is the phone's cue that the row scrolls. It adds about 3 KB gzipped on the navigation's React.
+assert.deepEqual(doc.querySelectorAll('astro-island').filter(i => i.getAttribute('client') !== 'visible').map(i => i.getAttribute('component-export')).sort(), ['SiteFamilyBar', 'SiteNav'], 'Only the family bar and the navigation hydrate on load');
 // The launch copy (2026-11-23): Ouro UI is the whole kit, and the entry says why, in Ari's words: a lesson one app
 // teaches reaches every app, and paying stays his.
 assert.match(text(lead), /Ouro UI is my biggest bet, because it touches everything else I make\./);

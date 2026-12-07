@@ -43,7 +43,7 @@ const headScript = `document.documentElement.classList.add("js");${colorSchemeSc
 {/* First in body, so Safari keeps focus where a person is on a page opened at a place on it (/#contact) as later styles load. */}
 <script is:inline set:html={fragmentFocusScript()}></script>
 <SkipLink />
-<SiteFamilyBar />
+<SiteFamilyBar client:load />
 <SiteNav client:load />
 <main id="main" tabindex="-1">
   <slot />

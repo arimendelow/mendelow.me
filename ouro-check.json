@@ -3,22 +3,10 @@
     "narrow-text": [
       "This paragraph wraps at 1280px in a 1920px column, leaving the rest empty. Let it use the width it has: remove `.wrap { max-width: calc(var(--maxw) + 2 * var(--gutter)) }`. If the design sets a measure on purpose, declare it at 40ch or wider: read the max-width from a --measure-* token, add data-ouro-measure to the text, or set \"measure\" in ouro-check.json."
     ],
-    "near-miss": [
-      "3.5px apart: more than 0 and under the 8px minimum gap, so neither touching nor clearly apart",
-      "5.1px apart: more than 0 and under the 8px minimum gap, so neither touching nor clearly apart",
-      "6.2px apart: more than 0 and under the 10px minimum gap, so neither touching nor clearly apart",
-      "6px apart: more than 0 and under the 8px minimum gap, so neither touching nor clearly apart",
-      "7.5px apart: more than 0 and under the 10px minimum gap, so neither touching nor clearly apart",
-      "7.6px apart: more than 0 and under the 8px minimum gap, so neither touching nor clearly apart"
-    ],
     "off-centre-text": [
       "its text sits 4.0px high, by its cap height: even the padding above and below it, and centre it on its cap height, not its line box",
       "its text sits 4.5px high, by its cap height: even the padding above and below it, and centre it on its cap height, not its line box",
       "its text sits 6.3px high, by its cap height: even the padding above and below it, and centre it on its cap height, not its line box"
-    ],
-    "cut-off-edge": [
-      "content is clipped at the right and left into the same surface: use a step between theme surface tokens",
-      "content is clipped at the right into the same surface: use a step between theme surface tokens"
     ]
   }
 }
