@@ -121,7 +121,7 @@ export function Work({ showcase, xray }: { showcase?: ReactNode; xray?: ReactNod
               </figcaption>
               {/* The tea framed as an app's window, as the Nautilus frames its compositions: its file and X-ray in the bar,
                   the Ouro HX components it is built from along its foot. */}
-              <AppWindow title="tea.tsx" actions={<span className="when-script">{xray}</span>} builtWith={["Carousel", "Checklist", "Celebrate", "CopyButton", "Button"]}>
+              <AppWindow title="tea.tsx" actions={<span className="when-script showcase-xray">{xray}</span>} builtWith={["Carousel", "Checklist", "Celebrate", "CopyButton", "Button"]}>
                 <div className="showcase-body">{showcase}</div>
               </AppWindow>
             </figure>
