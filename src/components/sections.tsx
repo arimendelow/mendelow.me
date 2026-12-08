@@ -72,7 +72,7 @@ export function Now() {
             I'm a founding member of the team, and most of my work starts before any code: sitting with the builders, product owners, and collaborators at our customers, and listening to how their work is actually changing now that agents are part of it. That habit goes back to <Link href="https://www.nsf.gov/funding/initiatives/i-corps">NSF I-Corps</Link> with <Link href="#sulis">Sulis</Link>, my solar water-sanitization startup: ask for specific stories about what already happened, don't put words in anyone's mouth, and keep digging past the first answer.
           </p>
           <p>
-            The rest is building for agents: helping them stay oriented, organizing the work around them, and measuring whether the new way of working is better. I run my own work that way every day, on <Link href="https://ouroboros.bot/desk/">Desk</Link>, and my team runs on Crew, the shared workspace I built on top of it for us and our agents. I share how I do it in <Link href="https://ouroboros.bot/approach/">How I work</Link>, and how it started in <Link href="https://ouroboros.bot/blog/stop-being-the-glue/">Stop being the glue</Link>.
+            The rest is building for agents: helping them stay oriented, organizing the work around them, and measuring whether the new way of working is better. I run my own work that way every day, on <Link href="https://desk.ouroboros.bot/">Desk</Link>, which keeps my agents' context in plain Markdown and Git I own, and my team runs on Crew, the shared workspace I built on top of it for us and our agents. I share how I do it in <Link href="https://ouroboros.bot/approach/">How I work</Link>, and how it started in <Link href="https://ouroboros.bot/blog/stop-being-the-glue/">Stop being the glue</Link>.
           </p>
         </div>
       </PageShell>
@@ -82,7 +82,7 @@ export function Now() {
 
 const ouroTools = [
   { href: "https://ouroboros.bot/#ouroboros", art: "ouro-render", name: "Ouroboros", summary: "The agent harness where it all started" },
-  { href: "https://ouroboros.bot/#desk", art: "desk-render", name: "Desk", summary: "Where agents keep their work, with Crew for teams" },
+  { href: "https://desk.ouroboros.bot/", art: "desk-render", name: "Desk", summary: "Your agents' context in plain Markdown and Git, with Crew for teams" },
   { href: "https://ouroboros.bot/#ouro-md", art: "ouro-md-icon", name: "Ouro MD", summary: "A Mac Markdown editor for reading what agents write" },
   { href: "https://ouroboros.bot/#ouro-ui", art: "ouro-hx-render", name: "Ouro UI", summary: "For every interface you build, ready to use today" },
   { href: "https://ouroboros.bot/#m365crawl", art: "m365crawl-render", name: "m365crawl", summary: "Teams chats, mail, and meetings in one archive agents can search" },
@@ -493,7 +493,7 @@ export function AgentsStory() {
                 <Link href="#desk-march-to-may-2026" tone="secondary">March to May 2026, the first desk.</Link>
               </h3>
               <p>
-                The planner and doer became shared skills. At work I gave my agents a Git repository for their tasks, and their first entries were complaints about juggling GitHub accounts. That was the first desk. In May I split it into <Link href="https://ouroboros.bot/desk/">Desk</Link>, which anyone can use, and MS Desk, the Microsoft layer on top.
+                The planner and doer became shared skills. At work I gave my agents a Git repository for their tasks, and their first entries were complaints about juggling GitHub accounts. That was the first desk. In May I split out <Link href="https://desk.ouroboros.bot/">Desk</Link>, which anyone can use.
               </p>
             </li>
             <li className="beat" id="desk-june-to-september-2026">
