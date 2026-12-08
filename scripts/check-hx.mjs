@@ -51,13 +51,16 @@ assert.equal(hrefs(doc).filter(href => /ouro-ax/.test(href)).length, 0);
 console.log('PASS: Ouro UI leads Selected work with a live showcase that hydrates when seen, both halves and its links, and readiness stays honest.');
 
 // Ouro on the personal site: a description, then every tool in it as one list, each row linking to its own section
-// on ouroboros.bot. Ouro UI carries the same readiness as on ouroboros.bot.
+// on ouroboros.bot, or to the tool's own address where it has one (Desk, desk.ouroboros.bot, since 2026-12-08: one
+// flagship Desk page). Ouro UI carries the same readiness as on ouroboros.bot.
+const ownAddress = { Desk: 'https://desk.ouroboros.bot/' };
 const list = doc.querySelector('#ouro #ouro-tools');
 assert.ok(list, 'Missing the list of Ouro tools');
 const rows = list.querySelectorAll('li').map(li => ({ href: li.querySelector('a[href]')?.getAttribute('href'), name: text(li.querySelector('a[href]')), summary: text(li).slice(text(li.querySelector('a[href]')).length).trim(), img: li.querySelector('img')?.getAttribute('src') }));
 assert.deepEqual(rows.map(row => row.name), ['Ouroboros', 'Desk', 'Ouro MD', 'Ouro UI', 'm365crawl', 'Ouro Shepherd', 'Ouro Butler', 'Friends', 'The factory']);
 for (const row of rows) {
-  assert.match(row.href, /^https:\/\/ouroboros\.bot\/#[a-z0-9-]+$/, `${row.name} links to its section on ouroboros.bot`);
+  if (ownAddress[row.name]) assert.equal(row.href, ownAddress[row.name], `${row.name} links to its own address`);
+  else assert.match(row.href, /^https:\/\/ouroboros\.bot\/#[a-z0-9-]+$/, `${row.name} links to its section on ouroboros.bot`);
   assert.ok(row.img && served(row.img), `${row.name} shows its art`);
 }
 const hx = rows.find(row => row.name === 'Ouro UI');
