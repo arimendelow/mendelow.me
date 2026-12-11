@@ -50,7 +50,11 @@ const headScript = `document.documentElement.classList.add("js");${colorSchemeSc
 </main>
 <footer class="site-footer">
   <SiteFooter />
-  <div class={`wrap footer-theme ${gutters}`}><FooterTheme client:visible /></div>
+  <div
+    class={`footer-theme ${gutters}`}
+    data-ouro-allow="squircle-paint"
+    data-ouro-allow-why="ThemePicker draws its chosen ring 4px outside its option button as a nested squircle layer; upstream ouro-check false positive tracked in ourostack/ouro-ui#5387 (fix in ourostack/ouro-ui#5410)."
+  ><FooterTheme client:visible /></div>
 </footer>
 <slot name="end" />
 </body>

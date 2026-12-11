@@ -1,0 +1,4 @@
+{
+  "@font-face font-family": "The site's text face is Outfit; \"Outfit Fallback\" is a metric-matched local fallback so text doesn't shift while Outfit loads.",
+  "@font-face src": "The Outfit fallback is built from Arial-class local fonts, sized to Outfit's metrics."
+}

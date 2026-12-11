@@ -93,7 +93,7 @@ const ouroTools = [
 ] as const;
 
 function ToolArt({ art }: { art: string }) {
-  if (art === "ouro-md-icon") return <img src="/assets/ouro-md-icon.png" width="40" height="40" alt="" loading="lazy" decoding="async" />;
+  if (art === "ouro-md-icon") return <img className="tool-mark-tile" src="/assets/ouro-md-icon.png" width="40" height="40" alt="" loading="lazy" decoding="async" />;
   return <img src={`/assets/${art}-128.webp`} srcSet={`/assets/${art}-128.webp 1x, /assets/${art}-256.webp 2x`} width="40" height="40" alt="" loading="lazy" decoding="async" />;
 }
 
@@ -176,9 +176,10 @@ export function Work({ showcase, xray }: { showcase?: ReactNode; xray?: ReactNod
               <div
                 className="card-media"
                 data-ouro-allow="off-theme"
-                data-ouro-allow-why="In light mode this box is the colour of Spoonjoy's own page in the capture, so the capture shows no seam; dark mode takes the theme's card."
+                data-ouro-allow-why="The box matches Spoonjoy's own page background in both light and dark captures so neither capture shows a seam."
               >
-                <img src="/assets/spoonjoy-recipe.webp" width="1440" height="1200" loading="lazy" decoding="async" alt="Ari's Mushroom Risotto recipe page on Spoonjoy: three bowls of risotto topped with parmesan and green onion." />
+                <img className="shot-day" src="/assets/spoonjoy-recipe.webp" width="1440" height="1200" loading="lazy" decoding="async" alt="Ari's Mushroom Risotto recipe page on Spoonjoy: three bowls of risotto topped with parmesan and green onion." />
+                <img className="shot-night" src="/assets/spoonjoy-recipe-dark.webp" width="1440" height="1200" loading="lazy" decoding="async" alt="Ari's Mushroom Risotto recipe page on Spoonjoy, in dark mode: three bowls of risotto topped with parmesan and green onion." />
               </div>
               <figcaption className="card-caption">
                 My <Link href="https://spoonjoy.app/recipes/cmq35k4c10001zn0npvsmw05z">mushroom risotto in Spoonjoy</Link>, one tap from cook mode.

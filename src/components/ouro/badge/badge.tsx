@@ -142,20 +142,16 @@ const base =
   "relative isolate box-border inline-flex shrink-0 items-center gap-1 align-middle " +
   // Stryker disable next-line StringLiteral: a class string in a class position, unchanged but for the joining plus
   "h-ouro-6 rounded-ouro-md border border-solid px-2 text-xs/none font-medium whitespace-nowrap no-underline " +
-  // Where corner-shape is missing, the surface slot paints the background, border and state layer instead (see ouro-base.css).
-  "bg-(--ouro-bg) border-(--ouro-bd)";
+  // The state layer (ouro-base.css) paints the hover and pressed wash on the control itself and its border colour from --ouro-bd.
+  "bg-(--ouro-bg) state-layer";
 
 // Only for the link and button kinds: press feedback, a state layer and the focus ring,
 // as on Button.
 const interactive =
   "press cursor-pointer select-none touch-manipulation [-webkit-tap-highlight-color:transparent] " +
   "outline-ring outline-offset-2 focus-visible:outline-2 focus-visible:outline-solid " +
-  "before:pointer-events-none before:absolute before:-inset-px before:rounded-[inherit] before:[corner-shape:inherit] before:bg-current " +
-  "before:opacity-0 before:transition-opacity before:duration-(--ouro-duration-fast) before:ease-[ease] " +
-  // Stryker disable next-line StringLiteral: a class string in a class position; test/state-hovers.test.tsx reads its tokens, outside this file's tests
-  "not-data-disabled:not-active:pointer-fine:hover:before:opacity-[var(--ouro-state-hover,8%)] not-data-disabled:active:before:opacity-[var(--ouro-state-pressed,14%)] " +
   // Stryker disable next-line StringLiteral: a class string in a class position, which no test reads
-  "not-data-disabled:not-active:pointer-fine:hover:[--ouro-state:var(--ouro-state-hover,8%)] not-data-disabled:active:[--ouro-state:var(--ouro-state-pressed,14%)] " +
+  "not-data-disabled:not-active:pointer-fine:hover:[--ouro-state:var(--ouro-state-hover,8%)] not-data-disabled:active:[--ouro-state:var(--ouro-state-pressed,14%)] not-data-disabled:pointer-fine:hover:state-wash not-data-disabled:active:state-wash " +
   "motion-safe:not-data-disabled:active:scale-(--ouro-press-scale) " +
   "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50";
 
@@ -165,7 +161,7 @@ const interactive =
 // text-[0.625rem], leading-none), so this feature's CSS costs nothing on a page that already renders either pill, and
 // tabular-nums alone already sets font-variant-numeric: a second, bracketed copy of the same property was dead weight.
 const countClass =
-  "h-ouro-4 min-w-ouro-4 justify-center gap-0 rounded-full px-[3px] text-[0.625rem] leading-none font-semibold tabular-nums [text-box:trim-both_cap_alphabetic] " +
+  "h-ouro-4 min-w-ouro-4 justify-center gap-0 rounded-full px-[3px] text-[0.625rem] leading-none font-semibold tabular-nums " +
   "[--ouro-bd:transparent] [--ouro-bg:var(--ouro-count,#c50f1f)] text-white contrast-more:[--ouro-bd:currentColor]";
 const countOverlayClass = "absolute end-(--ouro-count-x,-6px) top-(--ouro-count-y,-4px) z-10";
 
@@ -299,6 +295,17 @@ export function Badge(props: BadgeProps): JSX.Element {
   // screen readers hear) it stays in the badge's middle.
   const icon = Icon && <Icon aria-hidden="true" className="relative -ms-0.5 size-ouro-3_5 shrink-0 [&:has(+.sr-only)]:ms-0" />;
   const statusDot = dot && <span data-slot="badge-dot" data-ouro-dot="" aria-hidden="true" className="relative size-ouro-1_5 shrink-0 rounded-full bg-current" />;
+  // Trim the label's line box to its cap height so the words sit at the vertical middle of the pill on every platform
+  // (as Button's button-label does); leave element children (such as an .sr-only label after an icon) unwrapped.
+  const raw = oneText(children);
+  const label =
+    typeof raw === "string" || typeof raw === "number" ? (
+      <span data-slot="badge-label" className="[text-box:trim-both_cap_alphabetic]">
+        {raw}
+      </span>
+    ) : (
+      raw
+    );
 
   if (rest.href !== undefined) {
     const { type: _type, disabled: _disabled, ...anchorProps } = rest as Omit<BadgeLinkProps, keyof BadgeBaseProps>;
@@ -307,7 +314,7 @@ export function Badge(props: BadgeProps): JSX.Element {
         <TouchTarget />
         {statusDot}
         {icon}
-        {oneText(children)}
+        {label}
       </RouterLink>
     );
   }
@@ -318,7 +325,7 @@ export function Badge(props: BadgeProps): JSX.Element {
         <TouchTarget />
         {statusDot}
         {icon}
-        {oneText(children)}
+        {label}
       </BaseButton>
     );
   }
@@ -328,7 +335,7 @@ export function Badge(props: BadgeProps): JSX.Element {
     <span data-slot="badge" {...(spanProps as HTMLAttributes<HTMLSpanElement>)} ref={ref} data-ouro="badge" className={cn(base, look, className)}>
       {statusDot}
       {icon}
-      {oneText(children)}
+      {label}
     </span>
   );
 }

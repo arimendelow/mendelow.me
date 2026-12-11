@@ -8,9 +8,24 @@ test("the page column and section rhythm are Ouro's PageShell and PageSection, n
   const css = read("src/styles/site.css");
   assert.doesNotMatch(css, /^\.wrap\s*\{/m);
   assert.doesNotMatch(css, /^\.section\s*\{/m);
-  for (const path of ["src/components/sections.tsx", "src/pages/index.astro", "src/pages/404.astro"]) {
-    assert.doesNotMatch(read(path), /(class|className)="(wrap|section)\b/, `${path} still hand-rolls the shell`);
+  for (const path of ["src/components/sections.tsx", "src/components/Family.tsx", "src/layouts/Base.astro", "src/pages/index.astro", "src/pages/404.astro"]) {
+    assert.doesNotMatch(read(path), /(?:class|className)=(?:"|\{`)(?:[^"`]*\s)?(wrap|section)\b/, `${path} still hand-rolls the shell`);
   }
+  assert.match(read("src/components/Family.tsx"), /className=\{`footer-band \$\{gutters\}`\}/);
+});
+
+test("Spoonjoy ships light and dark captures that follow .dark and prefers-color-scheme", () => {
+  const sections = read("src/components/sections.tsx");
+  const css = read("src/styles/site.css");
+  assert.match(sections, /className="shot-day"[^>]*src="\/assets\/spoonjoy-recipe\.webp"/);
+  assert.match(sections, /className="shot-night"[^>]*src="\/assets\/spoonjoy-recipe-dark\.webp"/);
+  assert.match(css, /\.dark\s+\.shot-night\s*\{\s*display:\s*block;\s*\}/);
+  assert.match(css, /@media\s*\(prefers-color-scheme:\s*dark\)[\s\S]*html:not\(\.js\)\s+\.shot-night\s*\{\s*display:\s*block;\s*\}/);
+});
+
+test("Ouro MD's icon wears the app-icon tile treatment", () => {
+  assert.match(read("src/components/sections.tsx"), /className="tool-mark-tile"[^>]*src="\/assets\/ouro-md-icon\.png"/);
+  assert.match(read("src/styles/site.css"), /\.tool-mark-tile\s*\{[^}]*border:\s*1px solid var\(--border\)/);
 });
 
 test("the theme choice is applied before paint and offered in the footer, never the header", () => {

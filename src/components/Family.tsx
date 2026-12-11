@@ -22,7 +22,7 @@ export function SiteFamilyBar() {
 export function SiteFooter() {
   return (
     <>
-      <div className="wrap footer-band">
+      <div className={`footer-band ${gutters}`}>
         <p className="footer-line">
           <span>You bring judgment.</span> <span>Your agents bring the rest.</span>
         </p>
