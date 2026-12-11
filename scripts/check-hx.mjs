@@ -67,7 +67,16 @@ const hx = rows.find(row => row.name === 'Ouro UI');
 assert.equal(hx.href, 'https://ouroboros.bot/#ouro-ui');
 assert.match(hx.summary, /^For every interface you build, ready to use today$/);
 assert.equal(hx.img, '/assets/ouro-hx-render-128.webp');
+const mdImg = list.querySelector('img[src="/assets/ouro-md-icon.png"]');
+assert.ok(mdImg?.classList.contains('tool-mark-tile'), 'Ouro MD icon carries the app-icon tile class');
 console.log('PASS: Ouro lists every tool with a link to its section, and Ouro UI is ready to use today.');
+
+const spoonjoyImgs = doc.querySelectorAll('#spoonjoy .card-media img').map(img => img.getAttribute('src'));
+assert.deepEqual(spoonjoyImgs, ['/assets/spoonjoy-recipe.webp', '/assets/spoonjoy-recipe-dark.webp'], 'Spoonjoy ships both light and dark captures');
+for (const src of spoonjoyImgs) assert.ok(served(src), `${src} is served`);
+const footerBand = doc.querySelector('footer .footer-band');
+assert.ok(footerBand && !footerBand.classList.contains('wrap') && footerBand.getAttribute('class')?.includes('ps-[max(var(--gutter)'), 'The footer tagline uses the shared page gutters');
+console.log('PASS: Spoonjoy carries light and dark captures, and the footer tagline uses the shared page gutters.');
 
 // The family: the same links in the same order at the top and the foot of the page, with this site marked current
 // (aria-current="true"), and the site's own navigation under the family bar.

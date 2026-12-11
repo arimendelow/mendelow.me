@@ -73,7 +73,60 @@ try {
   await contact.getByRole("button", { name: "Copy address" }).click();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "hello@mendelow.me");
   await assert.doesNotReject(contact.getByRole("button", { name: /Copied/ }).waitFor({ timeout: 10_000 }), "Copy says Copied on itself");
-  console.log("PASS: the tea follows the steps done in turn, fills when poured, and ends on the hand-off; Show me the parts X-rays the page; the email address copies.");
+
+  // Footer tagline aligns with the page container, and Spoonjoy swaps cleanly between light and dark captures.
+  const desktopAlignment = await page.evaluate(() => ({
+    heroX: document.querySelector("#hero-heading").getBoundingClientRect().x,
+    footerX: document.querySelector(".footer-line").getBoundingClientRect().x,
+    lightDay: getComputedStyle(document.querySelector("#spoonjoy .shot-day")).display,
+    lightNight: getComputedStyle(document.querySelector("#spoonjoy .shot-night")).display,
+  }));
+  assert.ok(Math.abs(desktopAlignment.footerX - desktopAlignment.heroX) < 1, `Footer tagline aligns with page container at 1440px (hero=${desktopAlignment.heroX}, footer=${desktopAlignment.footerX})`);
+  assert.equal(desktopAlignment.lightDay, "block");
+  assert.equal(desktopAlignment.lightNight, "none");
+
+  await page.evaluate(() => document.documentElement.classList.add("dark"));
+  const toggledDark = await page.evaluate(() => ({
+    darkDay: getComputedStyle(document.querySelector("#spoonjoy .shot-day")).display,
+    darkNight: getComputedStyle(document.querySelector("#spoonjoy .shot-night")).display,
+  }));
+  assert.equal(toggledDark.darkDay, "none", "Spoonjoy light capture hides on runtime switch to dark");
+  assert.equal(toggledDark.darkNight, "block", "Spoonjoy dark capture shows on runtime switch to dark");
+
+  // On a phone, the footer tagline still aligns and the hydrated FamilyBar fades both cut-off edges while keeping the current site clear.
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "dark", hasTouch: true });
+  try {
+    const phonePage = await phone.newPage();
+    await phonePage.goto(`${server.origin}/`, { waitUntil: "networkidle" });
+    await phonePage.waitForFunction(() => document.querySelector('astro-island[component-export="SiteFamilyBar"]')?.hasAttribute("ssr") === false);
+    const mobile = await phonePage.evaluate(() => {
+      const row = document.querySelector("[data-ouro-family-row]");
+      const current = document.querySelector('[data-ouro="family-bar"] [aria-current="true"]');
+      return {
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        heroX: document.querySelector("#hero-heading").getBoundingClientRect().x,
+        footerX: document.querySelector(".footer-line").getBoundingClientRect().x,
+        dataBefore: row.getAttribute("data-before"),
+        dataMore: row.getAttribute("data-more"),
+        maskImage: getComputedStyle(row).maskImage,
+        rowBox: row.getBoundingClientRect(),
+        currentBox: current.getBoundingClientRect(),
+        darkDay: getComputedStyle(document.querySelector("#spoonjoy .shot-day")).display,
+        darkNight: getComputedStyle(document.querySelector("#spoonjoy .shot-night")).display,
+      };
+    });
+    assert.equal(mobile.overflow, false, "Phone layout never scrolls sideways");
+    assert.ok(Math.abs(mobile.footerX - mobile.heroX) < 1, `Footer tagline aligns with page container at 390px (hero=${mobile.heroX}, footer=${mobile.footerX})`);
+    assert.equal(mobile.dataBefore, "true", "Phone FamilyBar marks cut-off start for its fade");
+    assert.equal(mobile.dataMore, "true", "Phone FamilyBar marks cut-off end for its fade");
+    assert.match(mobile.maskImage, /linear-gradient/, "Phone FamilyBar draws its scroll fade mask");
+    assert.ok(mobile.currentBox.left >= mobile.rowBox.left && mobile.currentBox.right <= mobile.rowBox.right, "Current site stays visible in phone FamilyBar");
+    assert.equal(mobile.darkDay, "none");
+    assert.equal(mobile.darkNight, "block");
+  } finally {
+    await phone.close();
+  }
+  console.log("PASS: the tea follows the steps done in turn, fills when poured, and ends on the hand-off; Show me the parts X-rays the page; the email address copies; footer alignment, Spoonjoy dark capture, and mobile FamilyBar hold.");
 } finally {
   await browser.close();
   await server.close();

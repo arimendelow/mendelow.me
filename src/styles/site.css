@@ -221,10 +221,17 @@ html:not(.js) .showcase-work { display: none; }
 @media (min-width: 768px) { .lead-title { font-size: 3rem; } }
 .lead-body { font-size: 1.25rem; }
 
-/* Spoonjoy: the recipe capture, cut to the card's shape, fills its frame from the top. */
+/* Spoonjoy: the recipe capture, cut to the card's shape, fills its frame from the top, swapping between light and dark captures. */
 #spoonjoy .card-media { aspect-ratio: 6 / 5; background: #fbf9f4; }
-/* In dark, the capture and its mat dim together, as the other screenshots do; the mat takes the dark card color. */
-.dark #spoonjoy .card-media { filter: brightness(0.88); background: var(--card); }
+.dark #spoonjoy .card-media { background: #1f1d19; }
+.shot-night { display: none; }
+.dark .shot-day { display: none; }
+.dark .shot-night { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:not(.js) #spoonjoy .card-media { background: #1f1d19; }
+  html:not(.js) .shot-day { display: none; }
+  html:not(.js) .shot-night { display: block; }
+}
 /* The capture fills its column. On a sharp screen it is never shown wider than its 1440px file holds at 2x; a 1x
    screen, such as most 4K displays, shows it at up to its full width. */
 #spoonjoy .card-figure { width: min(100%, 1440px); }
@@ -234,6 +241,13 @@ html:not(.js) .showcase-work { display: none; }
 /* Ouro: the description, then every tool in it as one list, each row linking to its section on ouroboros.bot.
    One column at every width. */
 .ouro-tools { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+/* Ouro MD's native macOS app icon is a full-bleed white tile, unlike the transparent 3D renders beside it; match the Item
+   squircle with a theme hairline and dim slightly in dark mode so it sits comfortably on the page. */
+.tool-mark-tile { box-sizing: border-box; border-radius: inherit; corner-shape: inherit; border: 1px solid var(--border); }
+.dark .tool-mark-tile { filter: brightness(0.88); }
+@media (prefers-color-scheme: dark) {
+  html:not(.js) .tool-mark-tile { filter: brightness(0.88); }
+}
 
 /* ── Timeline ── */
 .story-grid { display: grid; gap: calc(var(--spacing) * 10); }
