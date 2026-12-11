@@ -5,6 +5,7 @@ import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { Menubar } from "@base-ui/react/menubar";
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -172,7 +173,7 @@ export interface MenuBaseProps {
   /** Called when the menu opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined;
   /**
-   * Layout only, applied to the menu panel: width (`w-64`; at least 12rem by default) and
+   * Layout only, applied to the menu panel: width (`w-*`; at least 12rem by default) and
    * margins. The phone sheet keeps its full width. Appearance classes warn in development.
    * @claim "Layout only, applied to the menu" registry/ouro/components/ouro/menu/menu.test.tsx verify:testExists(registry/ouro/components/ouro/menu/menu.test.tsx::Menu dropdown > is at least 12rem wide, and className sets layout)
    */
@@ -182,6 +183,19 @@ export interface MenuBaseProps {
    * switch users, who cannot swipe or tap the backdrop. Default "Close".
    */
   closeLabel?: string | undefined;
+  /**
+   * The area the popup is confined to, in place of its clipping ancestors (the default):
+   * an element such as the pane it opens in, so a long item stays short of that
+   * element's own edge even where the element itself does not clip (a `position: fixed`
+   * popup is not confined by an ancestor's `overflow: hidden` alone).
+   * @default 'clipping-ancestors'
+   */
+  collisionBoundary?: Element | Element[] | DOMRect | undefined;
+  /**
+   * Space to keep between the popup and the edge of `collisionBoundary` (or the viewport,
+   * with the default boundary). @default 8
+   */
+  collisionPadding?: number | undefined;
 
   /** Not a prop. Ouro UI uses `open` with `onOpenChange`: `<Menu open={open} onOpenChange={setOpen} trigger={…}>`. */
   isOpen?: { 'Use <Menu open={open} onOpenChange={setOpen} trigger={...}>': never };
@@ -408,7 +422,7 @@ function renderEntries(entries: readonly MenuEntry[]): ReactNode {
             shortcut={entry.shortcut}
             tone={entry.tone}
             disabled={entry.disabled}
-            {...("disabledReason" in entry ? { disabledReason: entry.disabledReason } : {})}
+            disabledReason={entry.disabledReason}
             axAction={entry.axAction}
           >
             <MenuIcon icon={entry.icon} />
@@ -446,6 +460,8 @@ function MenuSurface({
   point,
   label,
   finalFocus,
+  collisionBoundary,
+  collisionPadding = 8,
 }: {
   sheet: boolean;
   context: boolean;
@@ -463,9 +479,23 @@ function MenuSurface({
   label?: string | undefined;
   /** An anchored menu's focus on closing. */
   finalFocus?: (() => HTMLElement | boolean) | undefined;
+  /** See {@link MenuBaseProps.collisionBoundary} and {@link MenuBaseProps.collisionPadding}. */
+  collisionBoundary?: MenuBaseProps["collisionBoundary"];
+  collisionPadding?: MenuBaseProps["collisionPadding"];
 }): JSX.Element {
   const Positioner = context ? ContextMenu.Positioner : BaseMenu.Positioner;
   const portal = usePortalContainer("Menu", true);
+  // A menu the app opens at an anchor takes focus in the task its popup attaches. Base UI focuses it a frame later, and
+  // a frame can take 300 ms on a slow machine: keys pressed meanwhile went to the trigger, and Enter reopened the menu.
+  const anchored = anchor !== undefined;
+  const takeFocus = useCallback(
+    (popup: HTMLDivElement | null) => {
+      if (!popup) return;
+      if (anchored) popup.focus({ preventScroll: true });
+    },
+    // Stryker disable next-line ArrayDeclaration: a menu does not gain or lose its anchor while it is open, so the callback is only ever made once.
+    [anchored],
+  );
   // An open menu leaves two focus guards beside its trigger (Base UI's FloatingPortal): a menubar's menu leaves them in
   // the bar, a submenu in its menu. In WebKit on Apple platforms they are role="button", so that VoiceOver's cursor
   // lands on them and is sent into the popup (Base UI utils/FocusGuard), and a menubar or a menu may hold no buttons
@@ -504,15 +534,17 @@ function MenuSurface({
           data-ouro="menu-positioner"
           className={sheet ? menuSheetPositionerClass : menuPositionerClass}
           sideOffset={context || point ? 0 : 4}
-          collisionPadding={8}
+          collisionBoundary={collisionBoundary}
+          collisionPadding={collisionPadding}
           anchor={anchor}
           // Placed fixed from its first frame, as every floating layer is (see floatingPositionMethod): placed absolutely, a
           // popup's first frame could be drawn offset by where the portal layer sits on the page, then corrected a frame later.
           positionMethod={floatingPositionMethod}
-          {...(side ? { side } : {})}
-          {...(align ? { align } : {})}
+          side={side}
+          align={align}
         >
           <BaseMenu.Popup
+            ref={takeFocus}
             data-ouro="menu"
             data-ouro-presentation={sheet ? "sheet" : "menu"}
             aria-label={label}
@@ -612,6 +644,8 @@ export function Menu(props: MenuProps): JSX.Element {
     placement,
     asChild,
     options,
+    collisionBoundary,
+    collisionPadding,
   } = props as MenuBaseProps &
     MenuPlacementProps & {
       trigger?: ReactElement;
@@ -752,6 +786,8 @@ export function Menu(props: MenuProps): JSX.Element {
           point={point !== undefined}
           label={ariaLabel}
           finalFocus={finalFocus}
+          collisionBoundary={collisionBoundary}
+          collisionPadding={collisionPadding}
         >
           {body}
         </MenuSurface>
@@ -801,6 +837,8 @@ export function Menu(props: MenuProps): JSX.Element {
         className={className}
         closeLabel={closeLabel}
         finalFocus={backToTrigger}
+        collisionBoundary={collisionBoundary}
+          collisionPadding={collisionPadding}
       >
         {body}
       </MenuSurface>

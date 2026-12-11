@@ -351,8 +351,9 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
   // cramped-heading: a heading (with the icon on its row) too close to a picture or a filled or framed box beside it,
   // each measured by the part of it that is drawn.
   // A fixed layer that covers the window (a sheet's scrim, a backdrop) is drawn behind its overlay, not laid out above it,
-  // and neither is a popover, a menu or a tooltip floating over a heading that isn't in it.
-  const floatingLayer = (el: Element) => el.closest("[popover], [data-ouro=popover]");
+  // and neither is a popover, a menu, a tooltip or a sheet floating over a heading that isn't in it, nor the page under one
+  // a heading floats on.
+  const floatingLayer = (el: Element) => el.closest("[popover], [data-ouro=popover], [data-ouro=sheet]");
   const windowLayer = (el: Element) => {
     if (getComputedStyle(el).position !== "fixed") return false;
     const r = el.getBoundingClientRect();
@@ -407,7 +408,7 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
     const r = onRow ? drawnContent(parent) : drawnRect(heading)!;
     let worst: { block: Element; gap: number; need: number } | null = null;
     for (const block of blocks) {
-      if (block.contains(row) || row.contains(block) || floatingLayer(block)?.contains(row) === false) continue;
+      if (block.contains(row) || row.contains(block) || floatingLayer(block)?.contains(row) === false || floatingLayer(row)?.contains(block) === false) continue;
       const b = drawnRect(block)!;
       const across = Math.min(r.right, b.right) - Math.max(r.left, b.left);
       if (across < Math.min(r.width, b.width) * 0.3 || b.bottom > r.top + 2) continue;
@@ -543,17 +544,32 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
   // are neighbours, as chips in a row are, so a pair needs a divider in it. Lines that share pixels draw as one, a table
   // whose borders collapse draws each shared edge once, and a thick coloured edge on one side is an accent (an event's
   // stripe, a quote's bar), not a divider.
-  type Line = { el: Element; across: boolean; near: number; far: number; from: number; to: number };
+  type Line = { el: Element; across: boolean; near: number; far: number; from: number; to: number; colour: string };
   const lines: Line[] = [];
   const dividers = new Set<Element>();
   const seen = (colour: string, el: Element) => {
     const [c, behind] = [rgba(colour), backgroundOf(el.parentElement!) ?? [255, 255, 255, 1]];
     return c[3] >= 0.2 && Math.abs(c[0] - behind[0]!) + Math.abs(c[1] - behind[1]!) + Math.abs(c[2] - behind[2]!) > 12;
   };
+  // Whether an unfaded layer with an opaque fill lies between `el` and the line `over` it is drawn over, outside the line's
+  // own ancestors (a sheet over the line), hiding the line whatever tinted, blurred or washed parts (a badge, a row, a
+  // button's state layer) are drawn on it. Outermost first: a faded layer shows what is under it, and so does everything
+  // drawn on it.
+  const layerBetween = (el: Element, over: Element): boolean => {
+    const layers: Element[] = [];
+    for (let n: Element | null = el; n && !n.contains(over); n = n.parentElement) layers.push(n);
+    for (const n of layers.reverse()) {
+      const s = getComputedStyle(n);
+      if (s.opacity !== "1") return false;
+      if (rgba(s.backgroundColor)[3] >= 0.999) return true;
+    }
+    return false;
+  };
   // Whether `el` truly hides what it is drawn over: a fully opaque fill (alpha 1), no backdrop-filter and effective
-  // opacity 1 up its own ancestor chain. A glass or translucent cover (a see-through fill, a blur, or a faded ancestor)
-  // still shows a line through it, so it is left alone.
-  const opaqueCover = (el: Element): boolean => {
+  // opacity 1 up its own ancestor chain, or, given the line `over`, an opaque layer between them. A glass or translucent
+  // cover (a see-through fill, a blur, or a faded ancestor) still shows a line through it, so it is left alone.
+  const opaqueCover = (el: Element, over?: Element): boolean => {
+    if (over && layerBetween(el, over)) return true;
     for (let n: Element | null = el; n; n = n.parentElement) {
       const s = getComputedStyle(n);
       if (s.opacity !== "1" || s.backdropFilter !== "none" || s.backgroundImage !== "none") return false;
@@ -566,9 +582,10 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
   };
   // Whether `el` is positioned at (x, y) on paper but a scrollable ancestor's overflow cuts it off there, so nothing of
   // `el` is actually painted at that point: a hit test there lands on whatever else is on the page, not a cover of
-  // `el`, and that unrelated element's own opacity says nothing about whether `el` can be seen through it.
-  const clippedAway = (el: Element, x: number, y: number): boolean => {
-    for (let n = el.parentElement; n; n = n.parentElement) {
+  // `el`, and that unrelated element's own opacity says nothing about whether `el` can be seen through it. Given the
+  // element `beside` it, only `el`'s own scrollers count: those below the nearest ancestor the two share.
+  const clippedAway = (el: Element, x: number, y: number, beside?: Element): boolean => {
+    for (let n = el.parentElement; n && !n.contains(beside ?? null); n = n.parentElement) {
       const s = getComputedStyle(n);
       if (!/hidden|auto|scroll|clip/.test(s.overflow + s.overflowX + s.overflowY)) continue;
       const r = n.getBoundingClientRect();
@@ -615,7 +632,8 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
     if (Math.min(b.width, b.height) <= 3 && Math.max(b.width, b.height) >= 16 && (el.matches("hr") || seen(s.backgroundColor, el))) {
       const across = b.width > b.height;
       dividers.add(el);
-      lines.push(across ? { el, across, near: b.top, far: b.bottom, from: d.left, to: d.right } : { el, across, near: b.left, far: b.right, from: d.top, to: d.bottom });
+      const colour = el.matches("hr") ? s.borderTopColor : s.backgroundColor;
+      lines.push(across ? { el, across, near: b.top, far: b.bottom, from: d.left, to: d.right, colour } : { el, across, near: b.left, far: b.right, from: d.top, to: d.bottom, colour });
       continue;
     }
     const edges = {
@@ -635,7 +653,7 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
       // A bottom or right border is drawn inside the box's far edge.
       const width = px(s[`border${side}Width`]);
       const start = side === "Bottom" || side === "Right" ? near - width : near;
-      lines.push({ el, across, near: start, far: start + width, from, to });
+      lines.push({ el, across, near: start, far: start + width, from, to, colour: s[`border${side}Color`] });
     }
   }
   const paired = new Set<Element>();
@@ -649,6 +667,20 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
         const overlap = Math.min(a.to, b.to) - Math.max(a.from, b.from);
         const pair = a.el !== b.el && gap >= 0 && (dividers.has(a.el) || dividers.has(b.el)) && !paired.has(a.el) && !paired.has(b.el);
         if (!pair || overlap < Math.max(24, Math.min(a.to - a.from, b.to - b.from) * 0.5)) continue;
+        // A strong line beside a faint one (an event's outline above a pale hour rule) reads as two things, not one line
+        // drawn twice: the contrast of each against what it is drawn on, 3 or more against under 1.5, tells them apart.
+        const strength = (l: Line) => {
+          const [c, behind] = [rgba(l.colour), backgroundOf(l.el.parentElement!) ?? [255, 255, 255, 1]];
+          const lum = (rgb: number[]) => {
+            const [r, g, b] = rgb.map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+            return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+          };
+          const shown = [0, 1, 2].map((i) => c[i]! * c[3] + behind[i]! * (1 - c[3]));
+          const [x, y] = [lum(shown), lum(behind)];
+          return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        };
+        const [weak, strong] = [strength(a), strength(b)].sort((x, y) => x - y);
+        if (weak! < 1.5 && strong! >= 3) continue;
         // Each line has to be on top where they run together: one under a sticky bar or an opaque layer isn't seen, but
         // a glass or translucent one still shows it. Off the screen nothing can be hit, so only the page's sticky and
         // fixed bars are looked for there. A hit test lands on a whole pixel, so the line is tried at the pixels its
@@ -672,12 +704,18 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
                 // A pointer-pass-through line can hit its painted ancestor, not a cover.
                 return hit !== null && (
                   l.el.contains(hit) ||
-                  (!clippedAway(l.el, hx, hy) && (!opaqueCover(hit) || (under !== undefined && hit.contains(l.el))))
+                  (!clippedAway(l.el, hx, hy) && (!opaqueCover(hit, l.el) || (under !== undefined && hit.contains(l.el))))
                 );
               })
             );
           });
         if (!onTop(a) || !onTop(b)) continue;
+        // Two lines in separate scrollers (a page's, a sheet's) are never drawn together where either one's own scroller
+        // cuts it off, which off the screen no hit test can tell; two in one scroller are still judged wherever they lie,
+        // as they scroll into view together.
+        const middle = Math.max(a.from, b.from) + overlap / 2;
+        const cutOff = (l: Line, other: Line) => clippedAway(l.el, across ? middle : l.near, across ? l.near : middle, other.el);
+        if (cutOff(a, b) || cutOff(b, a)) continue;
         const [first, second] = a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? [a.el, b.el] : [b.el, a.el];
         paired.add(a.el).add(b.el);
         issues.push({ ref: ref(second), rule: "doubled-line", element: `${describe(first)} and ${describe(second)}`, detail: `two ${across ? "horizontal" : "vertical"} lines ${Math.round(gap)}px apart where one separates: keep one, or space them apart` });
@@ -771,6 +809,12 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
         const inside = document.elementFromPoint(ix, iy);
         const outside = document.elementFromPoint(ox, oy);
         if (!inside || !el.contains(inside) || !outside || el.contains(outside)) return false;
+        const opposite = side === "top" ? "bottom" : side === "bottom" ? "top" : side === "left" ? "right" : "left";
+        for (let neighbour: Element | null = outside; neighbour && !neighbour.contains(el); neighbour = neighbour.parentElement) {
+          const r = neighbour.getBoundingClientRect();
+          const border = side === "top" ? r.bottom : side === "bottom" ? r.top : side === "left" ? r.right : r.left;
+          if (Math.abs(border - edge) <= 1 && visibleBorder(neighbour, opposite, surfaceOf(neighbour) ?? surface)) return false;
+        }
         let painted: Element = inside;
         while (painted !== el) {
           const r = painted.getBoundingClientRect();
@@ -1272,6 +1316,24 @@ function findDesignIssues({ pictureShare = 0.55, pictureRatio = 1.25, pictureMin
         detail: `${Math.round(mine)}px, larger than the ${describe(above)}${quoted(above)} it sits under at ${Math.round(theirs)}px`,
       });
     }
+  }
+
+  // person-shape: a person's picture, a presence dot, an agent's mark and a group's "+N" chip each take the avatar's standard squircle, read from the
+  // computed radius against the shorter side (a circle is a half; the avatar's squircle is 0.44 for a person and 0.24 for a team or an agent).
+  for (const el of document.querySelectorAll<HTMLElement>("[data-ouro-avatar-surface], [data-ouro-avatar-presence], [data-ouro-avatar-agent], [data-ouro-avatar-more], [data-ouro-person-shape]")) {
+    const box = el.getBoundingClientRect();
+    if (box.width <= 0 || box.height <= 0 || !el.checkVisibility({ visibilityProperty: true }) || optedOut(el, "person-shape")) continue;
+    // A presence dot the Avatar draws as its own squircle path has no radius to measure.
+    if (el.hasAttribute("data-ouro-avatar-presence") && el.querySelector("[data-ouro-presence-shape]") !== null) continue;
+    const owner = el.closest<HTMLElement>('[data-ouro="avatar"]');
+    const team = owner !== null && ["square", "agent"].includes(owner.dataset["shape"] ?? "") && el.hasAttribute("data-ouro-avatar-surface");
+    const wanted = team ? 0.24 : 0.44;
+    const s = getComputedStyle(el);
+    const side = Math.min(box.width, box.height);
+    const ratio = Math.max(...[s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map((value) => (value.endsWith("%") ? parseFloat(value) / 100 : px(value) / side)));
+    if (Math.abs(ratio - wanted) <= 0.03) continue;
+    const what = ratio >= 0.49 ? "a circle" : `a radius of ${(ratio * 100).toFixed(0)}% of its side`;
+    issues.push({ ref: ref(el), rule: "person-shape", element: `${describe(el)}${quoted(el)}`, detail: `${what} where the avatar's squircle is ${(wanted * 100).toFixed(0)}%: take the Avatar component's corner shape (rounded-[${(wanted * 100).toFixed(0)}%] with corner-shape: squircle), not rounded-full or a radius of its own` });
   }
 
   // squircle-missing: only where the engine can't draw corner-shape itself.
