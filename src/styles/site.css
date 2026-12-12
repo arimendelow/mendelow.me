@@ -37,7 +37,7 @@ p, li, figcaption { text-wrap: pretty; }
 
 /* The column and the section rhythm are Ouro's PageShell and PageSection. --maxw and --gutter stay for the full-width bars. */
 
-.heading-section { font-size: 2.25rem; line-height: 1.02; letter-spacing: -0.015em; margin: 0; color: var(--foreground); text-wrap: balance; }
+.heading-section { font-size: 2.25rem; line-height: 1.02; letter-spacing: -0.015em; margin: 0; color: var(--foreground); text-wrap: pretty; }
 @media (min-width: 768px) { .heading-section { font-size: 3rem; } }
 @media (min-width: 1024px) { .heading-section { font-size: 4rem; } }
 .dek { color: var(--muted-foreground); font-size: 1.25rem; margin: calc(var(--spacing) * 4) 0 0; }
@@ -47,11 +47,14 @@ p, li, figcaption { text-wrap: pretty; }
 .stack > .heading-section + * { margin-top: calc(var(--spacing) * 6); }
 .prose p { font-size: 1.25rem; margin: 0 0 calc(var(--spacing) * 4); color: var(--ink-soft); }
 .prose p:last-child { margin-bottom: 0; }
+/* Now is the page's opening statement, so from a tablet's width it reads a step larger than the rest of the prose. */
+@media (min-width: 768px) { .now .prose p { font-size: 1.5rem; } }
 
 /* ── Reading order: every section reads top to bottom ──
    A heading sits directly above its body at every width and the body fills the container (Ari, 2026-10-20).
-   The only side-by-side layouts are copy beside its own pictures: the hero photo, the Spoonjoy screenshot and
-   the RAPID photo and video. */
+   The only side-by-side layouts are copy beside its own pictures, and only from 1024px: the hero photo, the Spoonjoy
+   screenshot, the RAPID photo and video, the supper scene beside its story's intro, each Earlier entry beside its
+   picture, and each Spoonjoy era beside its screen. */
 
 /* ── Hero ── */
 .hero { padding: calc(var(--spacing) * 7) 0 calc(var(--spacing) * 11); }
@@ -224,6 +227,8 @@ html:not(.js) .showcase-work { display: none; }
 /* Spoonjoy: the recipe capture, cut to the card's shape, fills its frame from the top, swapping between light and dark captures. */
 #spoonjoy .card-media { aspect-ratio: 6 / 5; background: #fbf9f4; }
 .dark #spoonjoy .card-media { background: #1f1d19; }
+/* A picture with a day and a night version (the Spoonjoy capture, the supper scene) shows one at a time, as the hero
+   photo does. A lazy picture that isn't shown never loads. */
 .shot-night { display: none; }
 .dark .shot-day { display: none; }
 .dark .shot-night { display: block; }
@@ -251,27 +256,41 @@ html:not(.js) .showcase-work { display: none; }
 
 /* ── Timeline ── */
 .story-grid { display: grid; gap: calc(var(--spacing) * 10); }
-/* The supper scene sits between the story's intro and its timeline. On a sharp screen it is never wider than its
-   1536px master holds: its own width at 1x and half of it at 2x; in dark it dims with its mat, like the Spoonjoy capture. */
+/* The supper scene sits under the story's intro, and beside it from 1024px. On a sharp screen it is never wider than
+   its 1536px master holds: its own width at 1x and half of it at 2x. The dark theme shows its dusk twin. */
+.story-head { display: grid; gap: calc(var(--spacing) * 10); }
+@media (min-width: 1024px) {
+  .story-head { grid-template-columns: var(--split-cols); column-gap: var(--split-gap); align-items: center; }
+}
 .story-art { margin: 0; width: min(100%, 1536px); }
 @media (min-resolution: 2dppx) { .story-art { width: min(100%, 768px); } }
 .story-art img { width: 100%; aspect-ratio: 3 / 2; }
-.dark .story-art img { filter: brightness(0.88); }
 .story-link { margin: calc(var(--spacing) * 8) 0 0; padding-left: calc(var(--spacing) * 9); }
 .timeline { list-style: none; margin: 0; padding: 0 0 0 calc(var(--spacing) * 2); }
 .beat { position: relative; padding: 0 0 calc(var(--spacing) * 8) calc(var(--spacing) * 7); border-left: 2px solid color-mix(in srgb, var(--primary) 45%, transparent); }
 .beat:last-child { padding-bottom: 0; border-left-color: transparent; }
-.beat::before { content: ""; position: absolute; left: -7px; top: 0.6rem; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); }
+/* Each era's dot sits on its date's line: the date's 1.5rem line, or its link's 44px box under a finger. */
+.beat::before { content: ""; position: absolute; left: -7px; top: calc(0.75rem - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--primary); }
+@media (pointer: coarse) { .beat::before { top: calc(1.375rem - 6px); } }
+/* The era still going on is a ring, open like the present, where the finished eras are solid. */
+.beat:last-child::before { border: 2px solid var(--primary); background: var(--background); }
 /* A link to an era lands with the nav bar's height above it. */
 .beat { scroll-margin-top: calc(var(--spacing) * 24); }
-.beat-when { font-size: 1.5rem; margin: 0 0 calc(var(--spacing) * 1); color: var(--foreground); }
+/* An era's heading: its date, a quiet link to the era, over its title. Two boxes in a grid, so neither is a line
+   broken by hand; a screen reader hears "June 2019, Philly". */
+.beat-when { display: grid; gap: calc(var(--spacing) * 1); font-size: 1.5rem; margin: 0 0 calc(var(--spacing) * 2); color: var(--foreground); }
+.beat-date { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .beat p { margin: 0; color: var(--ink-soft); }
-/* Each era of Spoonjoy shows its own screen, running again from its old code. */
+/* Each era of Spoonjoy shows its own screen, running again from its old code, beside its words from 1024px. */
 .beat-figure { margin: calc(var(--spacing) * 4) 0 0; width: min(100%, 44rem); }
 /* On a sharp screen a picture is never shown wider than its pixels hold at 2x: the timeline's 1280px captures at
    640px, Sulis and the RedwoodJS homepage (1200px) at 600px. A 1x screen, such as most 4K displays, shows them at
    the full 44rem. */
 @media (min-resolution: 2dppx) { .beat-figure { width: min(100%, 640px); } }
+@media (min-width: 1024px) {
+  #spoonjoy-story .beat:has(.beat-figure) { display: grid; grid-template-columns: var(--split-cols); grid-template-rows: auto 1fr; column-gap: var(--split-gap); align-items: start; }
+  #spoonjoy-story .beat:has(.beat-figure) > .beat-figure { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
 
 /* ── About ── */
 .about-media { display: grid; gap: calc(var(--spacing) * 6); margin-top: calc(var(--spacing) * 10); align-items: start; }
@@ -301,21 +320,39 @@ html:not(.js) .showcase-work { display: none; }
 @media (min-width: 768px) { .earlier-grid { gap: calc(var(--spacing) * 14); margin-top: calc(var(--spacing) * 12); } }
 .earlier-item .card-title { margin-bottom: calc(var(--spacing) * 3); }
 .earlier-item p { margin: 0 0 calc(var(--spacing) * 4); color: var(--ink-soft); }
-/* A picture keeps the same readable size as the timeline's, under the full-width text. */
+/* A picture keeps the same readable size as the timeline's: under the full-width text, and beside it from 1024px. */
 .earlier-figure { margin: calc(var(--spacing) * 5) 0 0; width: min(100%, 44rem); }
 @media (min-resolution: 2dppx) { .earlier-figure { width: min(100%, 600px); } }
+@media (min-width: 1024px) {
+  .earlier-item { display: grid; grid-template-columns: var(--split-cols-wide); column-gap: var(--split-gap); align-items: start; }
+  .earlier-item .earlier-figure { margin-top: 0; }
+  .earlier-copy > p:last-child { margin-bottom: 0; }
+}
+/* Sulis: the render in its frame, and beside it the patent's line drawing as ink on the page. Its white paper drops out
+   by multiply on a light page; on a dark one the drawing turns to light lines on black, and black drops out by screen. */
+.sulis-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: calc(var(--spacing) * 4); align-items: center; }
+.sulis-cad { margin: 0; }
+.patent-ink { width: 100%; height: auto; mix-blend-mode: multiply; }
+.dark .patent-ink { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) {
+  html:not(.js) .patent-ink { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+}
+.figure-note { margin: calc(var(--spacing) * 3) 0 0; font-size: 0.875rem; color: var(--muted-foreground); }
 
 /* ── Contact ── */
-.contact { background: var(--card); }
-/* The address and its Copy, kept together on one line when the links wrap. */
-.contact-email { display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1); }
+.contact { background: var(--muted); }
 .contact-line { font-size: 1.25rem; margin: calc(var(--spacing) * 5) 0 calc(var(--spacing) * 4); color: var(--ink-soft); }
+/* The address at display size, then Copy: under it on a phone, beside it from 640px. */
+.contact-address { display: grid; justify-items: start; gap: calc(var(--spacing) * 3); margin: 0 0 calc(var(--spacing) * 5); }
+@media (min-width: 640px) { .contact-address { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 3) calc(var(--spacing) * 6); } }
+.contact-email { font-family: var(--font-heading); font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.01em; }
+@media (min-width: 768px) { .contact-email { font-size: 3rem; } }
 
 /* ── Footer: the site's own line, then the family footer with the site's own links ── */
 .site-footer { border-top: 1px solid var(--border); }
 .footer-band { padding-top: calc(var(--spacing) * 12); padding-bottom: calc(var(--spacing) * 10); }
 @media (min-width: 768px) { .footer-band { padding-top: calc(var(--spacing) * 18); padding-bottom: calc(var(--spacing) * 14); } }
-.footer-line { font-family: var(--font-heading); font-size: 1.75rem; line-height: 1.25; color: var(--foreground); margin: 0; text-wrap: balance; }
+.footer-line { font-family: var(--font-heading); font-size: 1.75rem; line-height: 1.25; color: var(--foreground); margin: 0; text-wrap: pretty; }
 @media (min-width: 768px) { .footer-line { font-size: 2.25rem; } }
 .footer-line span { display: inline-block; }
 

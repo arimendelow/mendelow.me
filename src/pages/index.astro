@@ -11,16 +11,27 @@ const title = "Ari Mendelow | Working with agents, and building for them";
 const description = "Ari Mendelow works with agents every day and builds what they need, on Microsoft's Customer Innovation Team and in his own open-source workshop, Ouro, and his recipe app, Spoonjoy.";
 // The card is generated from this page by scripts/social-card.mjs on every build; scripts/check-site.mjs holds these tags to it.
 const cardAlt = "Ari Mendelow: I work with agents every day, and build what they need.";
+// Every fact here is one the page itself states.
+const person = {
+  "@type": "Person",
+  "@id": "https://mendelow.me/#person",
+  name: "Ari Mendelow",
+  url: "https://mendelow.me/",
+  image: "https://mendelow.me/assets/ari-portrait.jpg",
+  email: "mailto:hello@mendelow.me",
+  description: "Works with agents every day and builds what they need.",
+  jobTitle: "Founding member, Customer Innovation Team",
+  worksFor: { "@type": "Organization", name: "Microsoft", url: "https://www.microsoft.com/", department: { "@type": "Organization", name: "Customer Innovation Team" } },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Rutgers University", url: "https://www.rutgers.edu/" },
+  knowsAbout: ["AI agents", "Agent Experience", "Interface design", "Product design", "Industrial and Systems Engineering"],
+  sameAs: ["https://www.linkedin.com/in/arimendelow", "https://github.com/arimendelow"],
+};
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": "https://mendelow.me/#website", url: "https://mendelow.me/", name: "Ari Mendelow", description: "Working with agents, and building for them." },
-    {
-      "@type": "ProfilePage",
-      "@id": "https://mendelow.me/#profilepage",
-      url: "https://mendelow.me/",
-      mainEntity: { "@type": "Person", name: "Ari Mendelow", url: "https://mendelow.me/", sameAs: ["https://www.linkedin.com/in/arimendelow", "https://github.com/arimendelow"] },
-    },
+    { "@type": "WebSite", "@id": "https://mendelow.me/#website", url: "https://mendelow.me/", name: "Ari Mendelow", description: "Working with agents, and building for them.", publisher: { "@id": person["@id"] } },
+    { "@type": "ProfilePage", "@id": "https://mendelow.me/#profilepage", url: "https://mendelow.me/", isPartOf: { "@id": "https://mendelow.me/#website" }, mainEntity: { "@id": person["@id"] } },
+    person,
   ],
 };
 ---

@@ -4,5 +4,5 @@
 import { CopyButton } from "@/components/ouro/copy-button/copy-button";
 
 export function CopyEmail({ address }: { address: string }) {
-  return <CopyButton value={address} variant="plain" size="sm" label="Copy address" failedMessage="The browser blocked copying. Select the address and copy it yourself." />;
+  return <CopyButton value={address} variant="outline" size="md" label="Copy address" failedMessage="The browser blocked copying. Select the address and copy it yourself." />;
 }
