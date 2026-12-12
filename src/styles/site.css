@@ -37,7 +37,7 @@ p, li, figcaption { text-wrap: pretty; }
 
 /* The column and the section rhythm are Ouro's PageShell and PageSection. --maxw and --gutter stay for the full-width bars. */
 
-.heading-section { font-size: 2.25rem; line-height: 1.02; letter-spacing: -0.015em; margin: 0; color: var(--foreground); text-wrap: pretty; }
+.heading-section { font-size: 2.25rem; line-height: 1.02; letter-spacing: -0.015em; margin: 0; color: var(--foreground); text-wrap: balance; }
 @media (min-width: 768px) { .heading-section { font-size: 3rem; } }
 @media (min-width: 1024px) { .heading-section { font-size: 4rem; } }
 .dek { color: var(--muted-foreground); font-size: 1.25rem; margin: calc(var(--spacing) * 4) 0 0; }
