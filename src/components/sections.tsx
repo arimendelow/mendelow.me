@@ -28,7 +28,7 @@ export function Hero() {
             <h1 id="hero-heading">I work with agents every day, and build what they need.</h1>
           </div>
           <p className="hero-sub">
-            On Microsoft's Customer Innovation Team, I work with the people at our customers who are building with agents, and on what <Link href="https://teams.microsoft.com">Microsoft Teams</Link> needs to become for them. Outside work, I keep going with <Link href="https://ouroboros.bot/">Ouro</Link>, my open-source workshop, and <Link href="https://spoonjoy.app">Spoonjoy</Link>, my recipe app.
+            As a founding member of Microsoft's Customer Innovation Team, I work with the people at our customers who are building with agents, and on what <Link href="https://teams.microsoft.com">Microsoft Teams</Link> needs to become for them. Outside work, I keep going with <Link href="https://ouroboros.bot/">Ouro</Link>, my open-source workshop, and <Link href="https://spoonjoy.app">Spoonjoy</Link>, my recipe app.
           </p>
         </div>
         <figure className="hero-pic">
@@ -69,7 +69,7 @@ export function Now() {
         </h2>
         <div className="prose">
           <p>
-            I'm a founding member of the team, and most of my work starts before any code: sitting with the builders, product owners, and collaborators at our customers, and listening to how their work is actually changing now that agents are part of it. That habit goes back to <Link href="https://www.nsf.gov/funding/initiatives/i-corps">NSF I-Corps</Link> with <Link href="#sulis">Sulis</Link>, my solar water-sanitization startup: ask for specific stories about what already happened, don't put words in anyone's mouth, and keep digging past the first answer.
+            Most of my work starts before any code: sitting with the builders, product owners, and collaborators at our customers, and listening to how their work is actually changing now that agents are part of it. That habit goes back to <Link href="https://www.nsf.gov/funding/initiatives/i-corps">NSF I-Corps</Link> with <Link href="#sulis">Sulis</Link>, my solar water-sanitization startup: ask for specific stories about what already happened, don't put words in anyone's mouth, and keep digging past the first answer.
           </p>
           <p>
             The rest is building for agents: helping them stay oriented, organizing the work around them, and measuring whether the new way of working is better. I run my own work that way every day, on <Link href="https://desk.ouroboros.bot/">Desk</Link>, which keeps my agents' context in plain Markdown and Git I own, and my team runs on Crew, the shared workspace I built on top of it for us and our agents. I share how I do it in <Link href="https://ouroboros.bot/approach/">How I work</Link>, and how it started in <Link href="https://ouroboros.bot/blog/stop-being-the-glue/">Stop being the glue</Link>.
@@ -111,12 +111,12 @@ export function Work({ showcase, xray }: { showcase?: ReactNode; xray?: ReactNod
             <h3 className="card-title lead-title">Ouro UI</h3>
             <div className="card-body lead-body">
               <p>
-                Ouro UI is my biggest bet, because it touches everything else I make. Whenever I learn a way to make an interface better, the screen itself or the tools my agents use to test it, I want that improvement in every corner of my portfolio, not just the app that taught me. So it goes into Ouro UI, and this page, <Link href="#spoonjoy">Spoonjoy</Link>, Ouro MD and my agents' own tools all pick it up. Gatefold's review drivers and Spoonjoy's jank tools, for one, became a check that caught a bug in Gatefold on its first run. My favourite result so far: ten AI models ran an errand that ended "order the groceries and pay." Clicking through a browser, they paid every time. Through Ouro UI, not once in 32 runs. Paying stayed mine.
+                Ouro UI is my biggest bet, because it touches everything else I make. Whenever I learn a way to make an interface better, the screen itself or the tools my agents use to test it, I want that improvement in every corner of my portfolio, not just the app that taught me. So it goes into Ouro UI, and this page, <Link href="#spoonjoy">Spoonjoy</Link>, Ouro MD, and my agents' own tools all pick it up. Gatefold's review drivers and Spoonjoy's jank tools, for one, became a check that caught a bug in Gatefold on its first run. My favorite result so far: ten frontier models ran an errand that ended "order the groceries and pay." Clicking through a browser, they paid every time. Through Ouro UI, not once in 32 runs. Paying stayed mine.
               </p>
             </div>
             <figure className="showcase-figure">
               <figcaption className="showcase-caption">
-                <span className="when-script">Make a pot of tea. Every cup, step and button here is a live Ouro HX component.</span>
+                <span className="when-script">Make a pot of tea. Every cup, step, and button here is a live Ouro HX component.</span>
                 <span className="when-no-script">This little tea set is made of live Ouro HX components, and it needs JavaScript to play.</span> <Out href="https://ui.ouroboros.bot/docs/">See them all</Out>
               </figcaption>
               {/* The tea framed as an app's window, as the Nautilus frames its compositions: its file and X-ray in the bar,
@@ -151,7 +151,7 @@ export function Work({ showcase, xray }: { showcase?: ReactNode; xray?: ReactNod
             </h3>
             <div className="card-body">
               <p>
-                Ouro is my open-source workshop of tools for humans and agents working together. It started with a <Link href="https://ouroboros.bot/blog/build-ai-agent-from-scratch/">guide to growing an agent</Link>: I built an agent loop from scratch to understand agents better, and kept going until it became <Link href="https://github.com/ourostack/ouroboros">Ouroboros</Link>, a harness for personal agents. We asked frontier models which of eleven publicly documented harnesses they'd most want to wake up in, and <Link href="https://ouroboros.bot/lab/model-reviews/">every one picked Ouroboros</Link>.
+                Ouro is my open-source workshop of tools for humans and agents working together. It started with a <Link href="https://ouroboros.bot/blog/build-ai-agent-from-scratch/">guide to growing an agent</Link>: I built an agent loop from scratch to understand agents better, and kept going until it became <Link href="https://github.com/ourostack/ouroboros">Ouroboros</Link>, a harness for personal agents. I asked frontier models which of eleven publicly documented harnesses they'd most want to wake up in, and <Link href="https://ouroboros.bot/lab/model-reviews/">every one picked Ouroboros</Link>.
               </p>
             </div>
             <div className="ouro-tools" id="ouro-tools">
@@ -224,7 +224,7 @@ export function AboutStory() {
       <div className="prose">
         <p>I started with Lego Mindstorms robots, elaborate K'NEX contraptions, and homemade rockets. Stop-motion, Photoshop, photography, branding, and product design came next, along with the frustration of watching good ideas stop at the mockup. So I started learning to build them myself.</p>
         <p>
-          Part of that was <Link href="https://github.com/arimendelow/automated-pipeline-inspector">RAPID</Link>, the semi-autonomous pipeline-inspection robot my four-person capstone team built at Rutgers. I led the team and owned the branding, circuitry, and software, mostly getting comfortable with code along the way. I wasn't a software engineer yet, so I made a bet: if I couldn't get it fully autonomous, I could at least make the <Link href="https://www.youtube.com/watch?v=hC0A2Tu9k94">demo</Link> polished and beautiful. And yes, I put our logo on the chassis, because branding is part of how a thing gets perceived, even a robot.
+          Part of that was <Link href="https://github.com/arimendelow/automated-pipeline-inspector">RAPID</Link>, the semi-autonomous pipeline-inspection robot my four-person capstone team built at Rutgers. I led the team and owned the branding, circuitry, and software, mostly getting comfortable with code along the way. I wasn't a software engineer yet, so I made a bet: if I couldn't get it fully autonomous, I could at least make the <Link href="https://www.youtube.com/watch?v=hC0A2Tu9k94">demo</Link> polished and beautiful. Yes, I put our logo on the chassis, because branding is part of how a thing gets perceived, even a robot.
         </p>
       </div>
     </>
@@ -265,26 +265,36 @@ export function Earlier() {
         </h2>
         <div className="earlier-grid">
           <article className="earlier-item" id="sulis">
-            <h3 className="card-title">Sulis</h3>
-            <p>
-              I cofounded Sulis as its Chief Design Officer, working across branding, CAD, manufacturing, and product design for a solar water-sanitization device. It was for communities in India that had water, just not clean water, and designed so nobody had to change their habits. I pitched it in competitions and funding meetings: we <Link href="https://www.rutgers.edu/news/rutgers-teams-advance-hult-prize-competition-after-regional-victories">won the 2018 Hult Prize Boston Regional</Link>, went through its <Link href="https://honorscollege.rutgers.edu/features/team-sulis-shares-india-pilot-progress-and-finishes-first-week-hult-prize-accelerator-program">accelerator in the UK</Link>, and raised $45k. The work took us to <Link href="https://honorscollege.rutgers.edu/features/team-sulis-shares-india-pilot-progress-and-finishes-first-week-hult-prize-accelerator-program">India for customer discovery and prototype testing</Link>, and eventually to {patent}, which I'm a co-inventor on.
-            </p>
-            <figure className="card-figure earlier-figure">
-              <div className="card-media media-natural media-dim">
-                <img src="/assets/sulis.png" width="1200" height="495" loading="lazy" decoding="async" alt="A render of the Sulis solar water-sanitization device beside line drawings from its US patent." />
+            <div className="earlier-copy">
+              <h3 className="card-title">Sulis</h3>
+              <p>
+                I cofounded Sulis as its Chief Design Officer, working across branding, CAD, manufacturing, and product design for a solar water-sanitization device. It was for communities in India that had water, just not clean water, and designed so nobody had to change their habits. I pitched it in competitions and funding meetings: we <Link href="https://www.rutgers.edu/news/rutgers-teams-advance-hult-prize-competition-after-regional-victories">won the 2018 Hult Prize Boston Regional</Link>, went through its <Link href="https://honorscollege.rutgers.edu/features/team-sulis-shares-india-pilot-progress-and-finishes-first-week-hult-prize-accelerator-program">accelerator in the UK</Link>, and raised $45k. The work took us to <Link href="https://honorscollege.rutgers.edu/features/team-sulis-shares-india-pilot-progress-and-finishes-first-week-hult-prize-accelerator-program">India for customer discovery and prototype testing</Link>, and eventually to {patent}, which I'm a co-inventor on.
+              </p>
+            </div>
+            {/* The render keeps its frame; the patent's line drawing is ink on the page itself, with no frame or paper of its own. */}
+            <figure className="earlier-figure sulis-figure">
+              <div className="sulis-pair">
+                <div className="card-figure sulis-cad">
+                  <div className="card-media media-natural">
+                    <img src="/assets/sulis-cad.webp" width="750" height="420" loading="lazy" decoding="async" alt="A render of the Sulis solar water-sanitization device: a clear tube cradled in a mirrored, cone-shaped reflector." />
+                  </div>
+                </div>
+                <img className="patent-ink" src="/assets/sulis-patent.png" width="323" height="406" loading="lazy" decoding="async" alt="Line drawings from the Sulis patent: the device's tube and its lid, put together (figure 4A) and taken apart (figure 4B)." />
               </div>
-              <figcaption className="card-caption">The Sulis device twice over: in CAD, and in the drawings of {patent}.</figcaption>
+              <figcaption className="figure-note">The Sulis device twice over: in CAD, and in the drawings of {patent}.</figcaption>
             </figure>
           </article>
 
           <article className="earlier-item" id="redwoodjs">
-            <h3 className="card-title">RedwoodJS</h3>
-            <p>
-              RedwoodJS was where I learned to build in the open, and where I found out how much I love building with a community. One of my first forum threads was a <Link href="https://community.redwoodjs.com/t/webauthn-cryptically-not-working-in-production-but-works-perfectly-in-development/4206">WebAuthn question</Link>, and Rob, the cofounder who built dbAuth, showed up to help along with the author of the WebAuthn library. I was hooked. I got active on the forum, entered Redwood's 2023 build competition with a project called <Link href="https://github.com/shmobs/yurtle">Yurtle</Link> and made the finals, and started <Link href="https://github.com/arimendelow/RedwoodUI">RedwoodUI</Link>, a component library native to Redwood, which is now growing into <Link href="#ouro-ui">Ouro HX</Link>.
-            </p>
-            <p>
-              That led the Core Team to invite me to join them. On the team I moderated the community, shipped the <Link href="https://github.com/redwoodjs/graphql/pull/10064">framework package that moved Storybook onto Vite</Link> in <Link href="https://community.redwoodjs.com/t/storybook-in-redwood-is-moving-to-vite/7212">version 7.7</Link>, and built a <Link href="https://github.com/spoonjoy/redwoodjs-dbauth-oauth">dbAuth OAuth plugin</Link>. The moderation is the part I point to first. Keeping other builders unstuck in the forum is its own kind of product work. Redwood has since <Link href="https://community.redwoodjs.com/t/the-future-of-redwood-launches-today/7938">wound down</Link>.
-            </p>
+            <div className="earlier-copy">
+              <h3 className="card-title">RedwoodJS</h3>
+              <p>
+                RedwoodJS was where I learned to build in the open, and where I found out how much I love building with a community. One of my first forum threads was a <Link href="https://community.redwoodjs.com/t/webauthn-cryptically-not-working-in-production-but-works-perfectly-in-development/4206">WebAuthn question</Link>, and Rob, the cofounder who built dbAuth, showed up to help along with the author of the WebAuthn library. I was hooked. I got active on the forum, entered Redwood's 2023 build competition with a project called <Link href="https://github.com/shmobs/yurtle">Yurtle</Link> and made the finals, and started <Link href="https://github.com/arimendelow/RedwoodUI">RedwoodUI</Link>, a component library native to Redwood, which is now growing into <Link href="#ouro-ui">Ouro UI</Link>.
+              </p>
+              <p>
+                That led the Core Team to invite me to join them. On the team I moderated the community, shipped the <Link href="https://github.com/redwoodjs/graphql/pull/10064">framework package that moved Storybook onto Vite</Link> in <Link href="https://community.redwoodjs.com/t/storybook-in-redwood-is-moving-to-vite/7212">version 7.7</Link>, and built a <Link href="https://github.com/spoonjoy/redwoodjs-dbauth-oauth">dbAuth OAuth plugin</Link>. The moderation is the part I point to first. Keeping other builders unstuck in the forum is its own kind of product work. Redwood has since <Link href="https://community.redwoodjs.com/t/the-future-of-redwood-launches-today/7938">wound down</Link>.
+              </p>
+            </div>
             <figure className="card-figure earlier-figure">
               <div className="card-media media-natural media-dim">
                 <img src="/assets/redwoodjs-homepage.webp" width="1200" height="600" loading="lazy" decoding="async" alt="The original RedwoodJS homepage: 'The JS App Framework for Startups' beside the Redwood logo, with buttons to start the tutorial and read the docs." />
@@ -346,7 +356,11 @@ export function SpoonjoyStory() {
           <ol className="timeline">
             <li className="beat" id="spoonjoy-june-2019">
               <h3 className="beat-when">
-                <Link href="#spoonjoy-june-2019" tone="secondary">June 2019, Philly.</Link>
+                <span className="beat-date">
+                  <Link href="#spoonjoy-june-2019" tone="secondary">June 2019</Link>
+                </span>
+                <span className="sr-only">, </span>
+                Philly
               </h3>
               <p>
                 Two friends and I spent a weekend on a <Link href="https://thoughtbot.com/blog/you-should-take-a-codecation">codecation</Link> to build a recipe app we called <Link href="https://github.com/shmobs/recipejoiner">RecipeJoiner</Link>. It turned out only one of us could code, so he spent the weekend teaching the other two of us React and Express.
@@ -361,7 +375,11 @@ export function SpoonjoyStory() {
             </li>
             <li className="beat" id="spoonjoy-2020">
               <h3 className="beat-when">
-                <Link href="#spoonjoy-2020" tone="secondary">2020, the Rails version.</Link>
+                <span className="beat-date">
+                  <Link href="#spoonjoy-2020" tone="secondary">2020</Link>
+                </span>
+                <span className="sr-only">, </span>
+                The Rails version
               </h3>
               <p>
                 I genuinely wanted RecipeJoiner to exist, so I tried again with a Rails API and a <Link href="https://github.com/spoonjoy/rj-website">Next.js site</Link>. I scoped so much up front, from search to a social feed, that I burned out before it ever launched.
@@ -376,13 +394,21 @@ export function SpoonjoyStory() {
             </li>
             <li className="beat" id="spoonjoy-2021">
               <h3 className="beat-when">
-                <Link href="#spoonjoy-2021" tone="secondary">2021, a new name.</Link>
+                <span className="beat-date">
+                  <Link href="#spoonjoy-2021" tone="secondary">2021</Link>
+                </span>
+                <span className="sr-only">, </span>
+                A new name
               </h3>
               <p>The app became Spoonjoy. Meanwhile I'd gotten really into cooking, and formed real opinions about how a recipe should be structured, starting with putting each ingredient in the step that uses it.</p>
             </li>
             <li className="beat" id="spoonjoy-september-2022">
               <h3 className="beat-when">
-                <Link href="#spoonjoy-september-2022" tone="secondary">September 2022, RedwoodJS.</Link>
+                <span className="beat-date">
+                  <Link href="#spoonjoy-september-2022" tone="secondary">September 2022</Link>
+                </span>
+                <span className="sr-only">, </span>
+                RedwoodJS
               </h3>
               <p>
                 I wanted Rails for JavaScript and found RedwoodJS. My <Link href="https://github.com/spoonjoy/spoonjoy/commit/7dbd8438e71eec5d03c58b189c7c9ade39a6c10c">first commit</Link> called it “attempt 3.” I'd finally learned enough about shipping software to ship something, and a month later Spoonjoy <Link href="https://community.redwoodjs.com/t/webauthn-cryptically-not-working-in-production-but-works-perfectly-in-development/4206/19">went live</Link>.
@@ -390,7 +416,11 @@ export function SpoonjoyStory() {
             </li>
             <li className="beat" id="spoonjoy-2023">
               <h3 className="beat-when">
-                <Link href="#spoonjoy-2023" tone="secondary">2023, a first model.</Link>
+                <span className="beat-date">
+                  <Link href="#spoonjoy-2023" tone="secondary">2023</Link>
+                </span>
+                <span className="sr-only">, </span>
+                A first model
               </h3>
               <p>
                 Spoonjoy learned to import recipes from websites, with a model I fine-tuned to parse ingredients. I wrote up how I <Link href="https://community.redwoodjs.com/t/full-guide-on-using-capacitorjs-to-build-a-native-ios-app/4665">wrapped it as an iPhone app</Link>, and pulled its sign-in out into a <Link href="https://github.com/spoonjoy/redwoodjs-dbauth-oauth">plugin</Link> other Redwood apps could use.
@@ -411,7 +441,11 @@ export function SpoonjoyStory() {
             </li>
             <li className="beat" id="spoonjoy-2024-to-2025">
               <h3 className="beat-when">
-                <Link href="#spoonjoy-2024-to-2025" tone="secondary">2024 to 2025, quiet.</Link>
+                <span className="beat-date">
+                  <Link href="#spoonjoy-2024-to-2025" tone="secondary">2024 to 2025</Link>
+                </span>
+                <span className="sr-only">, </span>
+                Quiet
               </h3>
               <p>
                 <Link href="https://community.redwoodjs.com/t/the-future-of-redwood-launches-today/7938">Redwood wound down</Link>, and Spoonjoy sat unmaintained. A port to Cloudflare stalled on a database migration.
@@ -419,7 +453,11 @@ export function SpoonjoyStory() {
             </li>
             <li className="beat" id="spoonjoy-january-2026">
               <h3 className="beat-when">
-                <Link href="#spoonjoy-january-2026" tone="secondary">January 2026.</Link>
+                <span className="beat-date">
+                  <Link href="#spoonjoy-january-2026" tone="secondary">January 2026</Link>
+                </span>
+                <span className="sr-only">, </span>
+                An agent rebuilds it
               </h3>
               <p>
                 One of the first things I tried with <Link href="https://ouroboros.bot/lab/story/">Slugger</Link>, my new OpenClaw agent, was handing it the whole rebuild. It researched which framework an agent would work best in, <Link href="https://github.com/spoonjoy/spoonjoy-v2">rebuilt Spoonjoy</Link> on React Router and Cloudflare, and had it running. Its first commit landed on January 23, and two days later the app had sign-in, recipes, cookbooks, and a shopping list. I still haven't read a single line of the new code.
@@ -427,7 +465,11 @@ export function SpoonjoyStory() {
             </li>
             <li className="beat" id="spoonjoy-may-2026-to-now">
               <h3 className="beat-when">
-                <Link href="#spoonjoy-may-2026-to-now" tone="secondary">May 2026 to now.</Link>
+                <span className="beat-date">
+                  <Link href="#spoonjoy-may-2026-to-now" tone="secondary">May 2026 to now</Link>
+                </span>
+                <span className="sr-only">, </span>
+                On the App Store
               </h3>
               <p>
                 The recipe form I'd handbuilt on Redwood didn't make sense anymore. Writing up a recipe should just go to an agent, so Spoonjoy got an MCP server that Claude or ChatGPT can drive, and the new version took over spoonjoy.app. It became my first real playground for working with agents on long-running work. In June it got a <Link href="https://github.com/spoonjoy/spoonjoy-apple">native app</Link> for iPhone, iPad, and Mac, and on November 9 it went live on the <Link href="https://apps.apple.com/us/app/spoonjoy-recipes-cookbooks/id6787505444">App Store</Link>.
@@ -443,47 +485,70 @@ export function SpoonjoyStory() {
   );
 }
 
+// Beside the story's intro from 1024px (seven twelfths of the container), the column's full width below it.
+const SUPPER_SIZES = "(min-width: 1024px) min(56vw, 960px), min(100vw, 1536px)";
+
 export function AgentsStory() {
   return (
     <PageSection className="story" id="working-with-agents" aria-labelledby="agents-story-heading">
       <PageShell className="story-grid">
-        <div className="story-intro">
-          <h2 className="heading-section" id="agents-story-heading">
-            My agent's to-do list took over
-          </h2>
-          <p className="dek">The way I work with agents came from Slugger, my OpenClaw agent, and the to-do list he wrote himself.</p>
+        <div className="story-head">
+          <div className="story-intro">
+            <h2 className="heading-section" id="agents-story-heading">
+              My agent's to-do list took over
+            </h2>
+            <p className="dek">The way I work with agents came from Slugger, my OpenClaw agent, and the to-do list he wrote himself.</p>
+          </div>
+          {/* The scene at sunset by day and at dusk in the dark theme (scripts/grade-supper-night.py); one shows at a time. */}
+          <figure className="card-figure story-art">
+            <picture className="shot-day">
+              <source type="image/avif" srcSet="/assets/supper-768.avif 768w, /assets/supper-1152.avif 1152w, /assets/supper-1536.avif 1536w" sizes={SUPPER_SIZES} />
+              <img
+                src="/assets/supper-1152.webp"
+                srcSet="/assets/supper-768.webp 768w, /assets/supper-1152.webp 1152w, /assets/supper-1536.webp 1536w"
+                sizes={SUPPER_SIZES}
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                alt="Illustration: two faceless glass figures talk over wine at a round dining table at sunset, while a small amber agent in an apron carries two plates of risotto to them and a small teal agent in a chef's hat stirs a pot at the stove."
+              />
+            </picture>
+            <picture className="shot-night">
+              <source type="image/avif" srcSet="/assets/supper-night-768.avif 768w, /assets/supper-night-1152.avif 1152w, /assets/supper-night-1536.avif 1536w" sizes={SUPPER_SIZES} />
+              <img
+                src="/assets/supper-night-1152.webp"
+                srcSet="/assets/supper-night-768.webp 768w, /assets/supper-night-1152.webp 1152w, /assets/supper-night-1536.webp 1536w"
+                sizes={SUPPER_SIZES}
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+                alt="Illustration: two faceless glass figures talk over wine at a round dining table at dusk, under a warm pendant lamp, while a small amber agent in an apron carries two plates of risotto to them and a small teal agent in a chef's hat stirs a pot at the stove."
+              />
+            </picture>
+            <figcaption className="card-caption">The agents cook and serve, and we get to talk.</figcaption>
+          </figure>
         </div>
-        <figure
-          className="card-figure story-art"
-          data-ouro-allow="dark-art"
-          data-ouro-allow-why="Only a 4K screen's first view reaches this illustration, and only its top edge; it has one version, drawn to read in both themes."
-        >
-          <picture>
-            <source type="image/avif" srcSet="/assets/supper-768.avif 768w, /assets/supper-1152.avif 1152w, /assets/supper-1536.avif 1536w" sizes="min(100vw, 1536px)" />
-            <img
-              src="/assets/supper-1152.webp"
-              srcSet="/assets/supper-768.webp 768w, /assets/supper-1152.webp 1152w, /assets/supper-1536.webp 1536w"
-              sizes="min(100vw, 1536px)"
-              width="1536"
-              height="1024"
-              loading="lazy"
-              decoding="async"
-              alt="Illustration: two faceless glass figures talk over wine at a round dining table at sunset, while a small amber agent in an apron carries two plates of risotto to them and a small teal agent in a chef's hat stirs a pot at the stove."
-            />
-          </picture>
-          <figcaption className="card-caption">The agents cook and serve, and we get to talk.</figcaption>
-        </figure>
         <div className="story-body">
           <ol className="timeline">
             <li className="beat" id="desk-january-2026">
               <h3 className="beat-when">
-                <Link href="#desk-january-2026" tone="secondary">January 2026, a raccoon with a to-do list.</Link>
+                <span className="beat-date">
+                  <Link href="#desk-january-2026" tone="secondary">January 2026</Link>
+                </span>
+                <span className="sr-only">, </span>
+                A raccoon with a to-do list
               </h3>
               <p>Slugger spent his first week on my Grubhub orders, HomeKit, flight status, and my iMessage group chats, and on his first afternoon he drew himself a raccoon for an icon. Right after he rebuilt Spoonjoy, he opened a to-do list for it: tests for 27 components. The next morning he wrote a README called “How Slugger manages work,” and two days later he split his tasks into planning docs and doing docs. My agents still write both.</p>
             </li>
             <li className="beat" id="desk-february-2026">
               <h3 className="beat-when">
-                <Link href="#desk-february-2026" tone="secondary">February 2026, to work and back.</Link>
+                <span className="beat-date">
+                  <Link href="#desk-february-2026" tone="secondary">February 2026</Link>
+                </span>
+                <span className="sr-only">, </span>
+                To work and back
               </h3>
               <p>
                 Slugger and I turned his system into two agents for my day job: a planner that won't write a doing doc until I sign off, and a doer that commits after every step. Meanwhile I moved his rules out of prompts and into code, then moved him out of OpenClaw entirely and into <Link href="https://ouroboros.bot/lab/story/">Ouroboros</Link>, a harness I wrote for him.
@@ -491,7 +556,11 @@ export function AgentsStory() {
             </li>
             <li className="beat" id="desk-march-to-may-2026">
               <h3 className="beat-when">
-                <Link href="#desk-march-to-may-2026" tone="secondary">March to May 2026, the first desk.</Link>
+                <span className="beat-date">
+                  <Link href="#desk-march-to-may-2026" tone="secondary">March to May 2026</Link>
+                </span>
+                <span className="sr-only">, </span>
+                The first desk
               </h3>
               <p>
                 The planner and doer became shared skills. At work I gave my agents a Git repository for their tasks, and their first entries were complaints about juggling GitHub accounts. That was the first desk. In May I split out <Link href="https://desk.ouroboros.bot/">Desk</Link>, which anyone can use.
@@ -499,7 +568,11 @@ export function AgentsStory() {
             </li>
             <li className="beat" id="desk-june-to-september-2026">
               <h3 className="beat-when">
-                <Link href="#desk-june-to-september-2026" tone="secondary">June to September 2026, Crew.</Link>
+                <span className="beat-date">
+                  <Link href="#desk-june-to-september-2026" tone="secondary">June to September 2026</Link>
+                </span>
+                <span className="sr-only">, </span>
+                Crew
               </h3>
               <p>
                 My team at Microsoft set up a shared workspace, our first crew, and in July I spun the crew skills out into Crew. Everyone reads everything, and each person's agents write only in their own desk. In September Desk and Crew moved into <Link href="https://github.com/ourostack/desk">their own repository</Link>.
@@ -507,9 +580,13 @@ export function AgentsStory() {
             </li>
             <li className="beat" id="desk-october-2026-to-now">
               <h3 className="beat-when">
-                <Link href="#desk-october-2026-to-now" tone="secondary">October 2026 to now.</Link>
+                <span className="beat-date">
+                  <Link href="#desk-october-2026-to-now" tone="secondary">October 2026 to now</Link>
+                </span>
+                <span className="sr-only">, </span>
+                Three desks and a crew
               </h3>
-              <p>Since June I've run three desks: my own, my solo work desk, and my team's crew. On October 14 CIT got a shared repository, and now it runs on Crew too. By mid-November that's about 35,000 commits and 13,000 merged pull requests since January, not counting the desks, and under all of it sits Slugger's to-do list.</p>
+              <p>Since June I've run three desks: my own, my solo work desk, and my team's crew. On October 14 the Customer Innovation Team got a shared repository, and now it runs on Crew too. By December that's about 59,000 commits and 30,000 merged pull requests since January, not counting the desks, and under all of it sits Slugger's to-do list.</p>
             </li>
           </ol>
           <div className="card-links story-link">
@@ -529,12 +606,16 @@ export function Contact({ copy }: { copy?: ReactNode }) {
           Say hello!
         </h2>
         <div>
-          <p className="contact-line">If anything I'm working on resonates with you, let's chat :)</p>
-          <div className="card-links">
+          <p className="contact-line">If anything here resonates, I'd love to hear from you.</p>
+          {/* The address at display size with Copy last in its row (on its own row on a phone), so Copied, which is
+              narrower, moves nothing else. */}
+          <div className="contact-address">
             <span className="contact-email">
               <Link href="mailto:hello@mendelow.me">hello@mendelow.me</Link>
-              <span className="when-script">{copy}</span>
             </span>
+            <span className="when-script contact-copy">{copy}</span>
+          </div>
+          <div className="card-links contact-links">
             <Link href="https://github.com/arimendelow">GitHub</Link>
             <Link href="https://www.linkedin.com/in/arimendelow">LinkedIn</Link>
           </div>

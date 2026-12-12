@@ -18,3 +18,12 @@ test('every timeline era has an id, and its heading links to it', () => {
     assert.match(heading, new RegExp(`href="#${id}"`), `${id}'s heading does not link to it`);
   }
 });
+
+test('every era heading is its linked date over its title, with a pause between them for a screen reader', () => {
+  const headings = [...source.matchAll(/<h3 className="beat-when">([\s\S]*?)<\/h3>/g)].map(([, heading]) => heading);
+  for (const heading of headings) {
+    const parts = heading.match(/^\s*<span className="beat-date">\s*<Link href="#[^"]+" tone="secondary">([^<]+)<\/Link>\s*<\/span>\s*<span className="sr-only">, <\/span>\s*([^<]+?)\s*$/);
+    assert.ok(parts, `an era heading is not a date over a title: ${heading.trim().slice(0, 80)}`);
+    assert.doesNotMatch(parts[2], /[.,]$/, `${parts[1]}'s title ends on its own punctuation`);
+  }
+});
