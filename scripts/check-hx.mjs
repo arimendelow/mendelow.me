@@ -33,7 +33,7 @@ const island = lead.querySelector('astro-island[component-export="OuroShowcase"]
 assert.ok(island, 'The Ouro UI showcase is an island');
 assert.equal(island.getAttribute('client'), 'visible', 'The showcase hydrates only when it scrolls into view');
 assert.equal(lead.querySelectorAll('figure img').length, 0, 'No photo in the Ouro UI entry');
-for (const part of ['carousel', 'checklist', 'celebrate', 'button']) assert.ok(island.querySelector(`[data-ouro="${part}"]`), `The showcase plays with the real ${part}`);
+for (const part of ['tool-call-group', 'tool-call', 'permission-prompt', 'celebrate', 'button']) assert.ok(island.querySelector(`[data-ouro="${part}"]`), `The showcase plays with the real ${part}`);
 const caption = lead.querySelector('figure figcaption');
 assert.ok(caption && hrefs(caption).includes('https://ui.ouroboros.bot/docs/'), 'The showcase links to the live components');
 // The family bar hydrates on load too (2026-12-06): FamilyBar fades whichever end of its row has links cut off only once

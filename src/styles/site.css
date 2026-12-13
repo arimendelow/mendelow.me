@@ -148,77 +148,59 @@ p, li, figcaption { text-wrap: pretty; }
 .card-body > p + p { margin-top: calc(var(--spacing) * 4); }
 .card-links { display: flex; gap: calc(var(--spacing) * 1) calc(var(--spacing) * 6); flex-wrap: wrap; align-items: center; font-weight: 500; margin: calc(var(--spacing) * 1) 0 0; }
 
-/* Ouro UI leads the work, with a pot of tea to make from live Ouro HX components: an invitation, then the tea framed as
-   an app's window (Ouro HX's AppWindow, as the Nautilus frames its compositions). The cups are a Carousel of teas;
-   beside them (under them on a phone) the steps, an ordered Checklist that says when a step comes too early. */
+/* Ouro UI leads the work, with the checkout from the errand above, made from live Ouro HX components and framed as an
+   app's window (Ouro HX's AppWindow, as the Nautilus frames its compositions): the agent's run beside the prompt that
+   holds the payment, under it on a phone. */
 .showcase-figure { margin: calc(var(--spacing) * 2) 0 calc(var(--spacing) * 1); display: grid; gap: calc(var(--spacing) * 4); }
 /* The invitation, then its link, which wraps to a line of its own rather than stretch a line with its touch target. */
 .showcase-caption { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 calc(var(--spacing) * 3); color: var(--ink-soft); font-size: 1rem; }
 html:not(.js) .when-script, html.js .when-no-script { display: none; }
-/* The X-ray button in the tea window's bar: a flex box, not an inline span, so the button centres in the bar rather than
+/* The X-ray button in the window's bar: a flex box, not an inline span, so the button centres in the bar rather than
    sitting on a text baseline. */
 .showcase-xray { display: flex; }
-/* The window's room around the tea, above and below; AppWindow pads its sides. */
-.showcase-body { padding-block: calc(var(--spacing) * 6); }
-/* Without script nothing can be swiped or ticked, so only the first tea's cups show. */
-html:not(.js) .showcase-work { display: none; }
-.showcase {
-  /* Porcelain in both themes: warm white by day, a softer bone at night, lit from the left. */
-  --porcelain-hi: #fffdf8; --porcelain-lo: #eee6d8; --porcelain-shade: #d8ccb8; --porcelain-edge: #c7bba6;
-  --porcelain-band: color-mix(in oklab, var(--primary) 70%, transparent); --steam: rgb(120 108 92 / 0.55); --shadow: rgb(70 50 25 / 0.16);
-  display: grid; gap: calc(var(--spacing) * 6) calc(var(--spacing) * 12); grid-template-columns: minmax(0, 1fr); align-items: center;
+/* The window's room around the checkout, above and below; AppWindow pads its sides. */
+.showcase-body { padding-block: calc(var(--spacing) * 4); }
+/* Stacked on a phone: the agent's run, what stays yours, then, once you pay, the hand-off. Side by side from a tablet's
+   width, in two equal halves: the run with the hand-off under it, beside what stays yours. */
+.showcase { display: grid; gap: calc(var(--spacing) * 6); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 48rem) {
+  /* No gap between the rows: the hand-off's row is empty until you pay, and an empty row's gap would still make room. */
+  .showcase { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "run yours" "after yours"; gap: 0 calc(var(--spacing) * 10); }
+  .showcase-run { grid-area: run; }
+  .showcase-yours { grid-area: yours; }
+  .showcase-after { grid-area: after; margin-top: calc(var(--spacing) * 3); }
 }
-.dark .showcase { --porcelain-hi: #efe9dd; --porcelain-lo: #cbc2b2; --porcelain-shade: #9f9586; --porcelain-edge: #8a8274; --steam: rgb(236 230 218 / 0.5); --shadow: rgb(0 0 0 / 0.5); }
-@media (prefers-color-scheme: dark) { html:not(.js) .showcase { --porcelain-hi: #efe9dd; --porcelain-lo: #cbc2b2; --porcelain-shade: #9f9586; --porcelain-edge: #8a8274; --steam: rgb(236 230 218 / 0.5); --shadow: rgb(0 0 0 / 0.5); } }
-/* Side by side from a tablet's width: the cups and the steps share one band, the steps the wider half. */
-@media (min-width: 48rem) { .showcase { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
-.showcase-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.showcase-stop-hi { stop-color: var(--porcelain-hi); }
-.showcase-stop-lo { stop-color: var(--porcelain-lo); }
-.showcase-stop-shade { stop-color: var(--porcelain-shade); }
-.showcase-edge { stroke: var(--porcelain-edge); stroke-width: 0.75; }
-.showcase-rim { fill: var(--porcelain-hi); }
-.showcase-well { fill: var(--porcelain-lo); opacity: 0.7; }
-.showcase-cup-shadow { fill: var(--shadow); }
-.showcase-table-shadow { fill: var(--shadow); opacity: 0.6; }
-.showcase-handle-edge { stroke: var(--porcelain-edge); }
-.showcase-handle { stroke: var(--porcelain-lo); }
-.showcase-handle-hi { stroke: var(--porcelain-hi); opacity: 0.8; }
-.showcase-band { stroke: var(--porcelain-band); }
-/* Steam only where motion is welcome; with reduced motion the tea's colour says how it came out. */
-.showcase-steam { stroke: var(--steam); opacity: 0; }
-
-/* The stage: the cups are the Carousel's slides, a pair at a teacup's size, each tea's name under its cups. When the
-   tea is ready, Celebrate bursts across the stage. */
-.showcase-stage { position: relative; min-width: 0; }
-.showcase-slide { display: grid; justify-items: center; gap: calc(var(--spacing) * 0.5); padding: calc(var(--spacing) * 1) 0 0; text-align: center; }
-.showcase-cups { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: calc(var(--spacing) * 2); width: 100%; margin-bottom: calc(var(--spacing) * 2); }
-.showcase-cup { flex: 0 1 8.5rem; min-width: 0; height: auto; overflow: visible; }
-@media (min-width: 48rem) { .showcase-cup { flex-basis: 10rem; } }
-.showcase-tea-name { margin: 0; font-family: var(--font-heading); font-size: 1.75rem; line-height: 1.1; color: var(--foreground); }
-.showcase-tea-line { margin: 0; font-size: 1rem; color: var(--muted-foreground); }
+.showcase-run, .showcase-yours { min-width: 0; display: grid; gap: calc(var(--spacing) * 3); align-content: start; }
+.showcase-run { gap: calc(var(--spacing) * 2); }
+.showcase-yours { position: relative; }
+/* A call's arguments one step under its row on the type scale: 14px under 16px, 12px where a fine pointer brings the row
+   to 14px, as ToolCall steps its rows. */
+.showcase-args { font-size: 0.875rem; }
+@media (min-width: 40rem) and (pointer: fine) { .showcase-args { font-size: 0.75rem; } }
+/* What the prompt would run sits in a well, a step below the card: darker than the card in both schemes, as light's
+   muted already is. Dark's muted is lighter than its card, so the well takes a step between card and background. */
+.dark .showcase-yours { --muted: color-mix(in oklab, var(--card), var(--background)); }
+@media (prefers-color-scheme: dark) { html:not(.js) .showcase-yours { --muted: color-mix(in oklab, var(--card), var(--background)); } }
+/* The agent's door: the try, and what the prompt's agent side says back, under it, or beside it where the line is wide
+   enough. Beside it, the door keeps the refusal's two lines from the start, so a refusal moves nothing. */
+.showcase-door { display: grid; justify-items: start; align-items: center; }
+.showcase-refusal { margin: 0; min-width: 0; font-size: 0.875rem; line-height: 1.5; color: var(--muted-foreground); }
+.showcase-refusal:not(:empty) { margin-top: calc(var(--spacing) * 2); }
+@media (min-width: 64rem) {
+  .showcase-door { grid-template-columns: auto minmax(0, 1fr); column-gap: calc(var(--spacing) * 3); min-height: 3rem; }
+  .showcase-refusal:not(:empty) { margin-top: 0; }
+}
+.showcase-refused { display: block; }
+.showcase-refused > [data-ouro="badge"] { margin-inline-end: calc(var(--spacing) * 0.5); }
+/* Without script nothing can be pressed, so there is no agent to try as. */
+html:not(.js) .showcase-door { display: none; }
 .showcase-burst { position: absolute; inset: -1rem; pointer-events: none; }
 
-/* Where you act: the steps, each an outlined card with its icon in a tile and a round tick. Once the pot is ready, the
-   hand-off under them: the line to paste into a coding agent, with Copy beside it (under it on a phone). */
-.showcase-work { min-width: 0; display: grid; gap: calc(var(--spacing) * 6); align-content: start; }
-
 @media (prefers-reduced-motion: no-preference) {
-  /* The tea is poured: it rises from the bottom of the cup with each step done in turn. Calm, no bounce. */
-  .showcase-tea { animation: showcase-pour 900ms var(--ouro-ease-out) both; transform-box: view-box; transform-origin: 70px 56px; }
-  .showcase-tea-surface { transition: fill var(--ouro-duration-sheet) var(--ouro-ease-out); }
-  .showcase-steam { transition: opacity 600ms var(--ouro-ease-out); }
-  [data-steaming] .showcase-steam { opacity: 1; }
-  /* Steam rises for a few breaths and settles, so the page never repaints at rest. */
-  /* It starts when the tea is ready, not when the page loads. */
-  [data-steaming] .showcase-steam path { animation: showcase-steam 3.6s ease-in-out 4 both; transform-box: fill-box; transform-origin: 50% 100%; }
-  [data-steaming] .showcase-steam path:nth-child(2) { animation-delay: 1.2s; }
-  [data-steaming] .showcase-steam path:nth-child(3) { animation-delay: 2.4s; }
-  .showcase-ready { animation: showcase-rise var(--ouro-duration-sheet) var(--ouro-ease-out) both; }
+  /* What a press brings in rises into place. Calm, no bounce. */
+  .showcase-arrive, .showcase-refused { animation: showcase-rise var(--ouro-duration-sheet) var(--ouro-ease-out) both; }
 }
-@keyframes showcase-pour { from { transform: translateY(9px) scale(0.78); opacity: 0.4; } to { transform: none; opacity: 1; } }
 @keyframes showcase-rise { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
-@keyframes showcase-steam { 0% { opacity: 0; transform: translateY(6px); } 35% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-10px); } }
 /* Under "Selected work", never larger than it. */
 .lead-title { font-size: 2.25rem; }
 @media (min-width: 768px) { .lead-title { font-size: 3rem; } }
