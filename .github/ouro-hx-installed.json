@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.1064",
-  "tagCommit": "dde32d2cc67b6f06d04ecc7a758ecf172c1ac8cf",
+  "tag": "v1.3.1065",
+  "tagCommit": "f483a43ea53d5e21465416f64a7fba2434a3b8d4",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -120,7 +120,7 @@
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "54ae9702c420d2df2775cb16a9a7c9d01c1a6d989dee81d5d136d750ca4b6897",
+    "src/lib/ouro/dev.ts": "36ab0f68e799bb41b9525da9fb2a4bd9ba9d6b2d64e903fe3dbc68dc05352815",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "5af694fdb566db1e1016f72a22b03391399aa49227600634a41620b36dcc3eaa",
@@ -143,7 +143,7 @@
     "src/lib/ouro/spring-easing.ts": "6b6df8d4e1bca015ef7dab99452e3ab670723f948724975b58927d3aadb76f00",
     "src/lib/ouro/spring.ts": "cb4e160a8e66985e54f4fbdcddcf175d165c6edf4d522e2cc39c666d0934e423",
     "src/lib/ouro/squircle-boot.ts": "cf9ec50776a989dff1ff3ca2b9178f50bf668e27dda8745b7f56e1e8b8dc0bf6",
-    "src/lib/ouro/squircle-corners.ts": "06b779b0c5d2adb00e038e81b44e56343708cd9da9fcef7c0c22ace28559d7b8",
+    "src/lib/ouro/squircle-corners.ts": "f7985e6d2870a689c6c7b551e81fa979eb9714427e60898b7e1d57cc58938602",
     "src/lib/ouro/squircle-curve.ts": "1ca761dab9f437173f3763ac999ec563696c9b57e1e21f1aced47139ed84e22f",
     "src/lib/ouro/squircle-size.ts": "e8776b5409edf507653bae58f8382cb0e302fc0eb26ba9df90c12addf636a72c",
     "src/lib/ouro/stretched-link.ts": "c4346428583921ffb6671d3e1451c2c0f2309329b4b31ff398e9abf653a510a2",
