@@ -48,7 +48,7 @@ p, li, figcaption { text-wrap: pretty; }
 .prose p { font-size: 1.25rem; margin: 0 0 calc(var(--spacing) * 4); color: var(--ink-soft); }
 .prose p:last-child { margin-bottom: 0; }
 /* Now is the page's opening statement, so from a tablet's width it reads a step larger than the rest of the prose. */
-@media (min-width: 768px) { .now .prose p { font-size: 1.5rem; } }
+@media (min-width: 768px) { .now .prose p { font-size: 1.5rem; line-height: 1.5; } }
 
 /* ── Reading order: every section reads top to bottom ──
    A heading sits directly above its body at every width and the body fills the container (Ari, 2026-10-20).
@@ -244,7 +244,7 @@ html:not(.js) .showcase-work { display: none; }
 #spoonjoy .card-media img { object-position: center top; }
 
 /* Ouro: the description, then every tool in it as one list, each row linking to its section on ouroboros.bot.
-   One column at every width. */
+   One column on a phone, two from sm, three from lg (ItemGroup columns). */
 .ouro-tools { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 /* Ouro MD's native macOS app icon is a full-bleed white tile, unlike the transparent 3D renders beside it; match the Item
    squircle with a theme hairline and dim slightly in dark mode so it sits comfortably on the page. */

@@ -155,7 +155,7 @@ export function Work({ showcase, xray }: { showcase?: ReactNode; xray?: ReactNod
               </p>
             </div>
             <div className="ouro-tools" id="ouro-tools">
-              <ItemGroup aria-label="What's in Ouro">
+              <ItemGroup columns={{ sm: 2, lg: 3 }} aria-label="What's in Ouro">
                 {ouroTools.map((tool) => (
                   <Item key={tool.name} href={tool.href} media={<ToolArt art={tool.art} />} title={tool.name} description={tool.summary} />
                 ))}

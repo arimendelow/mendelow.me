@@ -44,3 +44,8 @@ test("the tea hand-off is Ouro's AgentHandoff, with no hand-rolled copy of it", 
   assert.match(tea, /<AgentHandoff /);
   assert.doesNotMatch(css, /\.showcase-handoff/);
 });
+
+test("Ouro tools use ItemGroup responsive columns (1/2/3 across phone/sm/lg)", () => {
+  const sections = read("src/components/sections.tsx");
+  assert.match(sections, /<ItemGroup\s+columns=\{\{\s*sm:\s*2,\s*lg:\s*3\s*\}\}\s+aria-label="What's in Ouro">/);
+});
