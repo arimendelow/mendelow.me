@@ -74,9 +74,14 @@ console.log('PASS: Ouro lists every tool with a link to its section, and Ouro UI
 const spoonjoyImgs = doc.querySelectorAll('#spoonjoy .card-media img').map(img => img.getAttribute('src'));
 assert.deepEqual(spoonjoyImgs, ['/assets/spoonjoy-recipe.webp', '/assets/spoonjoy-recipe-dark.webp'], 'Spoonjoy ships both light and dark captures');
 for (const src of spoonjoyImgs) assert.ok(served(src), `${src} is served`);
+// The supper scene has a dusk twin for the dark theme (scripts/grade-supper-night.py), so it needs no dark-art allowance.
+const supper = doc.querySelector('#working-with-agents .story-art');
+assert.deepEqual(supper.querySelectorAll('picture').map(p => p.getAttribute('class')), ['shot-day', 'shot-night'], 'The supper scene ships a day and a night picture');
+for (const src of supper.querySelectorAll('img, source').flatMap(el => (el.getAttribute('srcset') ?? '').split(',').map(c => c.trim().split(/\s+/)[0]))) assert.ok(served(src), `${src} is served`);
+assert.ok(!(supper.getAttribute('data-ouro-allow') ?? '').includes('dark-art'), 'The supper scene shows its dusk twin in the dark theme');
 const footerBand = doc.querySelector('footer .footer-band');
 assert.ok(footerBand && !footerBand.classList.contains('wrap') && footerBand.getAttribute('class')?.includes('ps-[max(var(--gutter)'), 'The footer tagline uses the shared page gutters');
-console.log('PASS: Spoonjoy carries light and dark captures, and the footer tagline uses the shared page gutters.');
+console.log('PASS: Spoonjoy and the supper scene carry day and night pictures, and the footer tagline uses the shared page gutters.');
 
 // The family: the same links in the same order at the top and the foot of the page, with this site marked current
 // (aria-current="true"), and the site's own navigation under the family bar.
@@ -142,9 +147,10 @@ console.log('PASS: no text has its own max-width.');
 // The family has no italics (ouroboros.bot's first rule).
 assert.doesNotMatch(ownCss, /font-style:\s*italic/, 'No italics');
 
-// Ari, 2026-10-20: every section reads top to bottom. Only copy beside its own pictures (the Spoonjoy card and the
-// RAPID story) may use the split columns.
+// Ari, 2026-10-20: every section reads top to bottom. Only copy beside its own pictures (the Spoonjoy card, the RAPID
+// story, the supper scene beside its story's intro, each Earlier entry and each Spoonjoy era with a screen) may use
+// the split columns.
 const splitRules = [...ownCss.matchAll(/([^{}]*)\{[^{}]*grid-template-columns:\s*var\(--split-cols(?:-wide)?\)[^{}]*\}/g)].map(([, selector]) => selector.trim());
-const sideBySide = splitRules.filter(selector => !/^\.(card-split|about-grid)$/.test(selector));
+const sideBySide = splitRules.filter(selector => !/^(\.(card-split|about-grid|story-head|earlier-item)|#spoonjoy-story \.beat:has\(\.beat-figure\))$/.test(selector));
 assert.deepEqual(sideBySide, [], 'Only copy beside its own pictures sits in columns');
 console.log('PASS: every section reads top to bottom, except copy beside its own pictures.');
