@@ -14,7 +14,7 @@ interface Place {
 }
 
 export const PLACES: readonly Place[] = [
-  { name: "the tea set", href: "/#ouro-ui", words: ["tea", "teaset", "ouroui", "ui", "hx", "ourohx", "showcase"] },
+  { name: "the Ouro UI showcase", href: "/#ouro-ui", words: ["showcase", "checkout", "ouroui", "ui", "hx", "ourohx", "tea"] },
   { name: "Spoonjoy", href: "/#spoonjoy", words: ["spoonjoy", "recipes", "recipe", "cookbook"] },
   { name: "Spoonjoy's story", href: "/#spoonjoy-story", words: ["story", "history", "timeline"] },
   { name: "Ouro", href: "/#ouro", words: ["ouro", "ouroboros", "tools", "desk", "crew"] },
@@ -82,7 +82,7 @@ export function LostGuess() {
     );
   }
   return (
-    <div className="lost-guess showcase-ready" data-lost-guess="">
+    <div className="lost-guess showcase-arrive" data-lost-guess="">
       <p className="lost-guess-line">Were you after {place.name}? It lives on the home page now.</p>
       <div className="cta-row">
         <Button href={place.href} size="lg">

@@ -1,180 +1,119 @@
-// The Ouro UI entry's showcase: a pot of tea to make, built from real Ouro HX components. The cups are a Carousel: swipe
-// to change the tea. The steps are a Checklist that knows their order: tick them as you'd make tea, and the scene follows
-// the steps done in turn. The line under the tea says where the pot is, the cups stay empty until the water is poured,
-// and the tea darkens once it has steeped. A step ticked too early turns amber and says which step comes first, and
-// turns right on its own once that one is done. When the pot is ready the cups steam, Celebrate bursts over them (at
-// most once a day, so a second pot is calm), and the hand-off offers the line to paste into a coding agent. An island
-// that hydrates when it scrolls into view (client:visible), so the rest of the page ships no extra script; its server
-// HTML is the whole scene in its starting state.
-import { useState } from "react";
-import { Carousel } from "@/components/ouro/carousel/carousel";
-import { Celebrate } from "@/components/ouro/celebrate/celebrate";
-import { Checklist } from "@/components/ouro/checklist/checklist";
+// The Ouro UI entry's showcase: the checkout at the end of the errand in the paragraph above, built from real Ouro HX
+// components. On the left, the agent's run, a ToolCallGroup whose last call, the checkout, waits for you; on the right
+// (under it on a phone), the PermissionPrompt that holds the payment. Pay, and the checkout goes through, Celebrate
+// bursts (at most once a day) and the hand-off offers the line to paste into a coding agent. Deny, and nothing is
+// charged. "Try paying as the agent" asks the prompt's agent side (permissionPromptAx) to allow, and it refuses in its
+// own words, since Allow is the person's alone. An island that hydrates when it scrolls into view (client:visible), so
+// the rest of the page ships no extra script; its server HTML is the checkout in its starting state.
+import { useEffect, useRef, useState } from "react";
 import { AgentHandoff } from "@/components/ouro/agent-handoff/agent-handoff";
+import { Badge } from "@/components/ouro/badge/badge";
+import { Button } from "@/components/ouro/button/button";
+import { Celebrate } from "@/components/ouro/celebrate/celebrate";
+import { PermissionPrompt } from "@/components/ouro/permission-prompt/permission-prompt";
+import { permissionPromptAx } from "@/components/ouro/permission-prompt/permission-prompt-styles";
+import { ToolCallGroup, type ToolCallGroupItem } from "@/components/ouro/tool-call/tool-call-group";
 
-const teas = [
-  { id: "breakfast", name: "English breakfast", line: "Malty and bold", tea: "#5a2a0e" },
-  { id: "earl-grey", name: "Earl Grey", line: "Black tea and bergamot", tea: "#7a3d16" },
-  { id: "sencha", name: "Sencha", line: "Grassy green tea", tea: "#9a9a34" },
-  { id: "rooibos", name: "Rooibos", line: "Red bush, sweet and round", tea: "#a8401c" },
-  { id: "chamomile", name: "Chamomile", line: "Golden and calm", tea: "#d6a83f" },
-] as const;
+type Outcome = "waiting" | "paid" | "denied";
 
-// The steps in the order they're done, which is the order the checklist holds them to.
-const steps = [
-  { id: "boil", label: "Boil the water" },
-  { id: "warm", label: "Warm the pot" },
-  { id: "leaves", label: "Add the leaves" },
-  { id: "pour", label: "Pour on the water" },
-  { id: "steep", label: "Let it steep" },
-] as const;
-type StepId = (typeof steps)[number]["id"];
-const order: StepId[] = steps.map((step) => step.id);
-// Where the pot is after each run of steps done in turn: none, then each step, the last when it's ready.
-const stage = ["", "The kettle's on.", "The pot is warm.", "Leaves in. Water next.", "Poured. Now let it steep.", "Fresh from the pot."] as const;
-// The cups fill when the water is poured (the fourth step) and darken when the tea has steeped (the fifth).
-const poured = 4;
+// What the store's tools gave back, as the agent saw it. The three prices add up to the cart's $24.80.
+const searched = ["oats       Rolled oats, 1 kg     in stock", "olive oil  Olive oil, 500 ml     in stock", "sourdough  Sourdough loaf        in stock"].join("\n");
+const cart = ["Rolled oats, 1 kg     $5.20", "Olive oil, 500 ml    $11.40", "Sourdough loaf        $8.20", "Total                $24.80"].join("\n");
+
+// The words the prompt's agent side gives an agent that tries to allow: Allow is declared person-only.
+const refusal = permissionPromptAx.actions.find((action) => action.id === "allow")?.personOnly ?? "";
 // What to do with Ouro UI once you've seen it: the line ui.ouroboros.bot hands to a coding agent.
 const handOff = "Build this app's interface with Ouro UI. Read https://ui.ouroboros.bot/llms.txt first and follow it.";
 
-// The order the steps are shown in, so there's an order to find.
-const shown: StepId[] = ["leaves", "boil", "steep", "warm", "pour"];
+// A call's arguments, a step under the row's text on the site's type scale, where ToolCall's own 0.9em would add a size.
+const args = (text: string) => <span className="showcase-args">{text}</span>;
 
-// Each step's icon, drawn in the soft tile at the start of its row.
-function StepIcon({ id }: { id: StepId }) {
-  const paths: Record<StepId, string> = {
-    boil: "M6 19h12M7 19l1-8h8l1 8M9 11V9a3 3 0 0 1 6 0v2M17 13l3-2M10 6c0-1 1-1.5 1-2.5M13 6c0-1 1-1.5 1-2.5",
-    warm: "M5 12h12v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 13h1.5a2 2 0 0 1 0 4H16M9 12V10h4v2M4 20h14",
-    leaves: "M6 18c0-7 5-12 13-12c0 8-5 13-12 13zM6 18l7-7",
-    pour: "M4 9h9l-1 9H5zM13 11h2a2 2 0 0 1 0 4h-2M14 4l4 0l1 3M19 7c0 2-1 3-1 5",
-    steep: "M12 8v4l2.5 2.5M12 21a8 8 0 1 0 0-16a8 8 0 0 0 0 16zM10 2h4",
-  };
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={paths[id]} />
-    </svg>
-  );
-}
-
-// The porcelain, the cup's inside and the steam's blur, defined once for every cup.
-function CupDefs() {
-  return (
-    <svg className="showcase-defs" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="tea-porcelain" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" className="showcase-stop-shade" />
-          <stop offset="0.3" className="showcase-stop-hi" />
-          <stop offset="0.55" className="showcase-stop-hi" />
-          <stop offset="1" className="showcase-stop-lo" />
-        </linearGradient>
-        <linearGradient id="tea-inside" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" className="showcase-stop-lo" />
-          <stop offset="1" className="showcase-stop-hi" />
-        </linearGradient>
-        <linearGradient id="tea-saucer" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" className="showcase-stop-hi" />
-          <stop offset="1" className="showcase-stop-lo" />
-        </linearGradient>
-        <clipPath id="tea-opening">
-          <ellipse cx="70" cy="45" rx="42" ry="9" />
-        </clipPath>
-        <filter id="tea-steam-blur" x="-50%" y="-20%" width="200%" height="140%">
-          <feGaussianBlur stdDeviation="1.4" />
-        </filter>
-      </defs>
-    </svg>
-  );
-}
-
-// A porcelain cup on its saucer, seen from a little above, with the tea's surface inside its rim once it's poured.
-function Cup({ tea, pour }: { tea: string | null; pour: number }) {
-  return (
-    <svg className="showcase-cup" viewBox="0 0 140 120" aria-hidden="true" focusable="false">
-      <g className="showcase-steam" filter="url(#tea-steam-blur)" fill="none" strokeLinecap="round" strokeWidth="3.5">
-        <path d="M56 34c-6-6 6-11 0-17s6-11 0-15" />
-        <path d="M70 36c-6-6 6-11 0-17s6-11 0-15" />
-        <path d="M84 34c-6-6 6-11 0-17s6-11 0-15" />
-      </g>
-      <ellipse className="showcase-table-shadow" cx="70" cy="108" rx="60" ry="9" />
-      <ellipse cx="70" cy="104" rx="58" ry="11" fill="url(#tea-saucer)" className="showcase-edge" />
-      <ellipse className="showcase-well" cx="70" cy="103" rx="34" ry="6" />
-      <ellipse className="showcase-cup-shadow" cx="70" cy="100" rx="30" ry="4.5" />
-      <path className="showcase-handle-edge" d="M111 54c22-4 24 26-4 30" fill="none" strokeWidth="9.5" strokeLinecap="round" />
-      <path className="showcase-handle" d="M111 54c22-4 24 26-4 30" fill="none" strokeWidth="8" strokeLinecap="round" />
-      <path className="showcase-handle-hi" d="M112 56c17-2 18 22-3 25" fill="none" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M24 44c0 34 18 56 46 56s46-22 46-56z" fill="url(#tea-porcelain)" className="showcase-edge" />
-      <path className="showcase-band" d="M27 56c10 6 26 9 43 9s33-3 43-9" fill="none" strokeWidth="1.6" />
-      <ellipse cx="70" cy="44" rx="46" ry="11" className="showcase-rim showcase-edge" />
-      <ellipse cx="70" cy="45" rx="42" ry="9" fill="url(#tea-inside)" />
-      {tea ? (
-        <g clipPath="url(#tea-opening)">
-          <g className="showcase-tea" key={pour}>
-            <ellipse cx="70" cy="48" rx="40" ry="7.6" className="showcase-tea-surface" style={{ fill: tea }} />
-            <ellipse cx="60" cy="46.5" rx="15" ry="2" fill="#ffffff" opacity="0.22" />
-          </g>
-        </g>
-      ) : null}
-    </svg>
-  );
+// The agent's run: two calls done, and the checkout, which waits for you. Each call opens to what the store gave back.
+function run(outcome: Outcome): ToolCallGroupItem[] {
+  const checkout: ToolCallGroupItem =
+    outcome === "paid"
+      ? { id: "checkout", name: "Checkout", detail: args("Order #4812"), status: "done", duration: 0.1, output: "Order #4812 confirmed\n$24.80 charged to Visa •••• 4242" }
+      : outcome === "denied"
+        ? { id: "checkout", name: "Checkout", detail: args("$0.00 charged"), status: "failed", output: "Cancelled by you\n$0.00 charged" }
+        : { id: "checkout", name: "Checkout", detail: args("$24.80"), status: "waiting" };
+  return [
+    { id: "search", name: "Searched store", detail: args("oats, olive oil, sourdough"), status: "done", duration: 0.6, output: searched },
+    { id: "cart", name: "Added to cart", detail: args("3 items"), status: "done", duration: 0.3, output: cart },
+    checkout,
+  ];
 }
 
 export function OuroShowcase() {
-  const [tea, setTea] = useState(0);
-  const [done, setDone] = useState<ReadonlySet<StepId>>(new Set());
-  // The steps done in turn: the pot is as strong as the run of steps from the first with none skipped.
-  const inTurn = order.findIndex((id) => !done.has(id));
-  const brewed = inTurn === -1 ? order.length : inTurn;
-  const ready = brewed === order.length;
-  // Empty until the water is poured, pale while it steeps, the tea's full colour once it has.
-  const colour = (index: number) => (brewed < poured ? null : `color-mix(in oklab, ${teas[index]!.tea} ${ready ? 100 : 45}%, #f6efe2)`);
-  const name = teas[tea]!.name;
+  const [outcome, setOutcome] = useState<Outcome>("waiting");
+  // How many times the agent has tried to pay; each try refuses again.
+  const [tries, setTries] = useState(0);
+  // Each run of the checkout: Try again starts a new one, so rows opened or closed in the last run start as they began.
+  const [runId, setRunId] = useState(0);
+  const prompt = useRef<HTMLDivElement>(null);
+  // Try again takes away the button it was pressed on, so focus goes to the prompt's safe answer, Deny.
+  const [refocus, setRefocus] = useState(false);
+  useEffect(() => {
+    if (!refocus) return;
+    setRefocus(false);
+    prompt.current?.querySelector<HTMLButtonElement>('[data-ax-action="deny"]')?.focus();
+  }, [refocus]);
+  const reset = () => {
+    setOutcome("waiting");
+    setTries(0);
+    setRunId((now) => now + 1);
+    setRefocus(true);
+  };
 
   return (
-    <div className="showcase" data-ready={ready ? "" : undefined}>
-      <CupDefs />
-      <div className="showcase-stage">
-        <Carousel label="Teas" slideLabel="{n} of {total}" onIndexChange={setTea}>
-          {teas.map((t, index) => (
-            <div key={t.id} className="showcase-slide" data-steaming={ready ? "" : undefined}>
-              <div className="showcase-cups" role="img" aria-label={brewed < poured ? `Two empty cups, waiting for ${t.name}.` : `Two cups of ${t.name}${ready ? ", ready" : ", steeping"}.`}>
-                <Cup tea={colour(index)} pour={brewed} />
-                <Cup tea={colour(index)} pour={brewed} />
-              </div>
-              <p className={ready ? "showcase-tea-name showcase-ready" : "showcase-tea-name"}>{ready ? `Your ${t.name} is ready` : t.name}</p>
-              <p className="showcase-tea-line">{brewed === 0 ? t.line : stage[brewed]}</p>
-            </div>
-          ))}
-        </Carousel>
-        {/* The payoff bursts over the cups, once, when every step is done in turn. */}
-        <span className="showcase-burst">
-          <Celebrate show={ready} message={`Your ${name} is ready`} hideMessage cap={{ times: 1, per: "day" }} capKey="mendelow-tea-ready" className="absolute inset-0" />
-        </span>
-      </div>
-      <div className="showcase-work">
-        <Checklist
-          label="Steps"
-          description="Do them in order. The pot will notice."
-          variant="outline"
-          ordered={order}
-          items={shown.map((id) => {
-            const step = steps.find((s) => s.id === id)!;
-            return { id, label: step.label, media: <StepIcon id={id} />, checked: done.has(id) };
-          })}
-          onCheckedChange={(id, checked) =>
-            setDone((now) => {
-              const next = new Set(now);
-              if (checked) next.add(id as StepId);
-              else next.delete(id as StepId);
-              return next;
-            })
-          }
-          onClearChecked={() => setDone(new Set())}
-          clearLabel="Start over"
-        />
-        {ready ? (
-          <AgentHandoff className="showcase-ready mt-4" label="Like the tea? Hand Ouro UI to your coding agent." prompt={handOff} />
+    <div className="showcase" data-outcome={outcome}>
+      <div className="showcase-run">
+        <ToolCallGroup key={runId} calls={run(outcome)} defaultOpen />
+        {outcome === "waiting" ? (
+          <div className="showcase-door">
+            <Button variant="outline" size="sm" onClick={() => setTries((now) => now + 1)}>
+              Try paying as the agent
+            </Button>
+            <p className="showcase-refusal" aria-live="polite">
+              {tries > 0 ? (
+                <span key={tries} className="showcase-refused">
+                  <Badge tone="destructive" variant="soft">
+                    Refused
+                  </Badge>{" "}
+                  {refusal}
+                </span>
+              ) : null}
+            </p>
+          </div>
         ) : null}
       </div>
+      <div className="showcase-yours">
+        <PermissionPrompt
+          ref={prompt}
+          headingLevel={4}
+          title="Your agent is ready to check out"
+          detail="3 items · $24.80 · Visa •••• 4242"
+          reason="Everything on your list is in stock. Paying stays yours."
+          risk="high"
+          allowLabel="Pay $24.80"
+          denyLabel="Deny"
+          onAllow={() => setOutcome("paid")}
+          onDeny={() => setOutcome("denied")}
+          answer={outcome === "waiting" ? undefined : { decision: outcome === "paid" ? "allowed" : "denied", by: "you", app: "this page" }}
+        />
+        {outcome === "waiting" ? null : (
+          <div className="showcase-arrive">
+            <Button variant="plain" size="sm" onClick={reset}>
+              Try again
+            </Button>
+          </div>
+        )}
+        {/* The payoff bursts over the prompt, once a day, when you pay. */}
+        <span className="showcase-burst">
+          <Celebrate show={outcome === "paid"} message="Paid. Order #4812 is on its way." hideMessage cap={{ times: 1, per: "day" }} capKey="mendelow-checkout-ready" className="absolute inset-0" />
+        </span>
+      </div>
+      {/* After you pay: the line to hand a coding agent, under the run beside the prompt, or last on a phone. */}
+      {outcome === "paid" ? <AgentHandoff className="showcase-after showcase-arrive" label="Want Ouro UI in your app? Hand it to your coding agent." prompt={handOff} /> : null}
     </div>
   );
 }

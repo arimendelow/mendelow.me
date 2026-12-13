@@ -116,12 +116,12 @@ export function Work({ showcase, xray }: { showcase?: ReactNode; xray?: ReactNod
             </div>
             <figure className="showcase-figure">
               <figcaption className="showcase-caption">
-                <span className="when-script">Make a pot of tea. Every cup, step, and button here is a live Ouro HX component.</span>
-                <span className="when-no-script">This little tea set is made of live Ouro HX components, and it needs JavaScript to play.</span> <Out href="https://ui.ouroboros.bot/docs/">See them all</Out>
+                <span className="when-script">Try the checkout from the errand above. Every row, prompt, and button here is a live Ouro HX component.</span>
+                <span className="when-no-script">This checkout is made of live Ouro HX components, and it needs JavaScript to play.</span> <Out href="https://ui.ouroboros.bot/docs/">See them all</Out>
               </figcaption>
-              {/* The tea framed as an app's window, as the Nautilus frames its compositions: its file and X-ray in the bar,
-                  the Ouro HX components it is built from along its foot. */}
-              <AppWindow title="tea.tsx" actions={<span className="when-script showcase-xray">{xray}</span>} builtWith={["Carousel", "Checklist", "Celebrate", "CopyButton", "Button"]}>
+              {/* The checkout framed as an app's window, as the Nautilus frames its compositions: its file and X-ray in the
+                  bar, the Ouro HX components it is built from along its foot. */}
+              <AppWindow title="checkout.tsx" actions={<span className="when-script showcase-xray">{xray}</span>} builtWith={["PermissionPrompt", "ToolCallGroup", "Button", "Badge", "Celebrate", "AgentHandoff"]}>
                 <div className="showcase-body">{showcase}</div>
               </AppWindow>
             </figure>

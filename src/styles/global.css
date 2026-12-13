@@ -113,6 +113,12 @@ html:not(.js) :is([data-ouro-navbar-menu], [data-ouro="color-scheme-toggle"], [d
     --accent: #152a1c;
     --accent-foreground: #edf2ee;
     --destructive: #e5625a;
+    /* Ouro's dark status colours, which its .dark rule sets once script has run. */
+    --destructive-foreground: #000000;
+    --success: #4ade80;
+    --success-foreground: #000000;
+    --warning: #fbbf24;
+    --warning-foreground: #000000;
     --border: rgb(54 164 82 / 0.22);
     --input: #4f7a5a;
     --ring: #4ae36c;
