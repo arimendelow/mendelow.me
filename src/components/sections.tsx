@@ -495,7 +495,7 @@ export function AgentsStory() {
         <div className="story-head">
           <div className="story-intro">
             <h2 className="heading-section" id="agents-story-heading">
-              My agent's to-do list took over
+              My agent's <span style={{ whiteSpace: "nowrap" }}>to-do</span> list took over
             </h2>
             <p className="dek">The way I work with agents came from Slugger, my OpenClaw agent, and the to-do list he wrote himself.</p>
           </div>
