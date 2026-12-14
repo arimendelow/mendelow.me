@@ -26,6 +26,7 @@ try {
     ["/lost/showcase", "Take me to the Ouro UI showcase", "/#ouro-ui"],
     ["/lost/Ouro-UI.html", "Take me to the Ouro UI showcase", "/#ouro-ui"],
     ["/lost/tea", "Take me to the Ouro UI showcase", "/#ouro-ui"],
+    ["/lost/playground", "Take me to the Ouro UI showcase", "/#ouro-ui"],
     ["/lost/about", "Take me to About", "/#about"],
     ["/lost/qwxzv", null, null],
     ["/lost/team", null, null],

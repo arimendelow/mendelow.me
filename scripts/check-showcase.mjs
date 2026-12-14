@@ -1,9 +1,9 @@
-// node scripts/check-showcase.mjs <built folder>: plays the Ouro UI entry's checkout in a real browser. It starts with
-// the agent's run waiting for you, two calls done and the checkout waiting, beside the prompt that holds the payment.
-// Trying to pay as the agent is refused in the prompt's own words and leaves the checkout waiting; Pay settles the
-// prompt, completes the checkout and ends on the hand-off, the line to paste into a coding agent with Copy beside it;
-// Deny settles it and cancels the checkout with nothing charged; Try again starts over. Needs Playwright's Chromium
-// (npx playwright install chromium).
+// node scripts/check-showcase.mjs <built folder>: plays "Live on this page", the Ouro UI entry's showcase, in a real
+// browser. It rests compact; its Palette repaints the whole page and the browser's bar (data-theme and the theme-color
+// meta), Night mode turns the whole page to dusk, a tap on the stage sends Ouro there, a drag and a flick throw him,
+// "Surprise me" picks a fresh look and mood and bursts Celebrate, Reset puts the page back, and "Copy for your agent"
+// opens the hand-off and closes it again. "Show me the parts" X-rays the page. The type scale is calm at a laptop's
+// width. Needs Playwright's Chromium (npx playwright install chromium).
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { serve } from "./ouro/check/serve.ts";
@@ -16,78 +16,127 @@ if (!folder) {
 const server = await serve(folder);
 const browser = await chromium.launch();
 try {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ["clipboard-read", "clipboard-write"] });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light", permissions: ["clipboard-read", "clipboard-write"] });
   const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${server.origin}/#ouro-ui`);
+  await page.evaluate(() => document.fonts.ready);
+
+  // Ari, 2026-12-14: "why is the text on this site still so fucking massive at desktop size?" The body reads at 16px, a
+  // section heading at 40px and the page's one h1 at 56px on a laptop.
+  const type = await page.evaluate(() => ({
+    body: getComputedStyle(document.body).fontSize,
+    section: getComputedStyle(document.querySelector(".heading-section")).fontSize,
+    h1: getComputedStyle(document.querySelector(".hero h1")).fontSize,
+    prose: getComputedStyle(document.querySelector("#agent-experience .card-body p")).fontSize,
+  }));
+  assert.deepEqual(type, { body: "16px", section: "40px", h1: "56px", prose: "16px" }, "The type is calm at 1440px wide");
+
   const showcase = page.locator("#ouro-ui");
   await showcase.locator(".showcase").scrollIntoViewIfNeeded();
-  // Hydrated: the prompt answers a press.
+  // Hydrated: the controls answer a press.
   await page.waitForFunction(() => document.querySelector('#ouro-ui astro-island[component-export="OuroShowcase"]')?.hasAttribute("ssr") === false);
   const press = (name) => showcase.getByRole("button", { name, exact: true }).click();
-  const prompt = showcase.locator('[data-ouro="permission-prompt"]');
-  const checkout = showcase.locator('[data-ouro="tool-call"]').nth(2);
-  const height = async () => (await showcase.locator('[data-ouro="app-window"]').boundingBox()).height;
-  // Where each call in the agent's run stands, in order.
-  const run = (want, message) =>
-    assert.doesNotReject(
-      page.waitForFunction((calls) => JSON.stringify([...document.querySelectorAll('#ouro-ui [data-ouro="tool-call"]')].map((call) => call.getAttribute("data-status"))) === calls, JSON.stringify(want), { timeout: 10_000 }),
-      message,
-    );
+  const html = () =>
+    page.evaluate(() => ({
+      theme: document.documentElement.getAttribute("data-theme"),
+      dark: document.documentElement.classList.contains("dark"),
+      meta: document.querySelector('meta[name="theme-color"][data-ouro-theme-color]')?.getAttribute("content") ?? null,
+    }));
+  const sprite = showcase.locator(".ouro-sprite");
+  const where = () => sprite.evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41);
+  const settled = () => page.waitForFunction(() => !document.querySelector("#ouro-ui .ouro-sprite")?.hasAttribute("data-ouro-settling"), null, { timeout: 10_000 });
+  const note = showcase.locator(".showcase-note");
+  const resetButton = showcase.getByRole("button", { name: "Reset", exact: true });
 
-  await run(["done", "done", "waiting"], "The run starts with two calls done and the checkout waiting for you");
-  assert.match(await checkout.textContent(), /Waiting for you/);
-  for (const name of ["Deny", "Pay $24.80"]) assert.ok(await prompt.getByRole("button", { name, exact: true }).isVisible(), `The prompt offers ${name}`);
-  // Ari, 2026-12-13: the tea showcase (503px tall here) took far too much room for what it was; the checkout stays under 400px.
-  const resting = await height();
-  assert.ok(resting <= 400, `The showcase stays compact at 1440px wide: ${resting}px tall`);
+  // Ari, 2026-12-13 and 14: the tea showcase was 503px tall here and the checkout 339px; this one rests at about 320px.
+  const resting = (await showcase.locator('[data-ouro="app-window"]').boundingBox()).height;
+  assert.ok(resting <= 330, `The showcase stays compact at 1440px wide: ${resting}px tall`);
+  assert.equal(await showcase.locator('[data-ouro="app-window"] [data-slot="title"]').textContent(), "Live on this page");
+  const start = await html();
+  assert.deepEqual([start.theme, start.dark], ["ouroboros", false], "The page starts in its own look, by day");
+  assert.equal(await resetButton.count(), 0, "Reset waits until something changes");
 
-  // The agent's door has no Pay: the prompt's agent side refuses, in its own words, and the checkout keeps waiting.
-  await press("Try paying as the agent");
-  const refusal = showcase.locator(".showcase-refusal");
-  await assert.doesNotReject(refusal.getByText("You can't answer a permission prompt for the person; only they can.").waitFor({ timeout: 10_000 }), "Trying to pay as the agent is refused");
-  assert.match(await refusal.textContent(), /^Refused/);
-  await run(["done", "done", "waiting"], "The agent's try leaves the checkout waiting");
-  assert.equal(await prompt.getAttribute("data-decision"), null, "The agent's try leaves the prompt unanswered");
-  assert.ok(Math.abs((await height()) - resting) < 0.5, "A refusal moves nothing");
+  // The Palette repaints the whole page, and the browser's bar with it, and stays in step with the footer's picker.
+  await showcase.getByRole("radio", { name: "Coral" }).click();
+  await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "coral");
+  const coral = await html();
+  assert.notEqual(coral.meta, start.meta, "Coral repaints the browser's bar too");
+  assert.match(await note.textContent(), /^Coral: /);
 
-  // Pay: the prompt says who allowed it, the checkout goes through, and the hand-off follows.
-  await press("Pay $24.80");
-  await assert.doesNotReject(prompt.getByText("Allowed by you from this page").waitFor({ timeout: 10_000 }), "Pay settles the prompt as allowed");
-  await run(["done", "done", "done"], "Paying completes the checkout");
-  assert.match(await checkout.textContent(), /Order #4812/);
-  const handOff = showcase.getByRole("group", { name: "Want Ouro UI in your app? Hand it to your coding agent." });
-  await assert.doesNotReject(handOff.waitFor({ timeout: 10_000 }), "Paying ends on the hand-off");
+  // Night mode turns the whole page, the browser's bar included, to Coral by night.
+  await showcase.getByRole("switch", { name: "Night mode" }).click();
+  await page.waitForFunction(() => document.documentElement.classList.contains("dark"));
+  assert.equal((await html()).meta, "#051d15", "Night mode turns the browser's bar to Coral's night");
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".portrait-night")).display), "block", "Ari's portrait turns to dusk");
+  assert.match(await note.textContent(), /^Coral by night: /);
+  assert.ok(await resetButton.isVisible(), "Reset shows once something changed");
+
+  // A tap on the stage sends Ouro there on Ouro's spring.
+  const stage = showcase.locator(".ouro-stage");
+  const box = await stage.boundingBox();
+  assert.ok(Math.abs(await where()) < 1, "Ouro rests in the middle of his stage");
+  await stage.click({ position: { x: box.width - 40, y: box.height / 2 } });
+  await page.waitForFunction(() => document.querySelector("#ouro-ui .ouro-sprite")?.hasAttribute("data-ouro-settling"), null, { timeout: 5_000 });
+  await settled();
+  const tapped = await where();
+  assert.ok(tapped > box.width / 2 - 80, `A tap near the stage's right edge sends Ouro there: ${tapped}px from the middle`);
+  // Grab him and fling him left: he flies with the flick and lands on the stage.
+  const ouro = await sprite.boundingBox();
+  await page.mouse.move(ouro.x + ouro.width / 2, ouro.y + ouro.height / 2);
+  await page.mouse.down();
+  for (let step = 1; step <= 6; step++) {
+    await page.mouse.move(ouro.x + ouro.width / 2 - step * 30, ouro.y + ouro.height / 2, { steps: 1 });
+    await page.waitForTimeout(8);
+  }
+  await page.mouse.up();
+  await settled();
+  const flung = await where();
+  assert.ok(flung < tapped - 150, `A flick throws Ouro: from ${tapped}px to ${flung}px`);
+  assert.ok(Math.abs(flung) <= box.width / 2, "Ouro lands on his stage");
+  assert.match(await note.textContent(), /^Whee/);
+
+  // Surprise me: a fresh look and mood at once, and Celebrate's confetti over the stage.
+  const before = await html();
+  await press("Surprise me");
+  await assert.doesNotReject(showcase.locator('[data-ouro="celebrate"][data-celebrate] [data-ouro-part="piece"]').first().waitFor({ state: "attached", timeout: 5_000 }), "Surprise me bursts Celebrate");
+  const surprised = await html();
+  assert.notEqual(surprised.theme, before.theme, "Surprise me picks a fresh look");
+  assert.notEqual(surprised.dark, before.dark, "Surprise me changes the mood");
+  await settled();
+
+  // Reset puts the page back as it was found, in one press.
+  await press("Reset");
+  await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "ouroboros" && !document.documentElement.classList.contains("dark"));
+  assert.equal((await html()).meta, start.meta, "Reset puts the browser's bar back too");
+  assert.equal(await page.evaluate(() => localStorage.getItem("theme")), "system", "Reset gives the light or dark choice back to the system");
+  await assert.doesNotReject(resetButton.waitFor({ state: "detached", timeout: 5_000 }), "Reset goes once nothing is changed");
+  await settled();
+  assert.ok(Math.abs(await where()) < 1, "Reset brings Ouro home to the middle");
+
+  // Copy for your agent opens the line to hand a coding agent, with Copy beside it, and closes it again.
+  const handOff = showcase.getByRole("group", { name: "Want Ouro UI in your app? Hand this to your coding agent." });
+  assert.equal(await handOff.count(), 0, "The hand-off waits until it is asked for");
+  await press("Copy for your agent");
+  await assert.doesNotReject(handOff.waitFor({ timeout: 5_000 }), "Copy for your agent opens the hand-off");
   assert.match(await handOff.textContent(), /Build this app's interface with Ouro UI\. Read https:\/\/ui\.ouroboros\.bot\/llms\.txt first and follow it\./);
   assert.ok(await handOff.getByRole("button", { name: "Copy" }).isVisible(), "Copy sits beside the line");
-  // A row opened in this run starts closed in the next.
-  const searched = showcase.getByRole("button", { name: /^Searched store/ });
-  await searched.click();
-  assert.equal(await searched.getAttribute("aria-expanded"), "true", "A row opens to what the store gave back");
-  await press("Try again");
-  await assert.doesNotReject(handOff.waitFor({ state: "detached", timeout: 10_000 }), "Try again puts the hand-off away");
-  await run(["done", "done", "waiting"], "Try again starts the checkout over");
-  assert.equal(await showcase.getByRole("button", { name: /^Searched store/ }).getAttribute("aria-expanded"), "false", "Try again closes a row opened in the last run");
-  assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Deny", "Try again hands focus to the prompt's safe answer");
+  await press("Copy for your agent");
+  await assert.doesNotReject(handOff.waitFor({ state: "detached", timeout: 5_000 }), "Pressed again, it puts the hand-off away");
 
-  // Deny: the prompt says who denied it, and the checkout is cancelled with nothing charged.
-  await press("Deny");
-  await assert.doesNotReject(prompt.getByText("Denied by you from this page").waitFor({ timeout: 10_000 }), "Deny settles the prompt as denied");
-  await run(["done", "done", "failed"], "Denying cancels the checkout");
-  assert.match(await checkout.textContent(), /\$0\.00 charged/);
-  assert.equal(await handOff.count(), 0, "Denying offers no hand-off");
-  await press("Try again");
-  await run(["done", "done", "waiting"], "Try again starts the checkout over after a denial");
-  // "Show me the parts" turns on X-ray over the whole page: an outline and a tag on every Ouro HX component, the
-  // PermissionPrompt pointed out first, and the button turns it off again.
+  // "Show me the parts" turns on X-ray over the whole page: an outline and a tag on every Ouro HX component, and the
+  // button turns it off again.
   await page.waitForFunction(() => document.querySelector('#ouro-ui astro-island[component-export="XrayToggle"]')?.hasAttribute("ssr") === false);
   const showMe = showcase.getByRole("button", { name: "Show me the parts" });
   await showMe.click();
   await assert.doesNotReject(page.locator('[data-ouro="inspector"]').first().waitFor({ timeout: 10_000 }), "X-ray turns on");
   await page.waitForFunction(() => document.querySelectorAll('[data-ouro="inspector"] [data-ouro-part="tag"]').length > 5, null, { timeout: 10_000 });
   const tags = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-ouro="inspector"] [data-ouro-part="tag"]')].map((link) => new URL(link.href).pathname))]);
-  for (const item of ["/docs/permission-prompt/", "/docs/tool-call-group/", "/docs/tool-call/", "/docs/button/", "/docs/link/", "/docs/navbar/"]) assert.ok(tags.includes(item), `X-ray tags ${item} (tags: ${tags.join(", ")})`);
+  for (const item of ["/docs/segmented-control/", "/docs/switch/", "/docs/slider/", "/docs/button/", "/docs/link/", "/docs/navbar/"]) assert.ok(tags.includes(item), `X-ray tags ${item} (tags: ${tags.join(", ")})`);
   await showcase.getByRole("button", { name: "Hide the parts" }).click();
   await assert.doesNotReject(page.locator('[data-ouro="inspector"]').waitFor({ state: "detached", timeout: 10_000 }), "X-ray turns off");
+  assert.deepEqual(errors, [], "The page throws nothing");
   // Say hello!'s address copies with one press, for someone whose mail lives in a browser, and Copy says so on itself.
   const contact = page.locator("#contact");
   await contact.scrollIntoViewIfNeeded();
@@ -147,10 +196,20 @@ try {
     assert.ok(mobile.currentBox.left >= mobile.rowBox.left && mobile.currentBox.right <= mobile.rowBox.right, "Current site stays visible in phone FamilyBar");
     assert.equal(mobile.darkDay, "none");
     assert.equal(mobile.darkNight, "block");
+    // All five looks fit one row of a phone, none cut short.
+    await phonePage.locator("#ouro-ui .showcase").scrollIntoViewIfNeeded();
+    await phonePage.waitForFunction(() => document.querySelector('#ouro-ui astro-island[component-export="OuroShowcase"]')?.hasAttribute("ssr") === false);
+    const looks = await phonePage.evaluate(() => {
+      const group = document.querySelector('#ouro-ui [data-ouro="segmented-control"] [role="radiogroup"]');
+      const labels = [...group.querySelectorAll('[data-slot="segmented-control-label"]')];
+      return { need: group.scrollWidth, room: group.clientWidth, cut: labels.filter((label) => label.scrollWidth > label.clientWidth + 0.5).map((label) => label.textContent) };
+    });
+    assert.ok(looks.need <= looks.room, `The five looks fit one row of a phone (${looks.need}px of ${looks.room}px)`);
+    assert.deepEqual(looks.cut, [], "No look's name is cut short");
   } finally {
     await phone.close();
   }
-  console.log("PASS: the checkout waits for you, refuses the agent, settles on Pay or Deny and ends a payment on the hand-off; Show me the parts X-rays the page; the email address copies; footer alignment, Spoonjoy dark capture, and mobile FamilyBar hold.");
+  console.log(`PASS: the type is calm at 1440px; "Live on this page" rests ${resting}px tall, its Palette and Night mode repaint the whole page and the browser's bar, Ouro leaps to a tap and flies on a flick, Surprise me bursts Celebrate, Reset puts the page back, and Copy for your agent opens and closes the hand-off; Show me the parts X-rays the page; the email address copies; footer alignment, Spoonjoy dark capture, the phone's five looks and FamilyBar hold.`);
 } finally {
   await browser.close();
   await server.close();

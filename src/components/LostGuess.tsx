@@ -14,7 +14,7 @@ interface Place {
 }
 
 export const PLACES: readonly Place[] = [
-  { name: "the Ouro UI showcase", href: "/#ouro-ui", words: ["showcase", "checkout", "ouroui", "ui", "hx", "ourohx", "tea"] },
+  { name: "the Ouro UI showcase", href: "/#ouro-ui", words: ["showcase", "playground", "ouroui", "ui", "hx", "ourohx", "checkout", "tea"] },
   { name: "Spoonjoy", href: "/#spoonjoy", words: ["spoonjoy", "recipes", "recipe", "cookbook"] },
   { name: "Spoonjoy's story", href: "/#spoonjoy-story", words: ["story", "history", "timeline"] },
   { name: "Ouro", href: "/#ouro", words: ["ouro", "ouroboros", "tools", "desk", "crew"] },

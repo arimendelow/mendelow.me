@@ -28,12 +28,21 @@ const lead = doc.querySelector('#ouro-ui');
 assert.equal(text(lead.querySelector('h3')), 'Ouro UI');
 for (const href of ['https://ui.ouroboros.bot/', 'https://github.com/ourostack/ouro-ui']) assert.ok(hrefs(lead).includes(href), `Ouro UI links to ${href}`);
 // Ari, 2026-11-09: not a giant photo but a live showcase of Ouro HX's components, an island that hydrates only when
-// it scrolls into view, so the rest of the page ships no extra script. Its server HTML is the whole scene.
+// it scrolls into view, so the rest of the page ships no extra script. Its server HTML is the whole scene. Since
+// 2026-12-14 ("this checkout.tsx thing would only ever make sense to a developer"), the showcase is "Live on this page":
+// controls anyone gets at a glance, which change the page itself, beside Ouro's stage.
 const island = lead.querySelector('astro-island[component-export="OuroShowcase"]');
 assert.ok(island, 'The Ouro UI showcase is an island');
 assert.equal(island.getAttribute('client'), 'visible', 'The showcase hydrates only when it scrolls into view');
-assert.equal(lead.querySelectorAll('figure img').length, 0, 'No photo in the Ouro UI entry');
-for (const part of ['tool-call-group', 'tool-call', 'permission-prompt', 'celebrate', 'button']) assert.ok(island.querySelector(`[data-ouro="${part}"]`), `The showcase plays with the real ${part}`);
+assert.equal(lead.querySelectorAll('.card-media').length, 0, 'No banner photo in the Ouro UI entry');
+// The one picture in the entry is Ouro himself, 56px square on his stage, for 1x and 2x screens.
+const pictures = lead.querySelectorAll('img');
+assert.deepEqual(pictures.map(img => [img.getAttribute('src'), img.getAttribute('width'), img.getAttribute('height')]), [['/assets/ouro-render-128.webp', '56', '56']], 'The only picture in the Ouro UI entry is Ouro, 56px, on his stage');
+assert.ok(pictures[0].closest('.ouro-stage') && pictures[0].getAttribute('srcset')?.includes('/assets/ouro-render-256.webp 2x'), 'Ouro sits on his stage, sharp on a 2x screen');
+for (const src of ['/assets/ouro-render-128.webp', '/assets/ouro-render-256.webp']) assert.ok(served(src), `${src} is served`);
+for (const part of ['segmented-control', 'switch', 'slider', 'celebrate', 'button']) assert.ok(island.querySelector(`[data-ouro="${part}"]`), `The showcase plays with the real ${part}`);
+assert.equal(text(lead.querySelector('[data-ouro="app-window"] [data-slot="title"]')), 'Live on this page', 'The window says what it is in words anyone reads, not a file name');
+assert.doesNotMatch(text(lead), /\.tsx\b/, 'No file name in the Ouro UI entry');
 const caption = lead.querySelector('figure figcaption');
 assert.ok(caption && hrefs(caption).includes('https://ui.ouroboros.bot/docs/'), 'The showcase links to the live components');
 // The family bar hydrates on load too (2026-12-06): FamilyBar fades whichever end of its row has links cut off only once
@@ -48,7 +57,7 @@ assert.doesNotMatch(text(doc.querySelector('main')), /under construction/i, 'Our
 assert.doesNotMatch(text(doc.querySelector('main')), /\b(stable|production[- ]ready)\b/i, 'Nothing is called stable or production-ready');
 assert.equal(doc.querySelectorAll('img').filter(img => /ouro[ -]?ax/i.test(`${img.getAttribute('src')} ${img.getAttribute('alt')}`)).length, 0, 'Ouro AX has no mark');
 assert.equal(hrefs(doc).filter(href => /ouro-ax/.test(href)).length, 0);
-console.log('PASS: Ouro UI leads Selected work with a live showcase that hydrates when seen, both halves and its links, and readiness stays honest.');
+console.log('PASS: Ouro UI leads Selected work with "Live on this page", a showcase that hydrates when seen, Ouro its only picture, both halves and its links, and readiness stays honest.');
 
 // Ouro on the personal site: a description, then every tool in it as one list, each row linking to its own section
 // on ouroboros.bot, or to the tool's own address where it has one (Desk, desk.ouroboros.bot, since 2026-12-08: one

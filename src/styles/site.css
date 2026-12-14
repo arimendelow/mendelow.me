@@ -20,15 +20,15 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 /* Nothing may pan the page sideways. clip, unlike hidden, keeps sticky positioning working. */
 html, body { overflow-x: clip; }
-/* A very wide screen at 1x (a 4K display at 100%) reads at a laptop's size: the root steps to 112.5% from 150rem
-   (2400px) and to 125% (20px) from 200rem (3200px), then stops, so the type, the container and the spacing grow a
-   little and never past 20px. It used to grow with the window to 24px, which drew the body text at 27px on a 4K
-   display. The same step as Ouro UI's ouro-base.css (ourostack/ouro-ui#2257); once ouro-base carries it, this rule
-   can go. */
-@media (width >= 150rem) { html { font-size: 112.5%; } }
-@media (width >= 200rem) { html { font-size: 125%; } }
+/* A very wide screen at 1x (a 4K display at 100%) steps the root to 112.5% and then 125%, so it reads at a laptop's
+   size: ouro-base.css carries that step (ourostack/ouro-ui#2257).
 
-body { margin: 0; font-size: 1.125rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+   The type scale (Ari, 2026-12-14: "why is the text on this site still so fucking massive at desktop size?"): calm
+   and editorial, the same at every width but for the headings, which step up to a laptop. Nine sizes in all, with
+   Ouro HX's own 12px: 14 (captions), 16 (body), 18 (the opening lines), 20 (eyebrows, the wordmark, the timeline's
+   eras), then the headings, 24 and 28 (an entry), 28 and 36 (the lead entry, the address), 30, 36 and 40 (a section)
+   and 36, 44 and 56 (the page's one h1). Each heading is larger than the one it sits under at every width. */
+body { margin: 0; font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 
 img { max-width: 100%; height: auto; display: block; }
 
@@ -37,18 +37,18 @@ p, li, figcaption { text-wrap: pretty; }
 
 /* The column and the section rhythm are Ouro's PageShell and PageSection. --maxw and --gutter stay for the full-width bars. */
 
-.heading-section { font-size: 2.25rem; line-height: 1.02; letter-spacing: -0.015em; margin: 0; color: var(--foreground); text-wrap: balance; }
-@media (min-width: 768px) { .heading-section { font-size: 3rem; } }
-@media (min-width: 1024px) { .heading-section { font-size: 4rem; } }
-.dek { color: var(--muted-foreground); font-size: 1.25rem; margin: calc(var(--spacing) * 4) 0 0; }
+.heading-section { font-size: 1.875rem; line-height: 1.05; letter-spacing: -0.015em; margin: 0; color: var(--foreground); text-wrap: balance; }
+@media (min-width: 768px) { .heading-section { font-size: 2.25rem; } }
+@media (min-width: 1024px) { .heading-section { font-size: 2.5rem; } }
+.dek { color: var(--muted-foreground); font-size: 1.125rem; line-height: 1.55; margin: calc(var(--spacing) * 4) 0 0; }
 
 .prose { margin-top: calc(var(--spacing) * 8); }
 /* A stacked section: the heading, then its text under it at the full width of the page. */
 .stack > .heading-section + * { margin-top: calc(var(--spacing) * 6); }
-.prose p { font-size: 1.25rem; margin: 0 0 calc(var(--spacing) * 4); color: var(--ink-soft); }
+.prose p { font-size: 1rem; margin: 0 0 calc(var(--spacing) * 4); color: var(--ink-soft); }
 .prose p:last-child { margin-bottom: 0; }
-/* Now is the page's opening statement, so from a tablet's width it reads a step larger than the rest of the prose. */
-@media (min-width: 768px) { .now .prose p { font-size: 1.5rem; line-height: 1.5; } }
+/* Now is the page's opening statement, so it reads a step larger than the rest of the prose, as the hero's line does. */
+.now .prose p { font-size: 1.125rem; line-height: 1.55; }
 
 /* ── Reading order: every section reads top to bottom ──
    A heading sits directly above its body at every width and the body fills the container (Ari, 2026-10-20).
@@ -69,7 +69,7 @@ p, li, figcaption { text-wrap: pretty; }
 }
 .hero-copy { display: contents; }
 .hero-title { grid-area: title; }
-.hero-sub { grid-area: sub; margin: 0; font-size: 1.125rem; line-height: 1.5; color: var(--ink-soft); }
+.hero-sub { grid-area: sub; margin: 0; font-size: 1.125rem; line-height: 1.55; color: var(--ink-soft); }
 /* On a phone the photo is as wide as the column, up to the width its file holds at 2x. */
 .hero-pic { grid-area: pic; margin: 0 auto; width: min(100%, 600px); }
 .hero-pic .portrait-img { aspect-ratio: 3 / 2; object-position: 50% 26%; }
@@ -77,24 +77,22 @@ p, li, figcaption { text-wrap: pretty; }
   .hero-grid { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "copy pic"; column-gap: calc(var(--spacing) * 12); align-items: center; text-align: left; }
   .hero-copy { display: grid; gap: calc(var(--spacing) * 6); grid-area: copy; }
   .hero-copy > .hero-title, .hero-copy > .hero-sub { grid-area: auto; }
-  .hero-sub { font-size: 1.5rem; }
   .hero-pic { width: 12rem; }
   .hero-pic .portrait-img { aspect-ratio: 3 / 4; }
 }
 @media (min-width: 1024px) { .hero-pic { width: 17rem; } }
-@media (min-width: 1240px) { .hero-pic { width: 21rem; } }
-.eyebrow { font-family: var(--font-heading); color: var(--primary); font-size: 1.5rem; line-height: 1.2; margin: 0 0 calc(var(--spacing) * 2); }
-@media (min-width: 768px) { .eyebrow { font-size: 1.75rem; } }
-/* The page's one h1 is never smaller than the section headings under it (3rem from 768px, 4rem from 1024px).
-   Every text size on the page is one of nine steps: 0.875, 1, 1.125, 1.25, 1.5, 1.75, 2.25, 3 and 4rem. */
-.hero h1 { font-size: 2.25rem; line-height: 1; letter-spacing: -0.02em; margin: 0; color: var(--foreground); }
-@media (min-width: 640px) { .hero h1 { font-size: 3rem; } }
-@media (min-width: 1024px) { .hero h1 { font-size: 4rem; } }
+@media (min-width: 1240px) { .hero-pic { width: 19rem; } }
+.eyebrow { font-family: var(--font-heading); color: var(--primary); font-size: 1.25rem; line-height: 1.2; margin: 0 0 calc(var(--spacing) * 2); }
+/* The page's one h1, always a step above the section headings under it (36px, then 44px from 640px and 56px from 1024px,
+   over 30, 36 and 40px). */
+.hero h1 { font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.02em; margin: 0; color: var(--foreground); }
+@media (min-width: 640px) { .hero h1 { font-size: 2.75rem; } }
+@media (min-width: 1024px) { .hero h1 { font-size: 3.5rem; } }
 /* The 404 page's guess, when the address names a place on the home page: a line and the way there, above Go home. */
 /* The island draws no box (display: contents), so the way on keeps its own room whether or not a guess shows. */
 .lost-guess, .lost-way { margin-top: calc(var(--spacing) * 6); }
 .lost-guess { display: grid; gap: calc(var(--spacing) * 4); }
-.lost-guess-line { margin: 0; font-size: 1.125rem; color: var(--ink-soft); }
+.lost-guess-line { margin: 0; font-size: 1.125rem; line-height: 1.55; color: var(--ink-soft); }
 /* A hero without a grid (the 404 page). */
 .hero-solo > .hero-title + *, .hero-solo > .hero-sub + * { margin-top: calc(var(--spacing) * 6); }
 .portrait-img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-xl); border: 1px solid var(--border); }
@@ -139,8 +137,8 @@ p, li, figcaption { text-wrap: pretty; }
   .card-media.media-phone-crop img { padding-bottom: calc(var(--spacing) * 2); }
 }
 .card-caption { margin: 0; padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4); font-size: 0.875rem; color: var(--muted-foreground); background: var(--background); border-top: 1px solid var(--border); }
-.card-title { font-size: 1.75rem; line-height: 1.05; margin: 0; color: var(--foreground); }
-@media (min-width: 768px) { .card-title { font-size: 2.25rem; } }
+.card-title { font-size: 1.5rem; line-height: 1.1; margin: 0; color: var(--foreground); }
+@media (min-width: 768px) { .card-title { font-size: 1.75rem; } }
 .card-title-mark { display: flex; align-items: center; gap: calc(var(--spacing) * 3); }
 .card-title-mark img, .card-title-mark svg { display: block; flex: none; width: 2.5rem; height: 2.5rem; object-fit: contain; }
 .card-body { margin: 0; color: var(--ink-soft); }
@@ -148,9 +146,8 @@ p, li, figcaption { text-wrap: pretty; }
 .card-body > p + p { margin-top: calc(var(--spacing) * 4); }
 .card-links { display: flex; gap: calc(var(--spacing) * 1) calc(var(--spacing) * 6); flex-wrap: wrap; align-items: center; font-weight: 500; margin: calc(var(--spacing) * 1) 0 0; }
 
-/* Ouro UI leads the work, with the checkout from the errand above, made from live Ouro HX components and framed as an
-   app's window (Ouro HX's AppWindow, as the Nautilus frames its compositions): the agent's run beside the prompt that
-   holds the payment, under it on a phone. */
+/* Ouro UI leads the work with "Live on this page", framed as an app's window (Ouro HX's AppWindow, as the Nautilus frames
+   its compositions): the Ouro HX controls that change this page, beside Ouro's stage from 1024px, over it below that. */
 .showcase-figure { margin: calc(var(--spacing) * 2) 0 calc(var(--spacing) * 1); display: grid; gap: calc(var(--spacing) * 4); }
 /* The invitation, then its link, which wraps to a line of its own rather than stretch a line with its touch target. */
 .showcase-caption { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 calc(var(--spacing) * 3); color: var(--ink-soft); font-size: 1rem; }
@@ -158,53 +155,72 @@ html:not(.js) .when-script, html.js .when-no-script { display: none; }
 /* The X-ray button in the window's bar: a flex box, not an inline span, so the button centres in the bar rather than
    sitting on a text baseline. */
 .showcase-xray { display: flex; }
-/* The window's room around the checkout, above and below; AppWindow pads its sides. */
-.showcase-body { padding-block: calc(var(--spacing) * 4); }
-/* Stacked on a phone: the agent's run, what stays yours, then, once you pay, the hand-off. Side by side from a tablet's
-   width, in two equal halves: the run with the hand-off under it, beside what stays yours. */
-.showcase { display: grid; gap: calc(var(--spacing) * 6); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 48rem) {
-  /* No gap between the rows: the hand-off's row is empty until you pay, and an empty row's gap would still make room. */
-  .showcase { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "run yours" "after yours"; gap: 0 calc(var(--spacing) * 10); }
-  .showcase-run { grid-area: run; }
-  .showcase-yours { grid-area: yours; }
-  .showcase-after { grid-area: after; margin-top: calc(var(--spacing) * 3); }
-}
-.showcase-run, .showcase-yours { min-width: 0; display: grid; gap: calc(var(--spacing) * 3); align-content: start; }
-.showcase-run { gap: calc(var(--spacing) * 2); }
-.showcase-yours { position: relative; }
-/* A call's arguments one step under its row on the type scale: 14px under 16px, 12px where a fine pointer brings the row
-   to 14px, as ToolCall steps its rows. */
-.showcase-args { font-size: 0.875rem; }
-@media (min-width: 40rem) and (pointer: fine) { .showcase-args { font-size: 0.75rem; } }
-/* What the prompt would run sits in a well, a step below the card: darker than the card in both schemes, as light's
-   muted already is. Dark's muted is lighter than its card, so the well takes a step between card and background. */
-.dark .showcase-yours { --muted: color-mix(in oklab, var(--card), var(--background)); }
-@media (prefers-color-scheme: dark) { html:not(.js) .showcase-yours { --muted: color-mix(in oklab, var(--card), var(--background)); } }
-/* The agent's door: the try, and what the prompt's agent side says back, under it, or beside it where the line is wide
-   enough. Beside it, the door keeps the refusal's two lines from the start, so a refusal moves nothing. */
-.showcase-door { display: grid; justify-items: start; align-items: center; }
-.showcase-refusal { margin: 0; min-width: 0; font-size: 0.875rem; line-height: 1.5; color: var(--muted-foreground); }
-.showcase-refusal:not(:empty) { margin-top: calc(var(--spacing) * 2); }
+/* The window's room around the showcase: 12px at a phone's sides, so the five looks fit one row of a 390px screen, and
+   24px from 640px, as AppWindow pads its bar and foot. */
+.showcase-body { padding: calc(var(--spacing) * 4) calc(var(--spacing) * 3); }
+@media (min-width: 640px) { .showcase-body { padding-inline: calc(var(--spacing) * 6); } }
+.showcase { display: grid; gap: calc(var(--spacing) * 6); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 64rem) {
-  .showcase-door { grid-template-columns: auto minmax(0, 1fr); column-gap: calc(var(--spacing) * 3); min-height: 3rem; }
-  .showcase-refusal:not(:empty) { margin-top: 0; }
+  /* The controls take five parts and Ouro's stage seven, so he has room to fly. */
+  .showcase { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 calc(var(--spacing) * 10); align-items: center; }
+  .showcase-after { grid-column: 1 / -1; margin-top: calc(var(--spacing) * 5); }
 }
-.showcase-refused { display: block; }
-.showcase-refused > [data-ouro="badge"] { margin-inline-end: calc(var(--spacing) * 0.5); }
-/* Without script nothing can be pressed, so there is no agent to try as. */
-html:not(.js) .showcase-door { display: none; }
-.showcase-burst { position: absolute; inset: -1rem; pointer-events: none; }
+.showcase-controls { display: grid; gap: calc(var(--spacing) * 5); align-content: start; min-width: 0; }
+.showcase-play { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--spacing) * 2); min-width: 0; }
+@media (min-width: 64rem) {
+  /* Beside the controls, the line sits on the stage's floor, in its lower corner, so the window stays compact; Ouro
+     passes over it. */
+  .showcase-play > :is(.ouro-stage, .showcase-note) { grid-area: 1 / 1; }
+  .showcase-play > .showcase-note { align-self: end; justify-self: start; position: relative; margin: 0 calc(var(--spacing) * 3) calc(var(--spacing) * 2); pointer-events: none; }
+  .ouro-sprite { z-index: 1; }
+}
+/* The hand-off's place is empty until it is asked for, and an empty place takes no row's gap. */
+.showcase-after:empty { display: none; }
+/* Ouro's stage: a well a step below the window's card in both schemes, with a faint grid of dots and a glow of the
+   look's own colour in the middle. It draws no edge of its own, so it never frames a frame. Out of the page's way: a
+   finger that starts on it still scrolls the page; only Ouro himself takes the drag. */
+.ouro-stage {
+  position: relative; height: 9rem; overflow: clip; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  background-color: color-mix(in oklab, var(--card), var(--background));
+  background-image:
+    radial-gradient(ellipse at 50% 60%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 65%),
+    radial-gradient(circle, color-mix(in oklab, var(--primary) 20%, transparent) 1px, transparent 1.5px);
+  background-size: 100% 100%, 1rem 1rem;
+  background-position: center;
+}
+@media (min-width: 64rem) { .ouro-stage { height: 9.5rem; } }
+/* Ouro, 56px, in the middle of the stage until script moves him; a spring writes his transform as he goes. */
+.ouro-sprite { position: absolute; left: calc(50% - 1.75rem); top: calc(50% - 1.75rem); width: 3.5rem; height: 3.5rem; cursor: grab; touch-action: none; will-change: transform; }
+.ouro-sprite:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ouro-sprite img { width: 100%; height: 100%; pointer-events: none; transition: transform var(--ouro-duration-fast) var(--ouro-ease-out); }
+/* Held, he grows a little in your hand. */
+.ouro-sprite[data-held] { cursor: grabbing; }
+.ouro-sprite[data-held] img { transform: scale(1.08); }
+/* His shadow stays on the floor as he leaps, smaller and fainter the higher he goes.
+   fade-ok: a soft shadow on the stage's floor, under Ouro; it lies over no picture. */
+.ouro-shadow { position: absolute; left: calc(50% - 1.375rem); top: calc(50% + 1.125rem); width: 2.75rem; height: 0.75rem; pointer-events: none; background: radial-gradient(closest-side, color-mix(in oklab, var(--foreground) 26%, transparent), transparent); }
+/* Where you tapped, a ring that opens and fades, once. */
+.ouro-ripple { position: absolute; width: 3rem; height: 3rem; pointer-events: none; border: 2px solid color-mix(in oklab, var(--primary) 60%, transparent); transform: translate(-50%, -50%) scale(0.2); opacity: 0; animation: ouro-ripple var(--ouro-duration-sheet) var(--ouro-ease-out); }
+@keyframes ouro-ripple { from { transform: translate(-50%, -50%) scale(0.2); opacity: 1; } to { transform: translate(-50%, -50%) scale(1.5); opacity: 0; } }
+.showcase-burst { position: absolute; inset: 0; pointer-events: none; }
+/* A line under the stage that says what just happened, one line tall whatever it says, so nothing under it moves. */
+.showcase-note { margin: 0; min-height: 1.5rem; font-size: 0.875rem; line-height: 1.5rem; color: var(--muted-foreground); }
+.showcase-actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 2); }
+/* Without script nothing can be pressed: Ouro rests on his stage, and the caption says it needs JavaScript to play. */
+html:not(.js) :is(.showcase-controls, .showcase-note, .showcase-actions) { display: none; }
+html:not(.js) .showcase { grid-template-columns: minmax(0, 1fr); }
+html:not(.js) .ouro-stage, html:not(.js) .ouro-sprite { cursor: default; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* What a press brings in rises into place. Calm, no bounce. */
-  .showcase-arrive, .showcase-refused { animation: showcase-rise var(--ouro-duration-sheet) var(--ouro-ease-out) both; }
+  .showcase-arrive { animation: showcase-rise var(--ouro-duration-sheet) var(--ouro-ease-out) both; }
 }
 @keyframes showcase-rise { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
-/* Under "Selected work", never larger than it. */
-.lead-title { font-size: 2.25rem; }
-@media (min-width: 768px) { .lead-title { font-size: 3rem; } }
-.lead-body { font-size: 1.25rem; }
+/* The lead entry's title, a step over the other entries' and under "Selected work" at every width: 28px under the
+   heading's 30 and 36, then 36px under its 40 from 1024px. */
+.lead-title { font-size: 1.75rem; }
+@media (min-width: 1024px) { .lead-title { font-size: 2.25rem; } }
+.lead-body { font-size: 1.125rem; line-height: 1.55; }
 
 /* Spoonjoy: the recipe capture, cut to the card's shape, fills its frame from the top, swapping between light and dark captures. */
 #spoonjoy .card-media { aspect-ratio: 6 / 5; background: #fbf9f4; }
@@ -260,8 +276,9 @@ html:not(.js) .showcase-door { display: none; }
 .beat { scroll-margin-top: calc(var(--spacing) * 24); }
 /* An era's heading: its date, a quiet link to the era, over its title. Two boxes in a grid, so neither is a line
    broken by hand; a screen reader hears "June 2019, Philly". */
-.beat-when { display: grid; gap: calc(var(--spacing) * 1); font-size: 1.5rem; margin: 0 0 calc(var(--spacing) * 2); color: var(--foreground); }
-.beat-date { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.beat-when { display: grid; gap: calc(var(--spacing) * 1); font-size: 1.25rem; margin: 0 0 calc(var(--spacing) * 2); color: var(--foreground); }
+/* On the 1.5rem line the era's dot is centred on. */
+.beat-date { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.5rem; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .beat p { margin: 0; color: var(--ink-soft); }
 /* Each era of Spoonjoy shows its own screen, running again from its old code, beside its words from 1024px. */
 .beat-figure { margin: calc(var(--spacing) * 4) 0 0; width: min(100%, 44rem); }
@@ -323,29 +340,23 @@ html:not(.js) .showcase-door { display: none; }
 
 /* ── Contact ── */
 .contact { background: var(--muted); }
-.contact-line { font-size: 1.25rem; margin: calc(var(--spacing) * 5) 0 calc(var(--spacing) * 4); color: var(--ink-soft); }
+.contact-line { font-size: 1.125rem; line-height: 1.55; margin: calc(var(--spacing) * 5) 0 calc(var(--spacing) * 4); color: var(--ink-soft); }
 /* The address at display size, then Copy: under it on a phone, beside it from 640px. */
 .contact-address { display: grid; justify-items: start; gap: calc(var(--spacing) * 3); margin: 0 0 calc(var(--spacing) * 5); }
 @media (min-width: 640px) { .contact-address { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 3) calc(var(--spacing) * 6); } }
-.contact-email { font-family: var(--font-heading); font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.01em; }
-@media (min-width: 768px) { .contact-email { font-size: 3rem; } }
+.contact-email { font-family: var(--font-heading); font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.01em; }
+@media (min-width: 768px) { .contact-email { font-size: 2.25rem; } }
 
 /* ── Footer: the site's own line, then the family footer with the site's own links ── */
 .site-footer { border-top: 1px solid var(--border); }
 .footer-band { padding-top: calc(var(--spacing) * 12); padding-bottom: calc(var(--spacing) * 10); }
 @media (min-width: 768px) { .footer-band { padding-top: calc(var(--spacing) * 18); padding-bottom: calc(var(--spacing) * 14); } }
-.footer-line { font-family: var(--font-heading); font-size: 1.75rem; line-height: 1.25; color: var(--foreground); margin: 0; text-wrap: pretty; }
-@media (min-width: 768px) { .footer-line { font-size: 2.25rem; } }
+.footer-line { font-family: var(--font-heading); font-size: 1.5rem; line-height: 1.25; color: var(--foreground); margin: 0; text-wrap: pretty; }
+@media (min-width: 768px) { .footer-line { font-size: 1.75rem; } }
 .footer-line span { display: inline-block; }
 
-/* ── Phone ── */
-@media (max-width: 767px) {
-  body { font-size: 1rem; }
-  .prose p { font-size: 1.125rem; }
-}
-
 /* The wordmark in the navbar: the way home, in the display face. */
-.wordmark { display: inline-flex; margin-inline-end: calc(var(--spacing) * 5); align-items: center; min-height: 2.75rem; font-family: var(--font-heading); font-size: 1.5rem; line-height: 1; color: var(--foreground); text-decoration: none; border-radius: var(--radius-sm); }
+.wordmark { display: inline-flex; margin-inline-end: calc(var(--spacing) * 5); align-items: center; min-height: 2.75rem; font-family: var(--font-heading); font-size: 1.25rem; line-height: 1; color: var(--foreground); text-decoration: none; border-radius: var(--radius-sm); }
 .wordmark:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* The skip link and the section links land on <main> and the sections without an outline round the whole page. */

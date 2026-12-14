@@ -36,7 +36,7 @@ export function Hero() {
             className="portrait-img portrait-day"
             src="/assets/ari-portrait.jpg"
             srcSet="/assets/ari-portrait-600.jpg 600w, /assets/ari-portrait-800.jpg 800w, /assets/ari-portrait.jpg 1200w"
-            sizes="(min-width: 3200px) 420px, (min-width: 2400px) 378px, (min-width: 1240px) 336px, (min-width: 1024px) 272px, (min-width: 768px) 192px, (min-width: 640px) min(600px, calc(100vw - 3rem)), calc(100vw - 2.5rem)"
+            sizes="(min-width: 3200px) 380px, (min-width: 2400px) 342px, (min-width: 1240px) 304px, (min-width: 1024px) 272px, (min-width: 768px) 192px, (min-width: 640px) min(600px, calc(100vw - 3rem)), calc(100vw - 2.5rem)"
             width="1200"
             height="1648"
             alt="Ari Mendelow, smiling, in a navy blazer on a grassy overlook above a river gorge."
@@ -47,7 +47,7 @@ export function Hero() {
             className="portrait-img portrait-night"
             src="/assets/ari-portrait-night.jpg"
             srcSet="/assets/ari-portrait-night-600.jpg 600w, /assets/ari-portrait-night-800.jpg 800w, /assets/ari-portrait-night.jpg 1200w"
-            sizes="(min-width: 3200px) 420px, (min-width: 2400px) 378px, (min-width: 1240px) 336px, (min-width: 1024px) 272px, (min-width: 768px) 192px, (min-width: 640px) min(600px, calc(100vw - 3rem)), calc(100vw - 2.5rem)"
+            sizes="(min-width: 3200px) 380px, (min-width: 2400px) 342px, (min-width: 1240px) 304px, (min-width: 1024px) 272px, (min-width: 768px) 192px, (min-width: 640px) min(600px, calc(100vw - 3rem)), calc(100vw - 2.5rem)"
             width="1200"
             height="1648"
             alt="Ari Mendelow, smiling, in a navy blazer on a grassy overlook above a river gorge at dusk."
@@ -116,12 +116,12 @@ export function Work({ showcase, xray }: { showcase?: ReactNode; xray?: ReactNod
             </div>
             <figure className="showcase-figure">
               <figcaption className="showcase-caption">
-                <span className="when-script">Try the checkout from the errand above. Every row, prompt, and button here is a live Ouro HX component.</span>
-                <span className="when-no-script">This checkout is made of live Ouro HX components, and it needs JavaScript to play.</span> <Out href="https://ui.ouroboros.bot/docs/">See them all</Out>
+                <span className="when-script">Try Ouro UI right on this page. Every pill, switch, slider, and button here is a live Ouro HX component.</span>
+                <span className="when-no-script">Every pill, switch, slider, and button here is a live Ouro HX component, and they need JavaScript to play.</span> <Out href="https://ui.ouroboros.bot/docs/">See them all</Out>
               </figcaption>
-              {/* The checkout framed as an app's window, as the Nautilus frames its compositions: its file and X-ray in the
-                  bar, the Ouro HX components it is built from along its foot. */}
-              <AppWindow title="checkout.tsx" actions={<span className="when-script showcase-xray">{xray}</span>} builtWith={["PermissionPrompt", "ToolCallGroup", "Button", "Badge", "Celebrate", "AgentHandoff"]}>
+              {/* Framed as an app's window, as the Nautilus frames its compositions: what it is in the bar, with X-ray, and
+                  the Ouro HX components it is built from along its foot. */}
+              <AppWindow title="Live on this page" actions={<span className="when-script showcase-xray">{xray}</span>} builtWith={["SegmentedControl", "Switch", "Slider", "Button", "Celebrate"]} inset={false}>
                 <div className="showcase-body">{showcase}</div>
               </AppWindow>
             </figure>
