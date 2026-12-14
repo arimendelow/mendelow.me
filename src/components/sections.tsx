@@ -117,7 +117,7 @@ export function Work({ showcase, xray }: { showcase?: ReactNode; xray?: ReactNod
             <figure className="showcase-figure">
               <figcaption className="showcase-caption">
                 <span className="when-script">Try Ouro UI right on this page. Every pill, switch, slider, and button here is a live Ouro HX component.</span>
-                <span className="when-no-script">Every pill, switch, slider, and button here is a live Ouro HX component, and they need JavaScript to play.</span> <Out href="https://ui.ouroboros.bot/docs/">See them all</Out>
+                <span className="when-no-script">Ouro UI's live playground needs JavaScript to play.</span> <Out href="https://ui.ouroboros.bot/docs/">See them all</Out>
               </figcaption>
               {/* Framed as an app's window, as the Nautilus frames its compositions: what it is in the bar, with X-ray, and
                   the Ouro HX components it is built from along its foot. */}

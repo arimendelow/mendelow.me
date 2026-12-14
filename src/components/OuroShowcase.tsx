@@ -133,10 +133,13 @@ function Playground() {
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const [party, setParty] = useState(false);
   const [handing, setHanding] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const reduced = useReducedMotion();
   const quiet = useOuro().quiet === true;
   const handoffId = useId();
   const hintId = useId();
+
+  useEffect(() => setHydrated(true), []);
 
   // How the person found the page, kept at their first change so Reset can put it back.
   const [original, setOriginal] = useState<{ preset: string; scheme: ColorScheme; bounce: number } | null>(null);
@@ -146,6 +149,8 @@ function Playground() {
   const stage = useRef<HTMLDivElement>(null);
   const sprite = useRef<HTMLDivElement>(null);
   const shadow = useRef<HTMLSpanElement>(null);
+  const surpriseButton = useRef<HTMLButtonElement>(null);
+  const resetButton = useRef<HTMLButtonElement>(null);
   // Where Ouro is: x and y on the stage's floor from its middle, z how high he is off it, and how fast he moves across.
   const at = useRef({ x: 0, y: 0, z: 0, vx: 0, lean: 0, held: false });
   const springs = useRef<{ x?: SpringHandle; y?: SpringHandle; z?: SpringHandle }>({});
@@ -227,7 +232,13 @@ function Playground() {
   // A hop: Ouro leaves the floor at this height, on the same spring, so a bouncier spring lands him in bounces. No
   // higher than the room over him where he leaves and where he lands.
   const hop = (height: number, landing = at.current.y) => {
-    if (live.current.reduced) return;
+    if (live.current.reduced) {
+      if (at.current.z !== 0) {
+        at.current.z = 0;
+        draw();
+      }
+      return;
+    }
     const peak = Math.max(Math.min(height, headroom(Math.min(at.current.y, landing))), 4);
     springs.current.z?.stop();
     const { damping, response } = feel(live.current.bounce);
@@ -307,6 +318,8 @@ function Playground() {
     onPress: () => {
       for (const run of Object.values(springs.current)) run?.stop();
       springs.current = {};
+      at.current.vx = 0;
+      draw();
     },
     onPressEnd: () => {
       chime([scale[4]!, scale[6]!], 0.07);
@@ -317,7 +330,7 @@ function Playground() {
       const start = { x: at.current.x, y: at.current.y };
       grab.current = start;
       at.current.held = true;
-      at.current.z = 10;
+      if (!live.current.reduced) at.current.z = 10;
       sprite.current?.setAttribute("data-held", "");
       setNote("Got him! Now let go with a flick.");
     },
@@ -403,6 +416,7 @@ function Playground() {
   };
   const springy = (value: number) => {
     keepOriginal();
+    live.current.bounce = value;
     setBounce(value);
     setNote(feelLine(value));
   };
@@ -437,6 +451,7 @@ function Playground() {
 
   const reset = () => {
     if (!original) return;
+    if (document.activeElement === resetButton.current) surpriseButton.current?.focus();
     setPreset(original.preset);
     setScheme(original.scheme);
     setBounce(original.bounce);
@@ -458,7 +473,10 @@ function Playground() {
           value={bounce}
           onValueChange={springy}
           // Let go and Ouro hops once on the new spring, so you feel what you set.
-          onValueCommitted={() => hop(28)}
+          onValueCommitted={(value) => {
+            live.current.bounce = value;
+            hop(28);
+          }}
           showValue
           format={{ style: "unit", unit: "percent" }}
         />
@@ -475,24 +493,23 @@ function Playground() {
             />
           ))}
           <span ref={shadow} aria-hidden="true" className="ouro-shadow rounded-full" />
-          {/* A toy you grab and fling, not a command: no Ouro HX control draws one. It keeps a keyboard path (Space
-              hops, the arrows move him), a name and the page's focus ring. */}
+          {/* A toy you grab and fling, not a command: no Ouro HX control draws one. Only interactive after hydration
+              so no-script readers never tab onto a dead control; keeps Space/arrow keyboard play and a focus ring. */}
           <div
             {...dragHandlers}
             ref={spriteRef}
-            role="button"
-            tabIndex={0}
-            aria-label="Ouro"
-            aria-describedby={hintId}
+            {...(hydrated ? { role: "button", tabIndex: 0, "aria-label": "Ouro", "aria-describedby": hintId } : {})}
             className="ouro-sprite rounded-ouro-md"
             onKeyDown={key}
             onClick={(event) => event.stopPropagation()}
           >
             <img src="/assets/ouro-render-128.webp" srcSet="/assets/ouro-render-128.webp 1x, /assets/ouro-render-256.webp 2x" width={SIZE} height={SIZE} alt="" draggable={false} loading="lazy" decoding="async" />
           </div>
-          <span id={hintId} className="sr-only">
-            Press Space to make him hop, or the arrow keys to move him.
-          </span>
+          {hydrated ? (
+            <span id={hintId} className="sr-only">
+              Press Space to make him hop, or the arrow keys to move him.
+            </span>
+          ) : null}
           <span className="showcase-burst">
             <Celebrate show={party} message="Surprise!" hideMessage className="absolute inset-0" />
           </span>
@@ -501,14 +518,14 @@ function Playground() {
           {note}
         </p>
         <div className="showcase-actions">
-          <Button size="sm" onClick={surpriseMe}>
+          <Button ref={surpriseButton} size="sm" onClick={surpriseMe}>
             Surprise me
           </Button>
           <Button variant="plain" size="sm" aria-expanded={handing} aria-controls={handoffId} onClick={() => setHanding((now) => !now)}>
             Copy for your agent
           </Button>
           {changed ? (
-            <Button variant="plain" size="sm" onClick={reset}>
+            <Button ref={resetButton} variant="plain" size="sm" onClick={reset}>
               Reset
             </Button>
           ) : null}
