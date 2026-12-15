@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.1129",
-  "tagCommit": "c6c33329a3853e22b2c94ea96decb288125a90a8",
+  "tag": "v1.3.1130",
+  "tagCommit": "3f6964112abb55b3f35a32873d0d2fb3693af4a5",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -121,7 +121,7 @@
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "439b365755572de35a2ad756d2e811d20ab49325963b8d0f0482fe3f5f80677f",
+    "src/lib/ouro/dev.ts": "57b1ca81f9ab80e38508e4ef6f4189d7732309b02597cde6c1a73e19bd2db971",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "5af694fdb566db1e1016f72a22b03391399aa49227600634a41620b36dcc3eaa",
@@ -139,7 +139,7 @@
     "src/lib/ouro/portal-container.ts": "503b007f401f6df16bdd99b479fb48db10a73c07ed4db045989c2f8492f1ab32",
     "src/lib/ouro/refs.ts": "7e31ecde6b3b78404391e1c5fe04e35e1a790cf86bc38c2184cf77be5f4e16a1",
     "src/lib/ouro/return-focus.ts": "0219107c26a5aca055a568edcc99b0543bb63262d8796ee10814c0e83fd874a2",
-    "src/lib/ouro/router-link.ts": "b4ebc9021f70fff0bbab81f1caaba542aa8ae4b89bc6395950c8fcbd7cbef966",
+    "src/lib/ouro/router-link.ts": "d32e97a9fb72858155a2e83ff9f00c99d7eea4a613e44ebc7c500df756a04fc1",
     "src/lib/ouro/roving-row.ts": "d551a12f9d7fabc28ca75fbe68f5bcefcc1630b9f44be5d19ed306aa6a36aeb9",
     "src/lib/ouro/scroll-thumb.ts": "fb06145a0974b99881d565c984362a7110d2b5e7248ee84099e1cb084e6fbb89",
     "src/lib/ouro/server-element.ts": "0d183afd9030b7fcead16078c7363ccef84af13fda8a4becfe1a201bd1b14eb9",
