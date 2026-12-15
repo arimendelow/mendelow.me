@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.1110",
-  "tagCommit": "81a471a14f1869df3b90c72f6c13747d59015ed6",
+  "tag": "v1.3.1111",
+  "tagCommit": "d731de471e2be168cd9491eee35f4644acd21c54",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -54,7 +54,7 @@
     "scripts/ouro/check/reach-check.ts": "dfc1188dab0b2aab9e9f1123ec7d113418a2c89fd0309d8cc2ce73e428a307a1",
     "scripts/ouro/check/rounded-check.ts": "208f25dcde604e74f89dcc6c5e0e415d5db7c9dfe193d26be85523b64aa1708b",
     "scripts/ouro/check/run.kit.mts": "4487637511d50a710ff37d6ce6592be452a63a05b40f514b76ca6968c2b2b533",
-    "scripts/ouro/check/run.ts": "e071094f5b2cfc74156802dd63951af6ecd0cf734dd05714f83b9456adee46da",
+    "scripts/ouro/check/run.ts": "daa33cce2a4018c1986c6c27ea3c91ccc347a38e08ddb212332b1198347ee596",
     "scripts/ouro/check/serve.ts": "0e564b2fadad376181d2ef23beccbb7ab44a30a5a829fc076ce59bfcf4b77953",
     "scripts/ouro/check/size-check.ts": "ff113f3b95a6bba072d44a1bdaaa01d6790571820686b9417693d513226c687d",
     "scripts/ouro/check/squircle-paint.ts": "c94281419bea5f81c3dbc1d5d438898e360944058a5f55e309009a499d27c0a5",
@@ -119,7 +119,7 @@
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "561bae28a9c3e20e62a66e299d153f8d7b6b4dadd6c93b10ace2e0f1a33074a9",
+    "src/lib/ouro/dev.ts": "ded07f5672dd4a14cb59d86ebc1264fdcf0e62940f398b1cf9fba5ae12fed48e",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "5af694fdb566db1e1016f72a22b03391399aa49227600634a41620b36dcc3eaa",
