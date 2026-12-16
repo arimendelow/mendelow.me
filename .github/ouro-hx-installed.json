@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.1150",
-  "tagCommit": "aafe82a634796e4450c2d59aca28ed174dc54eb4",
+  "tag": "v1.3.1151",
+  "tagCommit": "037ad68c89242b2db316bfa0f34afc8a2cc871b5",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b4b9a37f357db080190f3dd8384ab2b61dcbc2b2677c0eefc707c2e3b5672edc",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -26,7 +26,7 @@
     "scripts/ouro/check/check.ts": "e9b1a5a2126ff2ffc37346a3bab16d32fab5947ef2c85033921a615d91dd0cf7",
     "scripts/ouro/check/corner-check.ts": "a480526d323ebab6a34bde67ed480bf6c5c75e3babea6cef25be42055cb6256d",
     "scripts/ouro/check/decision-check.ts": "b076156e74229b97d6e3d89926fabef086159c54f6685652ff585935147e939a",
-    "scripts/ouro/check/design-check.ts": "180ab19774f345ddb3c46d9bdb3c78014925c181958eef69d63cbe277aff5ac0",
+    "scripts/ouro/check/design-check.ts": "4d5eeb8c158aefc9c1865bb4bc148c726343e0286c4ca6958ca85a673f8b916b",
     "scripts/ouro/check/fade-check.ts": "e6509aa6f1aa378efdb847a516e91ed59e6524416d12a322538bd15b15ecb680",
     "scripts/ouro/check/fades.ts": "01e4b5e33ea21f0a1fa8782d440f4dad3cbeb21b40ed2d3a9fb6908718bb639c",
     "scripts/ouro/check/first-run-ax-tree.swift": "39a97d6549a9fdae2595f4d06f0706a391f913e2dbefdaed24483b24f08569ed",
@@ -121,7 +121,7 @@
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "eba1eba6e767d039fcf0926f857d59731f171a4510c1f42b91dc6d5da8469ecb",
+    "src/lib/ouro/dev.ts": "2d4c5195d3d8a31cb06f9d06747e84d54d8507bb0360d8bcee5c58e1c4b0214f",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/floating.ts": "5af694fdb566db1e1016f72a22b03391399aa49227600634a41620b36dcc3eaa",
