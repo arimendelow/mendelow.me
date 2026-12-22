@@ -7,6 +7,9 @@
       "its text sits 4.0px high, by its cap height: even the padding above and below it, and centre it on its cap height, not its line box",
       "its text sits 4.5px high, by its cap height: even the padding above and below it, and centre it on its cap height, not its line box",
       "its text sits 6.3px high, by its cap height: even the padding above and below it, and centre it on its cap height, not its line box"
+    ],
+    "no-walk": [
+      "no ouro-check.json records a walk of this site"
     ]
   }
 }
