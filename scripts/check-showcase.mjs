@@ -196,16 +196,17 @@ try {
     assert.ok(mobile.currentBox.left >= mobile.rowBox.left && mobile.currentBox.right <= mobile.rowBox.right, "Current site stays visible in phone FamilyBar");
     assert.equal(mobile.darkDay, "none");
     assert.equal(mobile.darkNight, "block");
-    // All five looks fit one row of a phone, none cut short.
+    // Every look shows whole inside the window, on the narrowest phone too.
+    await phonePage.setViewportSize({ width: 320, height: 640 });
     await phonePage.locator("#ouro-ui .showcase").scrollIntoViewIfNeeded();
     await phonePage.waitForFunction(() => document.querySelector('#ouro-ui astro-island[component-export="OuroShowcase"]')?.hasAttribute("ssr") === false);
     const looks = await phonePage.evaluate(() => {
-      const group = document.querySelector('#ouro-ui [data-ouro="segmented-control"] [role="radiogroup"]');
-      const labels = [...group.querySelectorAll('[data-slot="segmented-control-label"]')];
-      return { need: group.scrollWidth, room: group.clientWidth, cut: labels.filter((label) => label.scrollWidth > label.clientWidth + 0.5).map((label) => label.textContent) };
+      const room = document.querySelector("#ouro-ui .showcase").getBoundingClientRect();
+      const options = [...document.querySelectorAll('#ouro-ui [data-ouro="theme-picker"] [role="option"]')];
+      return { count: options.length, cut: options.filter((option) => { const box = option.getBoundingClientRect(); return box.left < room.left || box.right > room.right; }).map((option) => option.textContent) };
     });
-    assert.ok(looks.need <= looks.room, `The five looks fit one row of a phone (${looks.need}px of ${looks.room}px)`);
-    assert.deepEqual(looks.cut, [], "No look's name is cut short");
+    assert.equal(looks.count, 5, "The palette offers five looks");
+    assert.deepEqual(looks.cut, [], "No look runs out of the window at 320px");
   } finally {
     await phone.close();
   }
