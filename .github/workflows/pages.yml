@@ -44,8 +44,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       # Ouro check at a phone, a laptop and 4K, light and dark: layout, pictures, type scale, headings, motion, loading
       # and presses. It exits 3 on any finding, so a finding fails this job and blocks the merge.
-      - name: Ouro check at 390, 1440, 1920 (a 4K display at 2x) and 3840 (at 1x) wide, light and dark
-        run: node scripts/ouro/check/check.ts _site --sizes 390x844,1440x900,1920x1080,3840x2160 --out ouro-check
+      - name: Ouro check at 320, 390, 1440, 1920 (a 4K display at 2x) and 3840 (at 1x) wide, light and dark
+        run: node scripts/ouro/check/check.ts _site --sizes 320x640,390x844,1440x900,1920x1080,3840x2160 --out ouro-check
       - name: Play the checkout in a browser (the agent is refused, paying and denying settle the prompt, paying ends on the hand-off)
         run: node scripts/check-showcase.mjs _site
       - name: Open lost addresses (the 404 page guesses the place an address meant)

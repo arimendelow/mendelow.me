@@ -121,7 +121,7 @@ export function Work({ showcase, xray }: { showcase?: ReactNode; xray?: ReactNod
               </figcaption>
               {/* Framed as an app's window, as the Nautilus frames its compositions: what it is in the bar, with X-ray, and
                   the Ouro HX components it is built from along its foot. */}
-              <AppWindow title="Live on this page" actions={<span className="when-script showcase-xray">{xray}</span>} builtWith={["SegmentedControl", "Switch", "Slider", "Button", "Celebrate"]} inset={false}>
+              <AppWindow title="Live on this page" actions={<span className="when-script showcase-xray">{xray}</span>} builtWith={["ThemePicker", "Switch", "Slider", "Button", "Celebrate"]} inset={false}>
                 <div className="showcase-body">{showcase}</div>
               </AppWindow>
             </figure>

@@ -10,28 +10,18 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { AgentHandoff } from "@/components/ouro/agent-handoff/agent-handoff";
 import { Button } from "@/components/ouro/button/button";
 import { Celebrate } from "@/components/ouro/celebrate/celebrate";
-import { SegmentedControl } from "@/components/ouro/segmented-control/segmented-control";
 import { Slider } from "@/components/ouro/slider/slider";
 import { Switch } from "@/components/ouro/switch/switch";
+import { ThemePicker } from "@/components/ouro/theme-picker/theme-picker";
 import { ColorSchemeProvider, useColorScheme, type ColorScheme } from "@/lib/ouro/color-scheme";
 import { project, rubberband, spring, type SpringHandle } from "@/lib/ouro/spring";
 import { useThemePreset } from "@/lib/ouro/theme-preset";
 import { useDrag } from "@/lib/ouro/use-drag";
 import { useOuro } from "@/lib/ouro/use-ouro";
 import { useReducedMotion } from "@/lib/ouro/use-reduced-motion";
-import { presetNames, schemeKey } from "@/site";
+import { presetNames, presets, schemeKey } from "@/site";
 
 type Mood = "light" | "dark";
-
-// Five looks in one row of a phone: the site's own look, Ouroboros, is "Ouro" here, after the serpent on the stage
-// whose greens it wears, since "Ouroboros" would push the row past a 390px screen. The line under the stage names it in full.
-const looks = [
-  { value: "ouroboros", label: "Ouro" },
-  { value: "pearl", label: "Pearl" },
-  { value: "abyss", label: "Abyss" },
-  { value: "brass", label: "Brass" },
-  { value: "coral", label: "Coral" },
-];
 
 // What each look is, by day and by night, in a line under the stage.
 const lines: Record<string, Record<Mood, string>> = {
@@ -406,7 +396,7 @@ function Playground() {
     keepOriginal();
     setPreset(next);
     setNote(lines[next]?.[resolved] ?? hello);
-    chime([scale[looks.findIndex((look) => look.value === next) + 2] ?? scale[2]!]);
+    chime([scale[presets.findIndex((look) => look.name === next) + 2] ?? scale[2]!]);
   };
   const night = (on: boolean) => {
     keepOriginal();
@@ -464,7 +454,7 @@ function Playground() {
   return (
     <div className="showcase">
       <div className="showcase-controls">
-        <SegmentedControl label="Palette" items={looks} value={preset} onValueChange={choose} />
+        <ThemePicker label="Palette" presets={presets} value={preset} onValueChange={choose} size="md" />
         <Switch label="Night mode" checked={resolved === "dark"} onCheckedChange={night} />
         <Slider
           label="Bounciness"

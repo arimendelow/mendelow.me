@@ -59,7 +59,7 @@ try {
   assert.equal(await resetButton.count(), 0, "Reset waits until something changes");
 
   // The Palette repaints the whole page, and the browser's bar with it, and stays in step with the footer's picker.
-  await showcase.getByRole("radio", { name: "Coral" }).click();
+  await showcase.getByRole("option", { name: "Coral" }).click();
   await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "coral");
   const coral = await html();
   assert.notEqual(coral.meta, start.meta, "Coral repaints the browser's bar too");
@@ -133,7 +133,7 @@ try {
   await assert.doesNotReject(page.locator('[data-ouro="inspector"]').first().waitFor({ timeout: 10_000 }), "X-ray turns on");
   await page.waitForFunction(() => document.querySelectorAll('[data-ouro="inspector"] [data-ouro-part="tag"]').length > 5, null, { timeout: 10_000 });
   const tags = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-ouro="inspector"] [data-ouro-part="tag"]')].map((link) => new URL(link.href).pathname))]);
-  for (const item of ["/docs/segmented-control/", "/docs/switch/", "/docs/slider/", "/docs/button/", "/docs/link/", "/docs/navbar/"]) assert.ok(tags.includes(item), `X-ray tags ${item} (tags: ${tags.join(", ")})`);
+  for (const item of ["/docs/theme-picker/", "/docs/switch/", "/docs/slider/", "/docs/button/", "/docs/link/", "/docs/navbar/"]) assert.ok(tags.includes(item), `X-ray tags ${item} (tags: ${tags.join(", ")})`);
   await showcase.getByRole("button", { name: "Hide the parts" }).click();
   await assert.doesNotReject(page.locator('[data-ouro="inspector"]').waitFor({ state: "detached", timeout: 10_000 }), "X-ray turns off");
   assert.deepEqual(errors, [], "The page throws nothing");
@@ -196,16 +196,17 @@ try {
     assert.ok(mobile.currentBox.left >= mobile.rowBox.left && mobile.currentBox.right <= mobile.rowBox.right, "Current site stays visible in phone FamilyBar");
     assert.equal(mobile.darkDay, "none");
     assert.equal(mobile.darkNight, "block");
-    // All five looks fit one row of a phone, none cut short.
+    // Every look shows whole inside the window, on the narrowest phone too.
+    await phonePage.setViewportSize({ width: 320, height: 640 });
     await phonePage.locator("#ouro-ui .showcase").scrollIntoViewIfNeeded();
     await phonePage.waitForFunction(() => document.querySelector('#ouro-ui astro-island[component-export="OuroShowcase"]')?.hasAttribute("ssr") === false);
     const looks = await phonePage.evaluate(() => {
-      const group = document.querySelector('#ouro-ui [data-ouro="segmented-control"] [role="radiogroup"]');
-      const labels = [...group.querySelectorAll('[data-slot="segmented-control-label"]')];
-      return { need: group.scrollWidth, room: group.clientWidth, cut: labels.filter((label) => label.scrollWidth > label.clientWidth + 0.5).map((label) => label.textContent) };
+      const room = document.querySelector("#ouro-ui .showcase").getBoundingClientRect();
+      const options = [...document.querySelectorAll('#ouro-ui [data-ouro="theme-picker"] [role="option"]')];
+      return { count: options.length, cut: options.filter((option) => { const box = option.getBoundingClientRect(); return box.left < room.left || box.right > room.right; }).map((option) => option.textContent) };
     });
-    assert.ok(looks.need <= looks.room, `The five looks fit one row of a phone (${looks.need}px of ${looks.room}px)`);
-    assert.deepEqual(looks.cut, [], "No look's name is cut short");
+    assert.equal(looks.count, 5, "The palette offers five looks");
+    assert.deepEqual(looks.cut, [], "No look runs out of the window at 320px");
   } finally {
     await phone.close();
   }
