@@ -59,7 +59,7 @@ try {
   assert.equal(await resetButton.count(), 0, "Reset waits until something changes");
 
   // The Palette repaints the whole page, and the browser's bar with it, and stays in step with the footer's picker.
-  await showcase.getByRole("radio", { name: "Coral" }).click();
+  await showcase.getByRole("option", { name: "Coral" }).click();
   await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "coral");
   const coral = await html();
   assert.notEqual(coral.meta, start.meta, "Coral repaints the browser's bar too");
@@ -133,7 +133,7 @@ try {
   await assert.doesNotReject(page.locator('[data-ouro="inspector"]').first().waitFor({ timeout: 10_000 }), "X-ray turns on");
   await page.waitForFunction(() => document.querySelectorAll('[data-ouro="inspector"] [data-ouro-part="tag"]').length > 5, null, { timeout: 10_000 });
   const tags = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-ouro="inspector"] [data-ouro-part="tag"]')].map((link) => new URL(link.href).pathname))]);
-  for (const item of ["/docs/segmented-control/", "/docs/switch/", "/docs/slider/", "/docs/button/", "/docs/link/", "/docs/navbar/"]) assert.ok(tags.includes(item), `X-ray tags ${item} (tags: ${tags.join(", ")})`);
+  for (const item of ["/docs/theme-picker/", "/docs/switch/", "/docs/slider/", "/docs/button/", "/docs/link/", "/docs/navbar/"]) assert.ok(tags.includes(item), `X-ray tags ${item} (tags: ${tags.join(", ")})`);
   await showcase.getByRole("button", { name: "Hide the parts" }).click();
   await assert.doesNotReject(page.locator('[data-ouro="inspector"]').waitFor({ state: "detached", timeout: 10_000 }), "X-ray turns off");
   assert.deepEqual(errors, [], "The page throws nothing");
