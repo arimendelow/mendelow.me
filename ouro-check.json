@@ -10,6 +10,12 @@
     ],
     "no-walk": [
       "no ouro-check.json records a walk of this site"
+    ],
+    "heavy-image": [
+      "a 320 KB file of 1600×1067 drawn at 278×156: offer a smaller one with srcset and sizes",
+      "a 320 KB file of 1600×1067 drawn at 348×196: offer a smaller one with srcset and sizes",
+      "a 320 KB file of 1600×1067 drawn at 451×254: offer a smaller one with srcset and sizes",
+      "a 320 KB file of 1600×1067 drawn at 665×374: offer a smaller one with srcset and sizes"
     ]
   }
 }
