@@ -1,12 +1,9 @@
 {
-  // Serves the built site at mendelow.me from Cloudflare, which can send Strict-Transport-Security; GitHub Pages can't.
+  // Serves the built site from Cloudflare, on its workers.dev address until mendelow.me moves to it. Cloudflare can send Strict-Transport-Security; GitHub Pages can't.
   "name": "mendelow-me",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "account_id": "4b157323bc7b08c0f6b0dc9c23b1e2b1",
   "assets": { "directory": "./_site", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "404-page" },
-  "routes": [
-    { "pattern": "mendelow.me", "custom_domain": true },
-    { "pattern": "www.mendelow.me", "custom_domain": true }
-  ]
+  "workers_dev": true
 }
