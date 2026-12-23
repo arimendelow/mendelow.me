@@ -41,7 +41,7 @@ assert.deepEqual(pictures.map(img => [img.getAttribute('src'), img.getAttribute(
 assert.ok(pictures[0].closest('.ouro-stage') && pictures[0].getAttribute('srcset')?.includes('/assets/ouro-render-256.webp 2x'), 'Ouro sits on his stage, sharp on a 2x screen');
 for (const src of ['/assets/ouro-render-128.webp', '/assets/ouro-render-256.webp']) assert.ok(served(src), `${src} is served`);
 for (const part of ['theme-picker', 'switch', 'slider', 'celebrate', 'button']) assert.ok(island.querySelector(`[data-ouro="${part}"]`), `The showcase plays with the real ${part}`);
-assert.equal(text(lead.querySelector('[data-ouro="app-window"] [data-slot="title"]')), 'Live on this page', 'The window says what it is in words anyone reads, not a file name');
+assert.equal(text(lead.querySelector('[data-slot="app-window-title"]')), 'Live on this page', 'The window says what it is in words anyone reads, not a file name');
 assert.doesNotMatch(text(lead), /\.tsx\b/, 'No file name in the Ouro UI entry');
 const caption = lead.querySelector('figure figcaption');
 assert.ok(caption && hrefs(caption).includes('https://ui.ouroboros.bot/docs/'), 'The showcase links to the live components');
