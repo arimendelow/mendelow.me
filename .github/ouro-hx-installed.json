@@ -1,6 +1,6 @@
 {
-  "tag": "v1.3.1346",
-  "tagCommit": "605f5004ca30473a275d39e99ec5b28bbaf80993",
+  "tag": "v1.3.1347",
+  "tagCommit": "3ca5e56be590f05bb852d47e8a3c8fbae0134264",
   "files": {
     "lib/ouro/ax/ax-command.ts": "b7bdc02614c21187bf6c3147bce2d52865af869a64d46474ad94c876c857bba2",
     "lib/ouro/ax/ax-moved.d.ts": "878ff338c7eb2c273854635c354c6bbfc63a8536e33ea5db5b14f770c2353445",
@@ -84,7 +84,7 @@
     "src/components/ouro/inspector/inspector-styles.ts": "4e283f37e88de0802e932ddd5f0e3180d84e0d59b899b1af5ceaf1ceab84ab94",
     "src/components/ouro/inspector/inspector.tsx": "224d0daf7c37b4403e26ceb020c8fa0b63b5926e443c5fc41544988fc92a2330",
     "src/components/ouro/item/item-group.tsx": "370a506817239dc8d072fc85478fe2bd6a3ae0b17db989f03ee4149c8a24c119",
-    "src/components/ouro/item/item.tsx": "2162d03650bdc6fae71c5ca8f5746bb104170f69d42fc60100a14d1558872afa",
+    "src/components/ouro/item/item.tsx": "bd8d568217cbe67fe6b595a28405557135fda8ac3b7b3ab6e6fb5a2d1378a83c",
     "src/components/ouro/kbd/kbd.tsx": "fff5a279244d0af50e0fcdec40535b2ce34bc9cc3ec1e4618b1d4ff713f02112",
     "src/components/ouro/link/link.tsx": "aa4b92878676a2c98e413d9f24f2390c78fe8813a5314d7fa0cf18feccf763bf",
     "src/components/ouro/menu/menu-lazy.ts": "88b0c8a304eae992b61ff9c6d8851533955b61ee1d576b985d35c72fcfeaa99d",
@@ -123,7 +123,7 @@
     "src/lib/ouro/control-ref.ts": "1bbe41198b08459b212158edfc9b0a1068ef0585caa8a5e8e7832495ad3dfe30",
     "src/lib/ouro/copy-text.ts": "b24a93a4d53b6d0eb029382f68cca06892ef921170e1a04796c6d2298915c1a1",
     "src/lib/ouro/current-path.ts": "bbb63ed157c7458ddec1d11ccf615da1f0978a5f224eeffb7c8fe0ab7a2cc3f6",
-    "src/lib/ouro/dev.ts": "e261b80391a8fcd4d9c1735054516c7369b655596d4ab5a5f994d0be60f72d90",
+    "src/lib/ouro/dev.ts": "dc601986d34df93666cad24fb86db109528034f42a5ef80a108e87a03cf8c81d",
     "src/lib/ouro/disabled-reason.tsx": "72737119caf8070444f18b17baacbc7b604368c692046e15e3ebd0236b31a3e0",
     "src/lib/ouro/env.d.ts": "b9b1f9fbff01e0acecd2452110007846804d4d30e159a302f56312d2771fe90c",
     "src/lib/ouro/exit-handoff.ts": "8b13e98848eca48eca5d247e3d7aad5980f3c0f2cc8a1f081631924d13ebf426",
