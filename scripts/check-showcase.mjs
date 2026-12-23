@@ -53,7 +53,7 @@ try {
   // Ari, 2026-12-13 and 14: the tea showcase was 503px tall here and the checkout 339px; this one rests at about 320px.
   const resting = (await showcase.locator('[data-ouro="app-window"]').boundingBox()).height;
   assert.ok(resting <= 330, `The showcase stays compact at 1440px wide: ${resting}px tall`);
-  assert.equal(await showcase.locator('[data-ouro="app-window"] [data-slot="title"]').textContent(), "Live on this page");
+  assert.equal(await showcase.locator('[data-slot="app-window-title"]').textContent(), "Live on this page");
   const start = await html();
   assert.deepEqual([start.theme, start.dark], ["ouroboros", false], "The page starts in its own look, by day");
   assert.equal(await resetButton.count(), 0, "Reset waits until something changes");
