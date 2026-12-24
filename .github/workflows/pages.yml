@@ -106,5 +106,5 @@ jobs:
         with:
           site: _site
           hashed: _astro
-          wrangler: npx --yes wrangler@4.176.0 deploy
+          wrangler: npx --yes wrangler@4.176.0
           api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
