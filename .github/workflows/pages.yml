@@ -101,6 +101,10 @@ jobs:
         with:
           name: github-pages
       - run: mkdir _site && tar -xf artifact.tar -C _site
-      - run: npx --yes wrangler@4.176.0 deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Two deploys, so no page is without its scripts and styles while the new version spreads.
+      - uses: ourostack/.github/tools/deploy-site@main
+        with:
+          site: _site
+          hashed: _astro
+          wrangler: npx --yes wrangler@4.176.0 deploy
+          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
