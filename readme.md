@@ -34,7 +34,7 @@ To move Ouro HX to a newer release, add every installed item again at the new ta
 
 `node scripts/build-site.mjs <outDir>` builds the site, generates `assets/social-card.png` from the page's own name, hero headline and portrait, and checks that every title, description and image tag agrees. The card is never edited by hand; change the hero and the next deploy redraws it. It needs Chrome or Chromium (`CHROME=/path` to choose one).
 
-- **Production:** `.github/workflows/pages.yml` builds, checks and deploys `master` to GitHub Pages. Pull requests run every check without deploying. Pages must be set to deploy from GitHub Actions (Settings → Pages → Source).
+- **Production:** `.github/workflows/pages.yml` builds, checks and deploys `master` to Cloudflare, and to GitHub Pages as the fallback. Pull requests run every check without deploying. Pages must be set to deploy from GitHub Actions (Settings → Pages → Source).
 - **Preview:** `scripts/deploy-preview.sh` builds a noindex copy and deploys it to <https://mendelow-me-preview.mendelow-studio.workers.dev> (needs `npx wrangler login`).
 
 `scripts/grade-night.py` rebuilds the hero portrait's dusk twin (`public/assets/ari-portrait-night*.jpg`, shown in dark mode) from `ari-portrait.jpg`. It is a deterministic photo grade, not a generated image, and `art/ari-portrait-night/provenance.json` records the source hash and every parameter. Run it with `python3 scripts/grade-night.py` (needs numpy, opencv-python and Pillow); its output is deterministic on the same library versions.
