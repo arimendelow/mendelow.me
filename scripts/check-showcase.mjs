@@ -179,8 +179,8 @@ try {
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         heroX: document.querySelector("#hero-heading").getBoundingClientRect().x,
         footerX: document.querySelector(".footer-line").getBoundingClientRect().x,
-        dataBefore: row.getAttribute("data-before"),
-        dataMore: row.getAttribute("data-more"),
+        dataBefore: row.hasAttribute("data-before"),
+        dataMore: row.hasAttribute("data-more"),
         maskImage: getComputedStyle(row).maskImage,
         rowBox: row.getBoundingClientRect(),
         currentBox: current.getBoundingClientRect(),
@@ -190,8 +190,8 @@ try {
     });
     assert.equal(mobile.overflow, false, "Phone layout never scrolls sideways");
     assert.ok(Math.abs(mobile.footerX - mobile.heroX) < 1, `Footer tagline aligns with page container at 390px (hero=${mobile.heroX}, footer=${mobile.footerX})`);
-    assert.equal(mobile.dataBefore, "true", "Phone FamilyBar marks cut-off start for its fade");
-    assert.equal(mobile.dataMore, "true", "Phone FamilyBar marks cut-off end for its fade");
+    assert.equal(mobile.dataBefore, true, "Phone FamilyBar marks cut-off start for its fade");
+    assert.equal(mobile.dataMore, true, "Phone FamilyBar marks cut-off end for its fade");
     assert.match(mobile.maskImage, /linear-gradient/, "Phone FamilyBar draws its scroll fade mask");
     assert.ok(mobile.currentBox.left >= mobile.rowBox.left && mobile.currentBox.right <= mobile.rowBox.right, "Current site stays visible in phone FamilyBar");
     assert.equal(mobile.darkDay, "none");
