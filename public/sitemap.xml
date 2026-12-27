@@ -5,4 +5,22 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://mendelow.me/drift/</loc>
+  </url>
+  <url>
+    <loc>https://mendelow.me/drift/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://mendelow.me/drift/support/</loc>
+  </url>
+  <url>
+    <loc>https://mendelow.me/anyhoo/</loc>
+  </url>
+  <url>
+    <loc>https://mendelow.me/anyhoo/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://mendelow.me/anyhoo/support/</loc>
+  </url>
 </urlset>
