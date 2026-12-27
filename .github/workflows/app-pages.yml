@@ -1,0 +1,28 @@
+name: App pages
+
+# mendelow.me/drift/ and mendelow.me/anyhoo/ are kept in the apps' own repositories, which can't start a build here. So this
+# looks every hour, and builds the site again only when one of them has changed (scripts/app-pages.mjs).
+on:
+  schedule: [{ cron: "41 * * * *" }]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the site again if an app's pages changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          changed="$(node scripts/app-pages.mjs --changed https://mendelow.me/)"
+          echo "Changed: $changed"
+          if [ "$changed" = true ]; then gh workflow run pages.yml --ref master; fi
