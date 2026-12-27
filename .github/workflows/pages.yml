@@ -52,7 +52,7 @@ jobs:
         run: node scripts/check-lost.mjs _site
       - name: Check that no picture fades (Ouro check's fade check, over the source)
         run: node scripts/check-fades.mjs
-      # After this site's own checks: each app checks its pages in its own repository, so one of them can't hold this site up.
+      # After the screen checks: each app runs them on its own pages, in its own repository. A page or file that is missing stops the deploy.
       - name: Copy in the apps' pages (/drift/ and /anyhoo/)
         run: node scripts/app-pages.mjs _site
       - uses: actions/upload-artifact@v4
