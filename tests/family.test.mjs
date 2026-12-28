@@ -1,5 +1,5 @@
 // src/family.json is a byte-for-byte copy of the family's canonical link list, ourostack/.github brand/family.json.
-// When the network is reachable the copy must match it; offline, the test says so and skips.
+// When GitHub answers, the copy must match it. Offline, or on a server error of GitHub's, the test says so and skips.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
@@ -17,8 +17,9 @@ test('src/family.json matches the canonical file byte for byte', async t => {
   let response;
   try {
     response = await fetch(CANONICAL, { signal: AbortSignal.timeout(10_000) });
+    if (response.status >= 500) throw new Error(`HTTP ${response.status}`);
   } catch (error) {
-    t.skip(`the network is unreachable (${error.message})`);
+    t.skip(`GitHub didn't answer (${error.message})`);
     return;
   }
   assert.ok(response.ok, `${CANONICAL} answered HTTP ${response.status}`);
