@@ -6,7 +6,7 @@ Find the job below, then print the pages it names from this folder, three or fou
 
 Each page has the import, an example, every prop with its type, and when to use another part. It is generated from the source beside it and installed with it, so the two match and you don't need to read both. Only a copy this app has edited can differ.
 
-A page that isn't here is a part this app hasn't added. Add it by its page's name: `npx shadcn@latest add ourostack/ouro-ui/confirm-dialog#v1.3.1469`, or for a page in lib/ouro with `lib-` before the name, `ourostack/ouro-ui/lib-toast#v1.3.1469`. Imports are written with the default alias, `@/components` and `@/lib`; use this app's own from components.json, which also say where the two folders are.
+A page that isn't here is a part this app hasn't added. Add it by its page's name: `npx shadcn@latest add ourostack/ouro-ui/confirm-dialog#v1.3.1484`, or for a page in lib/ouro with `lib-` before the name, `ourostack/ouro-ui/lib-toast#v1.3.1484`. Imports are written with the default alias, `@/components` and `@/lib`; use this app's own from components.json, which also say where the two folders are.
 
 ## Actions
 
@@ -54,6 +54,7 @@ A page that isn't here is a part this app hasn't added. Add it by its page's nam
 - number-field/number-field.usage.md: A labeled number input on the Field contract
 - otp-field/otp-field.usage.md: A one-time code entry on the Field contract
 - radio-group/radio-group.usage.md: A group of radios under one legend, on the Field contract
+- ring/ring.usage.md: A ring for choosing one of a few ordered options
 - select/select.usage.md: A labeled list of choices on the Field contract
 - slider/slider.usage.md: A labeled slider on the Field contract
 - switch/switch.usage.md: A labeled on/off switch on the Field contract, with the label to its right
