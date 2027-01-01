@@ -32,12 +32,11 @@ body { margin: 0; font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: an
 
 img { max-width: 100%; height: auto; display: block; }
 
-h1, h2, h3 { font-family: var(--font-heading); font-weight: 400; font-style: normal; line-height: 1.08; letter-spacing: -0.01em; text-wrap: pretty; }
-p, li, figcaption { text-wrap: pretty; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 400; font-style: normal; line-height: 1.08; letter-spacing: -0.01em; }
 
 /* The column and the section rhythm are Ouro's PageShell and PageSection. --maxw and --gutter stay for the full-width bars. */
 
-.heading-section { font-size: 1.875rem; line-height: 1.05; letter-spacing: -0.015em; margin: 0; color: var(--foreground); text-wrap: balance; }
+.heading-section { font-size: 1.875rem; line-height: 1.05; letter-spacing: -0.015em; margin: 0; color: var(--foreground); }
 @media (min-width: 768px) { .heading-section { font-size: 2.25rem; } }
 @media (min-width: 1024px) { .heading-section { font-size: 2.5rem; } }
 .dek { color: var(--muted-foreground); font-size: 1.125rem; line-height: 1.55; margin: calc(var(--spacing) * 4) 0 0; }
@@ -353,9 +352,8 @@ html:not(.js) .ouro-stage, html:not(.js) .ouro-sprite { cursor: default; }
 .site-footer { border-top: 1px solid var(--border); }
 .footer-band { padding-top: calc(var(--spacing) * 12); padding-bottom: calc(var(--spacing) * 10); }
 @media (min-width: 768px) { .footer-band { padding-top: calc(var(--spacing) * 18); padding-bottom: calc(var(--spacing) * 14); } }
-.footer-line { font-family: var(--font-heading); font-size: 1.5rem; line-height: 1.25; color: var(--foreground); margin: 0; text-wrap: pretty; }
+.footer-line { font-family: var(--font-heading); font-size: 1.5rem; line-height: 1.25; color: var(--foreground); margin: 0; }
 @media (min-width: 768px) { .footer-line { font-size: 1.75rem; } }
-.footer-line span { display: inline-block; }
 
 /* The wordmark in the navbar: the way home, in the display face. */
 .wordmark { display: inline-flex; margin-inline-end: calc(var(--spacing) * 5); align-items: center; min-height: 2.75rem; font-family: var(--font-heading); font-size: 1.25rem; line-height: 1; color: var(--foreground); text-decoration: none; border-radius: var(--radius-sm); }
