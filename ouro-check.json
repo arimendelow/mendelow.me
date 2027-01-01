@@ -16,11 +16,6 @@
       "a 320 KB file of 1600×1067 drawn at 348×196: offer a smaller one with srcset and sizes",
       "a 320 KB file of 1600×1067 drawn at 451×254: offer a smaller one with srcset and sizes",
       "a 320 KB file of 1600×1067 drawn at 665×374: offer a smaller one with srcset and sizes"
-    ],
-    "early-break": [
-      "a phrase held on one line inside running text",
-      "text-wrap: balance",
-      "text-wrap: pretty"
     ]
   }
 }

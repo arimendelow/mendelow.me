@@ -24,7 +24,7 @@ export function SiteFooter() {
     <>
       <div className={`footer-band ${gutters}`}>
         <p className="footer-line">
-          <span>You bring judgment.</span> <span>Your agents bring the rest.</span>
+          You bring judgment. Your agents bring the rest.
         </p>
       </div>
       <FamilyFooter links={family.links} current={current} label="All sites" className={gutters}>
