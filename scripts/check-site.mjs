@@ -55,6 +55,7 @@ export function checkSite(dir) {
   // The Sulis page has its own address and picture, and never links to the domains it lost, which other people can own.
   const sulis = fs.readFileSync(path.join(dir, 'sulis/index.html'), 'utf8');
   const sulisUrl = new URL('sulis/', canonical).href;
+  assert.match(html, /<a\b[^>]*href="\/sulis\/"/, 'the home page links to the Sulis page');
   assert.equal(one(sulis, /<link rel="canonical" href="([^"]+)"/g, 'Sulis canonical'), sulisUrl);
   assert.equal(prop(sulis, 'og:url'), sulisUrl, "the Sulis page's og:url is its own address");
   const sulisImage = prop(sulis, 'og:image');

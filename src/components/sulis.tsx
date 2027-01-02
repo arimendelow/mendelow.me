@@ -15,7 +15,7 @@ export function SulisHero() {
             <h1 id="hero-heading">Cleaning water with sunlight</h1>
           </div>
           <p className="hero-sub">
-            Sulis is the startup I cofounded at Rutgers to take on the global scarcity of clean water. Our device uses sunlight to break down organic contaminants and reduce the germs in a container of water. This was our website, and it lives here now.
+            This is the old website of Sulis, the startup I cofounded at Rutgers to take on the global scarcity of clean water. We designed a device that uses sunlight to break down organic contaminants and reduce the germs in a container of water.
           </p>
         </div>
         <figure className="card-figure earlier-figure">
@@ -67,7 +67,7 @@ export function SulisTeam() {
     <PageSection id="team" aria-labelledby="team-heading">
       <PageShell>
         <h2 className="heading-section" id="team-heading">
-          Meet the team
+          The team
         </h2>
         <ul className="sulis-team">
           {team.map((person) => (
