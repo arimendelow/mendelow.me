@@ -269,8 +269,6 @@ export function SulisFigure() {
               height="420"
               loading="lazy"
               decoding="async"
-              data-ouro-allow="dark-art"
-              data-ouro-allow-why="The render is already a night scene, on black, so both themes show the same one."
               alt="A render of the Sulis solar water-sanitization device: a clear tube cradled in a mirrored, cone-shaped reflector."
             />
           </div>

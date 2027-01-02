@@ -20,15 +20,9 @@ export function SulisHero() {
         </div>
         <figure className="card-figure earlier-figure">
           <div className="card-media media-natural">
-            <img
-              src="/assets/sulis-cover.webp"
-              width="1200"
-              height="630"
-              fetchPriority="high"
-              data-ouro-allow="dark-art"
-              data-ouro-allow-why="The startup's own cover picture, with its logo and tagline in it, kept as it was. It's dark enough for both themes."
-              alt="The Sulis logo, an orange sun over a blue wave, and the words Cleaning Water With Sunlight, over a photo of a boy drinking water poured from a metal bucket."
-            />
+            {/* The dark theme shows the night version (scripts/grade-sulis-night.py); one shows at a time. */}
+            <img className="shot-day" src="/assets/sulis-cover.webp" width="1200" height="630" fetchPriority="high" alt="The Sulis logo, an orange sun over a blue wave, and the words Cleaning Water With Sunlight, over a photo of a boy drinking water poured from a metal bucket." />
+            <img className="shot-night" src="/assets/sulis-cover-night.webp" width="1200" height="630" loading="lazy" alt="The Sulis logo, an orange sun over a blue wave, and the words Cleaning Water With Sunlight, over a photo of a boy drinking water poured from a metal bucket." />
           </div>
         </figure>
       </PageShell>
@@ -84,8 +78,6 @@ export function SulisTeam() {
                 height="600"
                 loading="lazy"
                 decoding="async"
-                data-ouro-allow="dark-art"
-                data-ouro-allow-why="A photo of a real person, which has no night version. It only counts as the opening picture on a very tall screen."
                 alt={`Photo of ${person.name}`}
               />
               <h3>
