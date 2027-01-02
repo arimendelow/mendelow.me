@@ -29,6 +29,13 @@ export const PLACES: readonly Place[] = [
 
 const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
 
+/** Whether one adjacent swap turns one word into the other. */
+function adjacentSwap(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  const i = [...a].findIndex((letter, index) => letter !== b[index]);
+  return i >= 0 && i + 1 < a.length && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+}
+
 /** How many single-letter edits turn one word into the other. */
 function edits(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, index) => index);
@@ -50,21 +57,22 @@ function decoded(path: string): string {
 }
 
 /**
- * The place an address most likely meant, from its last part: an exact word, or, from five letters, one within an edit
- * for every four of its letters, so /spoonjoyy finds Spoonjoy and /team finds nothing.
+ * The place an address most likely meant, from its last part: an exact word, a single adjacent swap from four letters,
+ * or, from five letters, one within an edit for every four of its letters, so /spoonjoyy finds Spoonjoy and /team finds nothing.
  */
 export function guess(path: string): Place | undefined {
   const last = plain(decoded(path).split("/").filter(Boolean).at(-1)?.replace(/\.html?$/, "") ?? "");
   if (!last) return undefined;
+  const allowed = last.length < 5 ? 0 : Math.floor(last.length / 4);
   let best: { place: Place; distance: number } | undefined;
   for (const place of PLACES) {
     for (const word of place.words) {
-      const distance = edits(last, word);
-      if (!best || distance < best.distance) best = { place, distance };
+      const swapped = last.length >= 4 && adjacentSwap(last, word);
+      const distance = swapped ? 1 : edits(last, word);
+      if ((distance <= allowed || (last.length === 4 && swapped)) && (!best || distance < best.distance)) best = { place, distance };
     }
   }
-  const allowed = last.length < 5 ? 0 : Math.floor(last.length / 4);
-  return best && best.distance <= allowed ? best.place : undefined;
+  return best?.place;
 }
 
 const never = () => () => {};

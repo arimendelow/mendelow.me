@@ -16,19 +16,28 @@ const notFound = readFileSync(join(folder, "404.html"));
 const server = await serve(folder);
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   // GitHub Pages answers a missing address with 404.html; the check's server answers with nothing.
   await page.route(`${server.origin}/lost/**`, (route) => route.fulfill({ status: 404, contentType: "text/html", body: notFound }));
   const cases = [
     ["/lost/spoonjoy", "Take me to Spoonjoy", "/#spoonjoy"],
     ["/lost/recipes/", "Take me to Spoonjoy", "/#spoonjoy"],
     ["/lost/spoonjoyy", "Take me to Spoonjoy", "/#spoonjoy"],
+    ["/lost/contactt", "Take me to Contact", "/#contact"],
+    ["/lost/earler", "Take me to Earlier", "/#earlier"],
+    ["/lost/contcat", "Take me to Contact", "/#contact"],
+    ["/lost/wrok", "Take me to Selected work", "/#work"],
+    ["/lost/abuot", "Take me to About", "/#about"],
+    ["/lost/agnets", "Take me to working with agents", "/#working-with-agents"],
     ["/lost/showcase", "Take me to the Ouro UI showcase", "/#ouro-ui"],
     ["/lost/Ouro-UI.html", "Take me to the Ouro UI showcase", "/#ouro-ui"],
     ["/lost/tea", "Take me to the Ouro UI showcase", "/#ouro-ui"],
     ["/lost/playground", "Take me to the Ouro UI showcase", "/#ouro-ui"],
     ["/lost/about", "Take me to About", "/#about"],
     ["/lost/qwxzv", null, null],
+    ["/lost/zzzz", null, null],
+    ["/lost/word", null, null],
+    ["/lost/wrokk", null, null],
     ["/lost/team", null, null],
     ["/lost/100%", null, null],
   ];
