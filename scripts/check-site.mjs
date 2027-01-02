@@ -51,6 +51,16 @@ export function checkSite(dir) {
   const card = path.join(dir, 'assets', 'social-card.png');
   assert.ok(fs.existsSync(card), 'the build did not generate assets/social-card.png');
   assert.deepEqual(pngSize(card), CARD, 'social card has the wrong size');
+
+  // The Sulis page has its own address and picture, and never links to the domains it lost, which other people can own.
+  const sulis = fs.readFileSync(path.join(dir, 'sulis/index.html'), 'utf8');
+  const sulisUrl = new URL('sulis/', canonical).href;
+  assert.equal(one(sulis, /<link rel="canonical" href="([^"]+)"/g, 'Sulis canonical'), sulisUrl);
+  assert.equal(prop(sulis, 'og:url'), sulisUrl, "the Sulis page's og:url is its own address");
+  const sulisImage = prop(sulis, 'og:image');
+  assert.equal(new URL(sulisImage).origin, new URL(canonical).origin, "the Sulis page's share picture is served here");
+  assert.ok(fs.existsSync(path.join(dir, new URL(sulisImage).pathname)), `${sulisImage} is missing`);
+  assert.doesNotMatch(sulis, /(?:href|src|content)="[^"]*suliswater\.(?:org|com)/i, 'the Sulis page links to no lost domain');
   console.log('PASS: share metadata agrees and the generated card matches the page.');
 }
 

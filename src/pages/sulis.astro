@@ -1,0 +1,35 @@
+---
+import Base from "@/layouts/Base.astro";
+import { SulisContact, SulisHero, SulisNews, SulisTeam, SulisTech } from "@/components/sulis";
+
+const title = "Sulis | Cleaning water with sunlight";
+const description = "Sulis is the startup Ari Mendelow cofounded at Rutgers, with a patented device that uses sunlight to clean a container of water. Meet the team and see how it works.";
+const url = "https://mendelow.me/sulis/";
+const image = "https://mendelow.me/assets/sulis-cover.jpg";
+const imageAlt = "The Sulis logo and the words Cleaning Water With Sunlight, over a photo of a boy drinking water poured from a metal bucket.";
+---
+<Base title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="canonical" href={url}>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ari Mendelow">
+    <meta property="og:url" content={url}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:image" content={image}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content={imageAlt}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={image}>
+    <meta name="twitter:image:alt" content={imageAlt}>
+  </Fragment>
+
+  <SulisHero />
+  <SulisTech />
+  <SulisTeam />
+  <SulisNews />
+  <SulisContact />
+</Base>

@@ -29,7 +29,7 @@ await build({ root, outDir: out, logLevel: 'warn' });
 await renderSocialCard({ html: path.join(out, 'index.html'), assets: path.join(out, 'assets'), fonts: path.join(out, 'fonts'), out: path.join(out, 'assets', 'social-card.png') });
 
 if (preview) {
-  for (const page of ['index.html', '404.html']) {
+  for (const page of ['index.html', 'sulis/index.html', '404.html']) {
     const file = path.join(out, page);
     const html = fs.readFileSync(file, 'utf8');
     const charset = '<meta charset="utf-8">';
