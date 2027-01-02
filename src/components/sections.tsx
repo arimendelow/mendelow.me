@@ -256,6 +256,30 @@ const patent = (
   <Link href="https://patents.google.com/patent/US11643340B2/en">US&nbsp;Patent&nbsp;11,643,340</Link>
 );
 
+// The render keeps its frame; the patent's line drawing is ink on the page itself, with no frame or paper of its own.
+export function SulisFigure() {
+  return (
+    <figure className="earlier-figure sulis-figure">
+      <div className="sulis-pair">
+        <div className="card-figure sulis-cad">
+          <div className="card-media media-natural">
+            <img
+              src="/assets/sulis-cad.webp"
+              width="750"
+              height="420"
+              loading="lazy"
+              decoding="async"
+              alt="A render of the Sulis solar water-sanitization device: a clear tube cradled in a mirrored, cone-shaped reflector."
+            />
+          </div>
+        </div>
+        <img className="patent-ink" src="/assets/sulis-patent.png" width="323" height="406" loading="lazy" decoding="async" alt="Line drawings from the Sulis patent: the device's tube and its lid, put together (figure 4A) and taken apart (figure 4B)." />
+      </div>
+      <figcaption className="figure-note">The Sulis device twice over: in CAD, and in the drawings of {patent}.</figcaption>
+    </figure>
+  );
+}
+
 export function Earlier() {
   return (
     <PageSection className="earlier" id="earlier" aria-labelledby="earlier-heading">
@@ -270,19 +294,11 @@ export function Earlier() {
               <p>
                 I cofounded Sulis as its Chief Design Officer, working across branding, CAD, manufacturing, and product design for a solar water-sanitization device. It was for communities in India that had water, just not clean water, and designed so nobody had to change their habits. I pitched it in competitions and funding meetings: we <Link href="https://www.rutgers.edu/news/rutgers-teams-advance-hult-prize-competition-after-regional-victories">won the 2018 Hult Prize Boston Regional</Link>, went through its <Link href="https://honorscollege.rutgers.edu/features/team-sulis-shares-india-pilot-progress-and-finishes-first-week-hult-prize-accelerator-program">accelerator in the UK</Link>, and raised $45k. The work took us to <Link href="https://honorscollege.rutgers.edu/features/team-sulis-shares-india-pilot-progress-and-finishes-first-week-hult-prize-accelerator-program">India for customer discovery and prototype testing</Link>, and eventually to {patent}, which I'm a co-inventor on.
               </p>
-            </div>
-            {/* The render keeps its frame; the patent's line drawing is ink on the page itself, with no frame or paper of its own. */}
-            <figure className="earlier-figure sulis-figure">
-              <div className="sulis-pair">
-                <div className="card-figure sulis-cad">
-                  <div className="card-media media-natural">
-                    <img src="/assets/sulis-cad.webp" width="750" height="420" loading="lazy" decoding="async" alt="A render of the Sulis solar water-sanitization device: a clear tube cradled in a mirrored, cone-shaped reflector." />
-                  </div>
-                </div>
-                <img className="patent-ink" src="/assets/sulis-patent.png" width="323" height="406" loading="lazy" decoding="async" alt="Line drawings from the Sulis patent: the device's tube and its lid, put together (figure 4A) and taken apart (figure 4B)." />
+              <div className="card-links">
+                <Link href="/sulis/">See the Sulis website</Link>
               </div>
-              <figcaption className="figure-note">The Sulis device twice over: in CAD, and in the drawings of {patent}.</figcaption>
-            </figure>
+            </div>
+            <SulisFigure />
           </article>
 
           <article className="earlier-item" id="redwoodjs">

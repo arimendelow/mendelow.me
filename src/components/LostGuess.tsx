@@ -22,7 +22,8 @@ export const PLACES: readonly Place[] = [
   { name: "Agent Experience", href: "/#agent-experience", words: ["ax", "agentexperience"] },
   { name: "Selected work", href: "/#work", words: ["work", "projects", "portfolio"] },
   { name: "About", href: "/#about", words: ["about", "rapid", "robot", "me", "bio"] },
-  { name: "Earlier", href: "/#earlier", words: ["earlier", "sulis", "redwood", "redwoodjs", "redwoodui"] },
+  { name: "Sulis", href: "/sulis/", words: ["sulis", "suliswater"] },
+  { name: "Earlier", href: "/#earlier", words: ["earlier", "redwood", "redwoodjs", "redwoodui"] },
   { name: "Contact", href: "/#contact", words: ["contact", "email", "hello", "hi"] },
 ];
 
@@ -83,7 +84,7 @@ export function LostGuess() {
   }
   return (
     <div className="lost-guess showcase-arrive" data-lost-guess="">
-      <p className="lost-guess-line">Were you after {place.name}? It lives on the home page now.</p>
+      <p className="lost-guess-line">Were you after {place.name}? {place.href.startsWith("/#") ? "It lives on the home page now." : "It has its own page now."}</p>
       <div className="cta-row">
         <Button href={place.href} size="lg">
           {`Take me to ${place.name}`}
